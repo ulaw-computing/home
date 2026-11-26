@@ -1,0 +1,137 @@
+<h1>Tutorial</h1> <!--Lesson 5: Injection in Depth-->
+<p>Injection has been one of the most serious web vulnerabilities for over twenty years, and is A05 in the OWASP Top 10:2025. It happens whenever user input is mixed into a command, such as a database query, so that the input can change what the command does. The 2015 TalkTalk breach, which exposed the personal details of over 150,000 customers and led to a £400,000 fine from the Information Commissioner's Office, used SQL injection.</p>
+<p>The page in this lesson uses a real SQL database, running inside the preview. You will attack it the way an attacker would, then fix it properly. Whenever you see a <strong>Try It</strong> section, make that change in the editor before moving on.</p>
+<div class="warning-box"><strong>⚠️ Warning:</strong> Only ever test for injection on systems you own, or have written permission to test, such as this lesson's page. Trying these inputs on any other website is an offence under the Computer Misuse Act 1990.</div>
+<br>
+
+<h2>How the Page Uses SQL</h2>
+<p>Wait until the header says <strong>Database ready</strong>. The database has two tables: <code>members</code>, holding usernames, passwords, email addresses and roles, and <code>classes</code>. Look at the <code>login</code> function in the JS tab. It builds a query by joining the user's input into a string:</p>
+<pre><code class="language-javascript">const sql = `SELECT username, role FROM members WHERE username = '${username}' AND password = '${password}'`;</code></pre>
+<p>The <strong>Database Query Log</strong> shows each query exactly as the database receives it.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Sign in with the username <code>amara</code> and the password <code>otter canal biscuit</code>. Check that it works, and look at the query in the log.</li>
+    <li>Search for <code>yoga</code>, and look at that query too.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> On a real site, the database runs on the server and visitors never see the queries. The log is here so that you can see what an attacker can only guess at. As you will see, guessing is often enough.</div>
+<br>
+
+<h2>Bypassing the Sign-In</h2>
+<p>The database cannot tell which parts of the query were written by the developer and which were typed by the user. If the input contains a quote mark, it ends the string early, and anything after it is treated as SQL. In SQL, <code>--</code> starts a comment, so everything after it is ignored.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Sign in with the username <code>admin' --</code> and any password. Look at the log: the password check has become a comment, and you are signed in as staff.</li>
+    <li>Now sign in with the username <code>nobody</code> and the password <code>' OR '1'='1</code>. The condition is now true for every row, so the database returns every member, and the page signs you in as the first one.</li>
+</ol>
+<br>
+
+<h2>Helpful Errors Help Attackers</h2>
+<p>Attackers usually start by typing a single quote mark, to see whether the page breaks.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Search for <code>'</code> on its own. The page shows the database's own error message.</li>
+</ol>
+<p>That message tells an attacker that the input reaches the database unprotected, and gives clues about the query. Real error messages can also reveal table names, file paths and software versions. Detailed errors belong in the server's logs, which only staff can read. Users should see a short, general message.</p>
+<br>
+
+<h2>Stealing Data with UNION</h2>
+<p>The search query returns three columns. SQL's <code>UNION</code> joins the results of two queries, as long as they have the same number of columns. That lets an attacker add a second query of their own, and the page displays its results as if they were classes.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Search for:
+<pre><code class="language-sql">' UNION SELECT username, password, email FROM members --</code></pre>
+    The results list now shows every member's username, password and email address.</li>
+</ol>
+<p>In a real attack, the attacker would not know the table names to start with, but most databases can be asked to list their own tables, using the same trick. This is also why passwords must never be stored in plain text: if they had been hashed, as in Lesson 3, this attack would only reveal hashes.</p>
+<br>
+
+<h2>Changing the Data</h2>
+<p>This page runs queries with <code>db.exec</code>, which allows several SQL statements separated by semicolons. Injection is then not limited to reading data.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Search for:
+<pre><code class="language-sql">'; DROP TABLE classes; --</code></pre>
+    </li>
+    <li>Now search for <code>yoga</code>. The <code>classes</code> table has been deleted.</li>
+    <li>Change any line of your code so that the preview reloads, which recreates the database.</li>
+</ol>
+<br>
+
+<h2>The Fix: Parameterised Queries</h2>
+<p>Escaping quote marks or blocking certain words does not reliably work: attackers have many ways around such filters. The real fix is a <strong>parameterised query</strong>, also called a <strong>prepared statement</strong>. The query is written with <code>?</code> placeholders, and the values are sent to the database separately. The database then always treats them as data, never as SQL, whatever characters they contain.</p>
+<p>In sql.js, the database library used here, it looks like this:</p>
+<pre><code class="language-javascript">const statement = db.prepare("SELECT username, role FROM members WHERE username = ? AND password = ?");
+statement.bind([username, password]);</code></pre>
+<p>Then <code>statement.step()</code> moves to the next row of results, returning <code>false</code> when there are none left, and <code>statement.getAsObject()</code> returns the current row as an object. When finished, <code>statement.free()</code> releases the memory. Every server-side language has its own version of this, such as PHP's PDO, Python's database libraries and Node.js database packages, and they all work the same way.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Replace the <code>login</code> function with a parameterised version:
+<pre><code class="language-javascript">function login(username, password) {
+    const sql = "SELECT username, role FROM members WHERE username = ? AND password = ?";
+    logQuery(`${sql}   Values: ${JSON.stringify([username, password])}`);
+    const statement = db.prepare(sql);
+    statement.bind([username, password]);
+    const member = statement.step() ? statement.getAsObject() : null;
+    statement.free();
+    return member;
+}</code></pre>
+    </li>
+    <li>Try both sign-in attacks again, and check that they fail. Then check that Amara can still sign in.</li>
+    <li>Rewrite <code>searchClasses</code> in the same way. The placeholder replaces the whole pattern, so the percentage signs go into the value, not the SQL:
+<pre><code class="language-javascript">const sql = "SELECT name, day, level FROM classes WHERE name LIKE ?";</code></pre>
+    bound to <code>["%" + term + "%"]</code>. Use a <code>while (statement.step())</code> loop to add each row to an array.</li>
+    <li>Try the UNION and DROP TABLE attacks again, and check that they now just find no classes.</li>
+</ol>
+<div class="tip-box"><strong>💡 Tip:</strong> Placeholders can only stand for values, not for table or column names. If a user chooses something like the sort order, check their choice against an allow-list, such as <code>["name", "day"]</code>, before using it.</div>
+<br>
+
+<h2>Defence in Depth</h2>
+<p>Parameterised queries are the main defence, but secure sites add further layers, so that one mistake is not a disaster:</p>
+<ul>
+    <li><strong>Generic error messages:</strong> show users a short message, and record the details where only staff can see them.</li>
+    <li><strong>Least privilege:</strong> the website's database account should only have the permissions it needs. A site that only reads classes should not be able to delete tables, so even a successful injection could not run <code>DROP TABLE</code>.</li>
+    <li><strong>Input validation:</strong> reject input that is clearly wrong, such as a username containing characters usernames never have. This reduces the attack surface, but is never a replacement for parameterised queries.</li>
+    <li><strong>Hashed passwords:</strong> so that stolen data is far less useful.</li>
+</ul>
+<p>Injection is not only a SQL problem. The same mistake, mixing input into a command, causes <strong>command injection</strong> (input added to an operating system command), <strong>NoSQL injection</strong> (in databases such as MongoDB), and cross-site scripting, which is injection into HTML. The fix is always the same idea: keep code and data separate.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>In both <code>catch</code> blocks in the page section, replace the database's error message with a general message, such as <code>Sorry, something went wrong. Please try again.</code></li>
+    <li>Add a simple validation check to the sign-in form: if the username contains anything other than lowercase letters and digits, show <code>Incorrect username or password.</code> without querying the database. The regular expression <code>/^[a-z0-9]+$/</code> matches only those characters.</li>
+</ol>
+<br>
+
+<h2>Check Your Page</h2>
+<p>Your search function should now be similar to this:</p>
+<pre><code class="language-javascript">function searchClasses(term) {
+    const sql = "SELECT name, day, level FROM classes WHERE name LIKE ?";
+    const values = ["%" + term + "%"];
+    logQuery(`${sql}   Values: ${JSON.stringify(values)}`);
+    const statement = db.prepare(sql);
+    statement.bind(values);
+    const classes = [];
+    while (statement.step()) {
+        classes.push(statement.getAsObject());
+    }
+    statement.free();
+    return classes;
+}</code></pre>
+<p>Check that every attack in this lesson now fails, that normal sign-in and searching still work, and that a single quote mark no longer shows a database error.</p>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>What causes injection vulnerabilities?</li>
+    <li>How did <code>admin' --</code> bypass the password check?</li>
+    <li>How does a <code>UNION</code> attack reveal data from other tables?</li>
+    <li>Why do parameterised queries prevent injection, when escaping and filtering do not reliably?</li>
+    <li>Why should users not see detailed database errors?</li>
+    <li>How does the principle of least privilege limit the damage of an injection attack?</li>
+    <li>What other kinds of injection are there, and what do they have in common?</li>
+</ul>
+<p>In the next lesson, you will find and fix flaws in access control: checking not just who a user is, but what they are allowed to do.</p>

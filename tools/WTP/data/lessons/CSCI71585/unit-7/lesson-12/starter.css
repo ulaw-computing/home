@@ -1,0 +1,275 @@
+:root {
+    --colour-primary: #6a1b9a;
+    --colour-primary-dark: #4a148c;
+    --colour-error: #b71c1c;
+    --colour-background: #faf7fc;
+    --colour-surface: #ffffff;
+    --colour-text: #222222;
+    --space: 16px;
+    --radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+*:focus {
+    outline: none;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--colour-text);
+    background-color: var(--colour-background);
+}
+
+/* Header */
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px var(--space);
+    padding: var(--space);
+    background-color: var(--colour-primary-dark);
+}
+
+.site-name {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.site-header a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px var(--space);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.icon-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background-color: var(--colour-primary);
+    border-radius: 50%;
+}
+
+/* Rotating banner */
+.banner {
+    padding: 8px var(--space);
+    text-align: center;
+    background-color: #ffe082;
+}
+
+.banner p {
+    margin: 0;
+    font-weight: bold;
+}
+
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: var(--space);
+}
+
+h1,
+h2,
+h4 {
+    color: var(--colour-primary-dark);
+}
+
+.welcome {
+    text-align: justify;
+}
+
+.hero-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+}
+
+.muted {
+    color: #999999;
+}
+
+/* Study rooms */
+.rooms {
+    width: 900px;
+    margin-bottom: var(--space);
+    border-collapse: collapse;
+    background-color: var(--colour-surface);
+}
+
+.rooms th,
+.rooms td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #d0d7de;
+    white-space: nowrap;
+}
+
+.dot {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+.dot-free {
+    background-color: #2e7d32;
+}
+
+.dot-booked {
+    background-color: #c62828;
+}
+
+/* Buttons */
+.button {
+    display: inline-block;
+    padding: 8px var(--space);
+    font: inherit;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: var(--colour-primary);
+    border: 2px solid var(--colour-primary);
+    border-radius: var(--radius);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button-secondary {
+    color: var(--colour-primary-dark);
+    background-color: var(--colour-surface);
+}
+
+.events li {
+    margin-bottom: 8px;
+}
+
+/* Form */
+form {
+    padding: var(--space);
+    background-color: var(--colour-surface);
+    border-radius: var(--radius);
+}
+
+.field {
+    margin-bottom: var(--space);
+}
+
+label {
+    display: block;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+select {
+    width: 100%;
+    padding: 8px;
+    font: inherit;
+    border: 1px solid #767676;
+    border-radius: 4px;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.checkbox input {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+}
+
+.checkbox label {
+    font-weight: normal;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.error-message {
+    margin: 4px 0 0;
+    font-weight: bold;
+    color: var(--colour-error);
+}
+
+.error-message:empty {
+    display: none;
+}
+
+.form-status:not(:empty),
+.room-message:not(:empty) {
+    padding: var(--space);
+    font-weight: bold;
+    color: var(--colour-primary-dark);
+    background-color: #f3e5f5;
+    border-left: 6px solid var(--colour-primary);
+}
+
+/* Footer */
+.site-footer {
+    padding: var(--space);
+    color: #ffffff;
+    background-color: var(--colour-primary-dark);
+}
+
+/* Developer tool: not part of the library's page */
+.dev-tool {
+    max-width: 760px;
+    margin: calc(var(--space) * 2) auto;
+    padding: var(--space);
+    color: #ffffff;
+    background-color: #263238;
+    border-radius: var(--radius);
+}
+
+.dev-tool h2 {
+    margin-top: 0;
+    color: #ffffff;
+}
+
+.dev-tool-button {
+    padding: 8px var(--space);
+    font: inherit;
+    font-weight: bold;
+    color: #1a1a1a;
+    background-color: #ffdd00;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.dev-tool-summary {
+    font-weight: bold;
+}
+
+.dev-tool-results li {
+    margin-bottom: 6px;
+}
+
+.dev-tool-results code {
+    color: #ffdd00;
+}
+
+/* Write your CSS below */
+

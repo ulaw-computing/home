@@ -323,7 +323,11 @@
                                     <span class="preview-page-title" id="previewPageTitle" title="Your page's &lt;title&gt;"></span>
                                 </div>
                             <div class="preview-controls">
-                                <button class="preview-control-btn" id="fullscreenBtn" title="Fullscreen preview">
+                                <button class="preview-control-btn" id="previewToggleBtn" aria-expanded="true" aria-controls="preview" title="Hide the preview">
+                                    <span class="preview-toggle-icon" aria-hidden="true">▾</span>
+                                    <span class="preview-toggle-text">Hide</span>
+                                </button>
+                                <button class="preview-control-btn" id="fullscreenBtn"
                                     <span class="fullscreen-icon">⛶</span>
                                     <span class="fullscreen-text">Fullscreen</span>
                                 </button>

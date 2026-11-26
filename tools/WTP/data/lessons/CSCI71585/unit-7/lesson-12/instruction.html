@@ -1,0 +1,122 @@
+<h1>Tutorial</h1> <!--Lesson 12: Consolidation: Audit and Fix-->
+<p>In this final lesson, you will bring together everything from this unit to <strong>audit</strong> a web page for a client, against both its users' needs and WCAG 2.2 AA, and then <strong>fix</strong> it. This is the work a professional web developer does when asked to review and improve an existing site.</p>
+<p>As in the consolidation lessons of the previous units, there are no step-by-step instructions: you have a brief, two personas, a process to follow, and a checklist. If you are unsure about something, look back at the relevant lesson.</p>
+<br>
+
+<h2>The Brief</h2>
+<p>Hollin Lane Community Library is run by the local council. Its manager has received complaints that the library's home page is hard to use, and has been reminded that, as a public sector website, it must meet <strong>WCAG 2.2 AA</strong> under the 2018 accessibility regulations. She has asked you to:</p>
+<ol>
+    <li>Audit the home page for usability and accessibility problems, recording each one.</li>
+    <li>Fix every problem you find, without removing any of the library's content or features.</li>
+    <li>Write a short accessibility statement for the page.</li>
+</ol>
+<p>The page's HTML, CSS and JavaScript are in the editor. At the bottom of the JS tab is the audit tool you wrote in lesson 10, and its panel is below the page in the preview.</p>
+<br>
+
+<h2>The Personas</h2>
+<h3>Aisha Rahman</h3>
+<ul>
+    <li><strong>Background:</strong> 19, a first-year college student, who is dyslexic.</li>
+    <li><strong>Goals:</strong> find out when a study room is free, book it, and find the exam revision sessions.</li>
+    <li><strong>Frustrations:</strong> long, dense paragraphs; text that moves while she is reading; links that do not say where they go, especially when her phone reads the page aloud to her.</li>
+    <li><strong>Context:</strong> uses her phone, often with its text-to-speech feature, between lessons.</li>
+</ul>
+
+<h3>Dennis Wood</h3>
+<ul>
+    <li><strong>Background:</strong> 68, retired. He has low vision, and arthritis in his hands.</li>
+    <li><strong>Goals:</strong> join the library online, and find out about the Large Print Book Group.</li>
+    <li><strong>Frustrations:</strong> pale text, pages that break when he zooms in, losing track of where he is on the page, and forms that do not tell him whether they have worked.</li>
+    <li><strong>Context:</strong> uses a laptop with the browser zoomed to 200%, and the keyboard rather than the mouse, as it is easier on his hands.</li>
+</ul>
+<br>
+
+<h2>Stage 1: Audit</h2>
+<p>Work through the page in this order, recording every problem as you go. Do not fix anything yet: a complete audit first lets you see the size of the job and prioritise.</p>
+<ol>
+    <li><strong>Journeys (lessons 1 to 4):</strong> walk through each persona's goals on the page, in a narrow pop-out for Aisha, and zoomed in with the keyboard for Dennis. Note every pain point, and every usability heuristic broken.</li>
+    <li><strong>Automated audit (lesson 10):</strong> click <strong>Run audit</strong>, and record what it finds.</li>
+    <li><strong>Perceivable (lesson 6):</strong> text alternatives, information shown by colour alone, contrast (use your contrast checker from lesson 6, or WebAIM's online checker), and reflow at a narrow width.</li>
+    <li><strong>Operable (lesson 7):</strong> a full keyboard test in the pop-out: skip link, focus visibility, focus order, whether everything can be reached and used, and moving content.</li>
+    <li><strong>Understandable and robust (lessons 8 and 9):</strong> language, title, labels, input purpose, predictable behaviour, error messages, status messages, duplicate ids, and any ARIA mistakes.</li>
+    <li><strong>Inclusive design (lesson 11):</strong> plain language, and any dark patterns.</li>
+</ol>
+<p>Record your audit in a comment at the top of the HTML, one problem per line, using this format:</p>
+<pre><code class="language-html">&lt;!--
+    Audit log
+    Problem | Where | Who it affects | WCAG criterion or heuristic | Severity | Fix
+    Search link hidden from screen readers but focusable | header | screen reader users | 4.1.2 | Serious | remove aria-hidden, add a name
+    ...
+--&gt;</code></pre>
+<div class="tip-box"><strong>💡 Tip:</strong> There are more than twenty problems on this page, covering every lesson in this unit. When you think you have found them all, compare your list with the one at the end of this lesson.</div>
+<br>
+
+<h2>Stage 2: Prioritise</h2>
+<p>Using the severity scale from lesson 11, mark each problem as critical, serious, minor or cosmetic. Problems that stop Aisha or Dennis completing their goals, such as controls that cannot be reached with the keyboard, are critical, and come first.</p>
+<br>
+
+<h2>Stage 3: Fix</h2>
+<p>Fix the problems, starting with the most severe. Some guidance:</p>
+<ul>
+    <li>Prefer native HTML to ARIA, and change the HTML before adding JavaScript.</li>
+    <li>Keep every piece of content and every feature. The library still wants its banner messages, its study room table, its events list, and its joining form, including the option to hear about partner offers.</li>
+    <li>Rename the vague navigation labels to describe what users will find. You can choose the new labels, but explain your choice in your audit log.</li>
+    <li>Rewrite the welcome paragraph in plain English, and put the top tasks first.</li>
+    <li>The study room booking does not work yet, but the button still needs to be a real, working button that shows its message.</li>
+    <li>For the joining form, follow lessons 4 and 8: proper labels, autocomplete, a helpful error message linked to its field, no automatic submission, no reset button, and a clear confirmation in a live region when it succeeds.</li>
+</ul>
+<p>Re-run the audit tool after each group of fixes, and use the <strong>Hide</strong> button on the preview to give yourself more room to edit.</p>
+<br>
+
+<h2>Stage 4: Re-test</h2>
+<p>When you have fixed everything, test again: run the audit, repeat the keyboard test in the pop-out, check the page at a narrow width and at 200% zoom, and walk through both personas' journeys once more. A fix can sometimes introduce a new problem, so a full re-test is always worth doing.</p>
+<br>
+
+<h2>Stage 5: Accessibility Statement</h2>
+<p>Following the outline in lesson 11, write a short accessibility statement for the page, in a comment at the end of your HTML. It should say how far the page now meets WCAG 2.2 AA, list anything that is still a problem, such as the study room booking not yet working online, and tell users how to get help or report a problem.</p>
+<br>
+
+<h2>Did You Find Them All?</h2>
+<p>Compare your audit with this list only once you have finished your own.</p>
+<details>
+    <summary>Reveal the list of problems</summary>
+    <ul>
+        <li><strong>Usability:</strong> a long, jargon-filled welcome paragraph, with no top tasks; vague navigation labels (Services, Resources, Info) and no current page marked; three "Click here" links; no confirmation when the form is sent; a Clear button that wipes the form; a pre-ticked box for partner offers (a dark pattern, and not valid consent).</li>
+        <li><strong>Perceivable:</strong> the decorative books image has no <code>alt</code> attribute; the study room status is shown only by a coloured dot; the pale grey text (<code>#999999</code>) fails contrast; the room table has a fixed width of 900 pixels and does not wrap, so it breaks reflow; the welcome text is justified, which is harder to read.</li>
+        <li><strong>Operable:</strong> the focus outline is removed from everything; there is no skip link; the Book a room control is a <code>&lt;div&gt;</code> that cannot be reached or used with the keyboard; one link has <code>tabindex="3"</code>; the banner changes every 2.5 seconds with no way to pause it, and ignores reduced motion.</li>
+        <li><strong>Understandable:</strong> no <code>lang</code> attribute; the title is just "Home"; the name and email inputs use placeholders instead of labels; no <code>autocomplete</code> or <code>type="email"</code>; choosing a library submits the form; the postcode error just says "Invalid", is not linked to its field, and does not set <code>aria-invalid</code>.</li>
+        <li><strong>Robust and ARIA:</strong> <code>id="events"</code> is used twice; the search link is focusable but has <code>aria-hidden="true"</code>, and has no accessible name; the submit button's <code>aria-label="Send"</code> does not match its visible text, failing 2.5.3 Label in Name; the form's status message has no live region role.</li>
+        <li><strong>Structure:</strong> the headings jump from <code>&lt;h1&gt;</code> to <code>&lt;h4&gt;</code>.</li>
+    </ul>
+</details>
+<br>
+
+<h2>Check Your Page</h2>
+<p>Your page is complete when:</p>
+<ul>
+    <li>The audit tool reports no problems.</li>
+    <li>Your audit log records every problem, with its criterion or heuristic, severity and fix.</li>
+    <li>Aisha can find and use the study room information and the revision sessions on a narrow screen, with nothing moving unless she chooses.</li>
+    <li>Dennis can reach and use everything with the keyboard, always see where the focus is, read all the text, and join the library with clear feedback, at 200% zoom.</li>
+    <li>Every link and button has a clear name that matches its visible text, and every image has a suitable <code>alt</code>.</li>
+    <li>No information is shown by colour alone, and all text passes the contrast check.</li>
+    <li>Choosing from the menu no longer submits the form, and the partner offers box is no longer ticked by default.</li>
+    <li>Your accessibility statement is honest about anything that is not yet fixed.</li>
+    <li>The HTML passes the W3C validator.</li>
+</ul>
+<p>Make sure you download your work using the <strong>Download</strong> button. If you can, open it through Live Server and run Lighthouse and WAVE on it, as you learned in lesson 10, and compare their findings with yours.</p>
+<br>
+
+<h2>Unit Summary</h2>
+<p>In this unit, you have learned to:</p>
+<ul>
+    <li>Design around users, using personas, scenarios, user stories, journeys and top tasks.</li>
+    <li>Organise a site's information architecture, and build navigation that shows users where they are.</li>
+    <li>Turn a wireframe into a visual design, using design tokens, visual hierarchy, readable typography and plain English.</li>
+    <li>Evaluate and improve usability with Nielsen's heuristics.</li>
+    <li>Explain who accessibility affects, how assistive technology works, the UK law, and the structure of WCAG 2.2.</li>
+    <li>Make content perceivable, operable, understandable and robust, and calculate contrast ratios.</li>
+    <li>Use ARIA correctly, following its rules, and build an accessible tabs component.</li>
+    <li>Test accessibility with automated tools, manual checks and screen readers, and understand the limits of each.</li>
+    <li>Plan and run usability tests, measure usability with the System Usability Scale, design inclusively, avoid dark patterns, and write an accessibility statement.</li>
+</ul>

@@ -1,0 +1,230 @@
+<h1>Tutorial</h1> <!--Lesson 7: Operable-->
+<p>The second WCAG principle is that content must be <strong>operable</strong>: every control and every part of the page must work for everyone, whatever they use to control their computer. Many people never use a mouse. They use the keyboard, a switch, voice control or a screen reader, all of which rely on the page working from the keyboard.</p>
+<p>The starter code contains the leisure centre's Class Timetable page. It looks fine and works with a mouse, but it is very hard to use with a keyboard. You will find out why, and fix it. Whenever you see a <strong>Try It</strong> section, make that change in the editor before moving on.</p>
+<br>
+
+<h2>Testing With the Keyboard</h2>
+<p>Keyboard users move around a page with a small set of keys:</p>
+<ul>
+    <li><kbd>Tab</kbd> moves to the next link or control, and <kbd>Shift</kbd> + <kbd>Tab</kbd> moves back.</li>
+    <li><kbd>Enter</kbd> follows a link or presses a button.</li>
+    <li><kbd>Space</kbd> presses a button or ticks a checkbox. On anything else, it scrolls the page.</li>
+    <li>Arrow keys move within some controls, such as radio buttons and menus.</li>
+    <li><kbd>Escape</kbd> closes dialogs and menus.</li>
+</ul>
+<p>Testing with the keyboard is the single most useful accessibility check you can do yourself, and you will do it throughout this lesson.</p>
+<div class="warning-box"><strong>⚠️ Warning:</strong> Do your keyboard testing in the <strong>pop-out</strong> preview. In the inline preview, pressing <kbd>Tab</kbd> past the end of your page moves into the platform's own controls, which makes it hard to tell what belongs to your page. In the pop-out, the page fills the whole window. Click inside the page once before you start pressing <kbd>Tab</kbd>.</div>
+
+<h3>Try It</h3>
+<ol>
+    <li>Click <strong>Pop Out</strong>. The inline preview hides itself while the pop-out is open.</li>
+    <li>In the pop-out, press <kbd>Tab</kbd> repeatedly, and try to filter the timetable to Tuesday and save a class to your favourites, without using the mouse.</li>
+    <li>Make a note, in a comment at the top of the HTML, of every problem you meet. You should find at least five.</li>
+</ol>
+<br>
+
+<h2>Everything Must Work From the Keyboard</h2>
+<p><strong>2.1.1 Keyboard</strong> (level A) says that everything a page does must work from a keyboard. The day filter and the favourite stars fail this completely: you cannot even reach them with <kbd>Tab</kbd>.</p>
+<p>The reason is in the HTML. The day options are <code>&lt;div&gt;</code> elements and the stars are <code>&lt;span&gt;</code> elements, with click listeners in JavaScript. A <code>&lt;div&gt;</code> looks like anything you want with CSS, but it does not behave like a button. A real <code>&lt;button&gt;</code> element gives you, for free:</p>
+<ul>
+    <li>A place in the tab order, so keyboard users can reach it.</li>
+    <li>Activation with both <kbd>Enter</kbd> and <kbd>Space</kbd>, which fires a <code>click</code> event, so your existing click listener works unchanged.</li>
+    <li>The <strong>role</strong> of button, so screen readers announce it as one.</li>
+    <li>Support for <code>disabled</code>, and for forms.</li>
+</ul>
+<p>Making a <code>&lt;div&gt;</code> behave the same takes a role, a <code>tabindex</code>, a keyboard listener and more, and is easy to get wrong. The rule is simple: <strong>if it does something, use a <code>&lt;button&gt;</code>; if it goes somewhere, use a link</strong>.</p>
+<br>
+
+<h3>Toggle Buttons</h3>
+<p>The day options and the stars are both <strong>toggle buttons</strong>: they are either on or off. The <code>aria-pressed</code> attribute tells screen readers their state, so a user hears, for example, <em>"Tuesday, toggle button, pressed"</em>:</p>
+<pre><code class="language-html">&lt;button type="button" class="day-option" data-day="all" aria-pressed="true"&gt;All days&lt;/button&gt;
+&lt;button type="button" class="day-option" data-day="Monday" aria-pressed="false"&gt;Monday&lt;/button&gt;</code></pre>
+<p>The JavaScript then updates <code>aria-pressed</code>, rather than a class, and the starter CSS already styles <code>[aria-pressed="true"]</code>, so the look and the state always match.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Change the four day options from <code>&lt;div&gt;</code> elements to <code>&lt;button type="button"&gt;</code> elements, as above, with <code>aria-pressed="true"</code> on <em>All days</em> and <code>aria-pressed="false"</code> on the others. Remove the <code>selected</code> class.</li>
+    <li>In the JS tab, in the day filter's listener, replace the line that toggles the <code>selected</code> class with one that sets <code>aria-pressed</code>:
+<pre><code class="language-javascript">item.setAttribute("aria-pressed", String(item === option));</code></pre>
+    </li>
+    <li>Change each favourite star to a toggle button with a clear name, as the star symbol alone means little to a screen reader:
+<pre><code class="language-html">&lt;button type="button" class="favourite" aria-pressed="false" aria-label="Save Spin to favourites"&gt;☆&lt;/button&gt;</code></pre>
+    Use the right class name in each label. The <code>title</code> attribute is not enough: it only appears when hovering with a mouse, and many screen readers ignore it.</li>
+    <li>In the favourites listener, update <code>aria-pressed</code> as well as the star:
+<pre><code class="language-javascript">const isFavourite = star.getAttribute("aria-pressed") === "true";
+star.setAttribute("aria-pressed", String(!isFavourite));
+star.textContent = isFavourite ? "☆" : "★";</code></pre>
+    </li>
+    <li>In the pop-out, check you can now reach every day option and star with <kbd>Tab</kbd>, and use them with both <kbd>Enter</kbd> and <kbd>Space</kbd>.</li>
+</ol>
+<br>
+
+<h2>Seeing Where the Focus Is</h2>
+<p>While you were tabbing, could you tell which element had focus? The starter CSS contains this rule:</p>
+<pre><code class="language-css">*:focus {
+    outline: none;
+}</code></pre>
+<p>It removes the focus outline from everything, so keyboard users have no idea where they are. It is like hiding the mouse pointer. <strong>2.4.7 Focus Visible</strong> (level AA) requires a visible focus indicator.</p>
+<p>A focus indicator must also be easy to see against whatever is behind it. <strong>1.4.11 Non-text Contrast</strong> requires 3:1 against adjacent colours, which is hard for a single colour on a page with both light and dark areas. This page has a dark header and a light body, so a two-colour ring works best: a bright yellow inner ring, which stands out on dark backgrounds, inside a near-black outer ring, which stands out on light ones:</p>
+<pre><code class="language-css">:focus-visible {
+    outline: 3px solid #1a1a1a;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #ffdd00;
+}</code></pre>
+<p><code>:focus-visible</code>, which you used in the CSS unit, shows the ring when the user is using the keyboard, but not after every mouse click. The <code>box-shadow</code> draws the yellow ring just outside the element's edge, and the outline draws the dark ring just outside that.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Delete the <code>*:focus</code> rule from the starter CSS.</li>
+    <li>Add the <code>:focus-visible</code> rule above below the comment at the end of the CSS.</li>
+    <li>In the pop-out, tab through the page again. Check you can see the focus clearly on the dark header links and on the light buttons below.</li>
+</ol>
+<br>
+
+<h3>Focus Must Not Be Hidden</h3>
+<p>The header is <strong>sticky</strong>: it stays at the top of the screen while the page scrolls. Tab backwards up the timetable from the footer, in a short pop-out window. When the browser scrolls a focused element into view, it can end up underneath the header, completely hidden. <strong>2.4.11 Focus Not Obscured (Minimum)</strong>, new in WCAG 2.2 at level AA, requires that a focused element is never entirely hidden by other content.</p>
+<p>The CSS property <code>scroll-padding-top</code> tells the browser to leave room at the top when it scrolls something into view. Sticky headers also take up a large share of small screens, so it is common to make them scroll away normally on phones:</p>
+<pre><code class="language-css">html {
+    scroll-padding-top: 140px;
+}
+
+@media (max-width: 599px) {
+    .site-header {
+        position: static;
+    }
+}</code></pre>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add the two rules above, and check again in a short pop-out window that focused elements are never hidden under the header.</li>
+</ol>
+<br>
+
+<h2>A Sensible Focus Order</h2>
+<p><strong>2.4.3 Focus Order</strong> (level A) says that focus must move through the page in an order that makes sense. Press <kbd>Tab</kbd> once at the top of the page: focus jumps straight to <em>Sign in</em>, at the end of the navigation, and then goes back to the start. This is caused by <code>tabindex="1"</code> on that link.</p>
+<p>The <code>tabindex</code> attribute has three kinds of value:</p>
+<ul>
+    <li><code>tabindex="0"</code> adds an element to the normal tab order, in its place in the HTML. It is occasionally needed for custom components.</li>
+    <li><code>tabindex="-1"</code> lets JavaScript focus an element with <code>focus()</code>, without adding it to the tab order. You used this for the status message in lesson 4.</li>
+    <li>A <strong>positive</strong> value, such as <code>tabindex="1"</code>, moves the element ahead of everything else in the tab order. This almost always creates a confusing order, and should never be used.</li>
+</ul>
+<p>The best tab order is the order of the HTML, so write the HTML in a logical order, and let the CSS handle the visual layout.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Remove <code>tabindex="1"</code> from the Sign in link, and check that focus now moves through the navigation in order.</li>
+</ol>
+<br>
+
+<h2>Skip Links</h2>
+<p>Every time a keyboard user loads a page on this site, they must press <kbd>Tab</kbd> eight times to get past the header before reaching the content. On a site with a large menu, it can be fifty. <strong>2.4.1 Bypass Blocks</strong> (level A) requires a way to skip repeated content. The usual solution is a <strong>skip link</strong>: the first link on the page, which jumps to the main content:</p>
+<pre><code class="language-html">&lt;a href="#main" class="skip-link"&gt;Skip to main content&lt;/a&gt;</code></pre>
+<p>A skip link is normally hidden off screen, and appears when it receives focus, so it does not get in the way of mouse users but is the first thing keyboard users meet:</p>
+<pre><code class="language-css">.skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 100;
+    padding: 8px 16px;
+    font-weight: bold;
+    color: #1a1a1a;
+    background-color: #ffdd00;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}</code></pre>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add the skip link as the very first element inside <code>&lt;body&gt;</code>. The <code>&lt;main&gt;</code> element already has <code>id="main"</code>.</li>
+    <li>Add the CSS above.</li>
+    <li>Reload the pop-out by making any small change, click at the top of the page, and press <kbd>Tab</kbd>. The skip link appears. Press <kbd>Enter</kbd>, then <kbd>Tab</kbd> again: focus moves to the first control in the main content.</li>
+</ol>
+<br>
+
+<h2>Enough Time, and Moving Content</h2>
+<p>The notices at the top of the timetable change every three seconds. That is too fast for many people to read, including people who read slowly, people using magnification who see only part of the notice at once, and screen reader users, who may hear it change halfway through. Moving content also distracts people with attention difficulties.</p>
+<p>Guideline 2.2 says users must have enough time to read and use content. <strong>2.2.2 Pause, Stop, Hide</strong> (level A) requires a way to pause any content that moves or updates automatically for more than five seconds.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>In the HTML, after the notice paragraph, add a pause button: <code>&lt;button type="button" class="pause-button" id="pause-notices"&gt;Pause notices&lt;/button&gt;</code>.</li>
+    <li>In the JS tab, below the comment, make the button stop and restart the notices, changing its text to match:
+<pre><code class="language-javascript">const pauseButton = document.querySelector("#pause-notices");
+
+pauseButton.addEventListener("click", () =&gt; {
+    if (noticeTimer) {
+        clearInterval(noticeTimer);
+        noticeTimer = null;
+        pauseButton.textContent = "Play notices";
+    } else {
+        noticeTimer = setInterval(showNextNotice, 6000);
+        pauseButton.textContent = "Pause notices";
+    }
+});</code></pre>
+    </li>
+    <li>In the starter code, change the interval from 3000 to 6000 milliseconds, so each notice stays long enough to read.</li>
+    <li>Users who have asked their system to reduce motion should not have content changing on its own at all. Below your pause code, stop the notices straight away for those users, using the media query from the last unit:
+<pre><code class="language-javascript">if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    clearInterval(noticeTimer);
+    noticeTimer = null;
+    pauseButton.textContent = "Play notices";
+}</code></pre>
+    </li>
+    <li>Give the pause button a style in the CSS, so that it looks like a button: a white background, a border in the primary blue, padding and rounded corners.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> <strong>2.2.1 Timing Adjustable</strong> (level A) covers time limits, such as a booking that expires. Users must be able to turn off, adjust or extend them, unless the limit is essential, such as an auction.</div>
+<br>
+
+<h2>Other Operable Criteria</h2>
+<p>A few more criteria under this principle are worth knowing:</p>
+<ul>
+    <li><strong>2.1.2 No Keyboard Trap</strong> (level A): users must never get stuck. If focus can move into something, such as an embedded map or a pop-up, it must be able to move out with standard keys. Dialogs opened with <code>showModal()</code>, from the last unit, deliberately keep focus inside them, but <kbd>Escape</kbd> always closes them, so they are not traps.</li>
+    <li><strong>2.3.1 Three Flashes or Below Threshold</strong> (level A): nothing may flash more than three times a second, as flashing can trigger seizures.</li>
+    <li><strong>2.4.4 Link Purpose (In Context)</strong> (level A): the purpose of each link must be clear from its text and context, as you saw with "click here" in lesson 1.</li>
+    <li><strong>2.5.7 Dragging Movements</strong> (level AA, new in WCAG 2.2): anything done by dragging, such as reordering a list or using a slider, must also be possible with single clicks or taps.</li>
+    <li><strong>2.5.8 Target Size (Minimum)</strong> (level AA, new in WCAG 2.2): targets at least 24 by 24 pixels, as you learned in lesson 4. The stars here are 44 pixels, which is better still.</li>
+</ul>
+<br>
+
+<h2>Check Your Page</h2>
+<p>Your day filter and first timetable entry should now be similar to this:</p>
+<pre><code class="language-html">&lt;div class="day-filter"&gt;
+    &lt;button type="button" class="day-option" data-day="all" aria-pressed="true"&gt;All days&lt;/button&gt;
+    &lt;button type="button" class="day-option" data-day="Monday" aria-pressed="false"&gt;Monday&lt;/button&gt;
+    &lt;button type="button" class="day-option" data-day="Tuesday" aria-pressed="false"&gt;Tuesday&lt;/button&gt;
+    &lt;button type="button" class="day-option" data-day="Wednesday" aria-pressed="false"&gt;Wednesday&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;ul class="timetable" id="timetable"&gt;
+    &lt;li class="session" data-day="Monday"&gt;
+        &lt;div&gt;
+            &lt;h2&gt;Spin&lt;/h2&gt;
+            &lt;p&gt;Monday, 6:30pm · Studio&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;button type="button" class="favourite" aria-pressed="false" aria-label="Save Spin to favourites"&gt;☆&lt;/button&gt;
+        &lt;a href="book.html?class=spin" class="button"&gt;Book Spin&lt;/a&gt;
+    &lt;/li&gt;
+    ...</code></pre>
+<p>Then do a final keyboard test in the pop-out, and check that:</p>
+<ul>
+    <li>The first <kbd>Tab</kbd> shows the skip link, and it jumps to the main content.</li>
+    <li>Focus moves through the page in a logical order, and is always clearly visible.</li>
+    <li>No focused element is ever hidden under the header.</li>
+    <li>Every day option and star can be reached, and used with <kbd>Enter</kbd> and <kbd>Space</kbd>.</li>
+    <li>The notices can be paused, and do not move at all when reduced motion is turned on.</li>
+</ul>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>Which keys do keyboard users rely on, and what does each do?</li>
+    <li>What does a <code>&lt;button&gt;</code> give you that a <code>&lt;div&gt;</code> with a click listener does not?</li>
+    <li>What does <code>aria-pressed</code> tell screen reader users?</li>
+    <li>Why is removing the focus outline so harmful, and why does a two-colour focus ring help?</li>
+    <li>What problem does <code>scroll-padding-top</code> solve?</li>
+    <li>What do <code>tabindex="0"</code>, <code>tabindex="-1"</code> and a positive <code>tabindex</code> each do, and which should you avoid?</li>
+    <li>What is a skip link, and which success criterion does it meet?</li>
+    <li>Why does automatically changing content need a pause control?</li>
+</ul>
+<p>In the next lesson, you will look at the last two principles, Understandable and Robust.</p>

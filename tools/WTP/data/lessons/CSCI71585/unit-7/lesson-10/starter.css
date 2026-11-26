@@ -1,0 +1,147 @@
+:root {
+    --colour-primary: #00579b;
+    --colour-primary-dark: #003c6c;
+    --colour-background: #f4f7fa;
+    --colour-surface: #ffffff;
+    --colour-text: #222222;
+    --space: 16px;
+    --radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--colour-text);
+    background-color: var(--colour-background);
+}
+
+:focus-visible {
+    outline: 3px solid #1a1a1a;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #ffdd00;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space);
+    background-color: var(--colour-primary-dark);
+}
+
+.site-name {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.site-header a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.icon-link {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background-color: var(--colour-primary);
+    border-radius: 50%;
+}
+
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: var(--space);
+}
+
+h1,
+h2,
+h3 {
+    color: var(--colour-primary-dark);
+}
+
+.event,
+.newsletter {
+    margin-bottom: var(--space);
+    padding: 4px var(--space) var(--space);
+    background-color: var(--colour-surface);
+    border-radius: var(--radius);
+}
+
+.event img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+}
+
+.newsletter input {
+    width: 100%;
+    max-width: 320px;
+    padding: 8px;
+    font: inherit;
+    border: 1px solid #767676;
+    border-radius: 4px;
+}
+
+.button {
+    min-width: 44px;
+    min-height: 40px;
+    padding: 8px var(--space);
+    font: inherit;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: var(--colour-primary);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+/* Developer tool: not part of the leisure centre's page */
+.dev-tool {
+    max-width: 760px;
+    margin: calc(var(--space) * 2) auto;
+    padding: var(--space);
+    color: #ffffff;
+    background-color: #263238;
+    border-radius: var(--radius);
+}
+
+.dev-tool h2 {
+    margin-top: 0;
+    color: #ffffff;
+}
+
+.dev-tool-button {
+    padding: 8px var(--space);
+    font: inherit;
+    font-weight: bold;
+    color: #1a1a1a;
+    background-color: #ffdd00;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.dev-tool-summary {
+    font-weight: bold;
+}
+
+.dev-tool-results li {
+    margin-bottom: 6px;
+}
+
+.dev-tool-results code {
+    color: #ffdd00;
+}
+
+/* Write your CSS below */
+

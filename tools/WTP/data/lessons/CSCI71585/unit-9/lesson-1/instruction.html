@@ -1,0 +1,166 @@
+<h1>Tutorial</h1> <!--Lesson 1: The Threat Landscape-->
+<p>In Advanced Front-End Technologies lesson 11, you met cross-site scripting, SQL injection and the idea that nothing in the browser can be trusted. This unit goes much further. You will learn how attackers think, how passwords, sessions and permissions are protected, how to harden and maintain a website once it is live, and how to keep it fast, available and within the law.</p>
+<p>This first lesson sets the scene. It explains what security is protecting, the language security professionals use, how to think systematically about what could go wrong with a website, and the most common risks to web applications today. This lesson is mostly reading, so there is no code editor. Its <strong>Try It</strong> activities are thinking and planning tasks: write your answers in your notes.</p>
+<br>
+
+<h2>Why Security Matters</h2>
+<p>Every website connected to the internet is attacked, whether or not anyone has heard of it. Most attacks are not aimed at a particular site: automated programs, often called <strong>bots</strong>, scan millions of sites every day looking for known weaknesses, such as an out-of-date plugin, a default password or a form that is open to injection. A small personal site is just as likely to be scanned as a large company's.</p>
+<p>When an attack succeeds, the consequences can be serious:</p>
+<ul>
+    <li><strong>For users:</strong> stolen personal details, passwords and payment cards, which can lead to fraud and identity theft.</li>
+    <li><strong>For organisations:</strong> lost trust and customers, the cost of investigating and recovering, and fines. In the UK, the Information Commissioner's Office (ICO) can fine organisations that fail to protect personal data under UK GDPR.</li>
+</ul>
+<p>Two well-known UK cases show how ordinary web weaknesses lead to major breaches. In 2015, attackers used <strong>SQL injection</strong> on TalkTalk's website to steal the personal details of over 150,000 customers, and the ICO fined the company £400,000. In 2018, attackers changed a <strong>third-party JavaScript library</strong> used on British Airways' website, so that it sent customers' payment details to the attackers as they typed them, and the ICO fined the airline £20 million. You will learn how to prevent both kinds of attack in this unit.</p>
+<br>
+
+<h2>What Security Protects: The CIA Triad</h2>
+<p>Information security is usually described in terms of three properties, known as the <strong>CIA triad</strong>:</p>
+<ul>
+    <li><strong>Confidentiality:</strong> information can only be seen by the people who should see it. A breach of confidentiality is someone reading another user's bookings, or stealing a database of email addresses.</li>
+    <li><strong>Integrity:</strong> information is accurate, and can only be changed by the people who should change it. A breach of integrity is someone changing prices, cancelling other people's bookings, or adding a malicious script to a page.</li>
+    <li><strong>Availability:</strong> the service works when people need it. A breach of availability is a site being knocked offline by a flood of traffic, or a database being deleted with no backup.</li>
+</ul>
+<p>Every security measure in this unit protects at least one of these. When you meet a new attack, it helps to ask which of the three it threatens.</p>
+<p>Three related ideas come up throughout the unit:</p>
+<ul>
+    <li><strong>Authentication:</strong> checking who someone is, such as with a password.</li>
+    <li><strong>Authorisation:</strong> checking what they are allowed to do, such as whether they can see a particular booking.</li>
+    <li><strong>Accountability:</strong> recording who did what, so that actions can be traced, such as in a log.</li>
+</ul>
+<br>
+
+<h2>The Language of Security</h2>
+<p>Security professionals use a few terms precisely. Using them correctly makes your own writing about security clearer:</p>
+<ul>
+    <li><strong>Asset:</strong> anything of value that needs protecting, such as customer data, the site's content, or the site being available.</li>
+    <li><strong>Vulnerability:</strong> a weakness that could be exploited, such as a form that builds SQL queries from user input.</li>
+    <li><strong>Threat:</strong> something that could exploit a vulnerability and cause harm, such as an attacker, a bot, or even an accidental deletion by a member of staff.</li>
+    <li><strong>Exploit:</strong> a particular way of taking advantage of a vulnerability, such as the <code>' OR '1'='1</code> input you saw in the last unit.</li>
+    <li><strong>Risk:</strong> how likely it is that a threat exploits a vulnerability, combined with how much harm it would cause. Risks are often rated by <strong>likelihood</strong> and <strong>impact</strong>, so that the most serious can be dealt with first.</li>
+    <li><strong>Control</strong> or <strong>mitigation:</strong> something that reduces a risk, such as a parameterised query, a firewall or a backup.</li>
+    <li><strong>Attack surface:</strong> all the places where an attacker could try to get in or cause harm.</li>
+</ul>
+<br>
+
+<h2>The Attack Surface of a Website</h2>
+<p>A web application has more entry points than most people realise. For the leisure centre's booking system, its attack surface includes:</p>
+<ul>
+    <li><strong>Every input:</strong> form fields, search boxes, addresses and their query strings, cookies and file uploads. Anything the user can send is under the attacker's control.</li>
+    <li><strong>The connection:</strong> data travelling between the browser and the server, which could be read or changed if it is not encrypted.</li>
+    <li><strong>The server and its software:</strong> the web server, the programming language, frameworks and plugins, all of which can have vulnerabilities.</li>
+    <li><strong>The database:</strong> where the most valuable data usually lives.</li>
+    <li><strong>Third-party code:</strong> scripts and libraries loaded from other sites, as in the British Airways attack.</li>
+    <li><strong>Administration:</strong> admin pages, hosting accounts, code repositories, and the passwords that protect them.</li>
+    <li><strong>People:</strong> staff can be tricked into giving away passwords, through <strong>phishing</strong> emails and fake login pages.</li>
+</ul>
+<p>Reducing the attack surface, for example by removing unused features, closing admin pages to the public and loading fewer third-party scripts, is one of the simplest ways to improve security.</p>
+<br>
+
+<h2>Threat Modelling</h2>
+<p><strong>Threat modelling</strong> means thinking systematically about what could go wrong with a system, before attackers find out for you. It is best done during design, when problems are cheapest to fix, and repeated as the system changes. A widely used approach, from the security researcher Adam Shostack, asks four questions:</p>
+<ol>
+    <li><strong>What are we working on?</strong> Describe the system: its parts, the data it holds, and how data moves between them.</li>
+    <li><strong>What can go wrong?</strong> List the threats.</li>
+    <li><strong>What are we going to do about it?</strong> Decide on controls for each threat, starting with the highest risks.</li>
+    <li><strong>Did we do a good job?</strong> Check that the controls work, and that nothing was missed.</li>
+</ol>
+<br>
+
+<h3>Describing the System</h3>
+<p>The first step is usually a <strong>data flow diagram</strong>: a simple drawing of the parts of a system and the data that flows between them. For a typical booking site, it would show the user's browser, the web server, the database and an email service, with arrows for each flow of data, such as <em>login details</em> or <em>booking request</em>.</p>
+<p>The most important lines on the diagram are the <strong>trust boundaries</strong>: the points where data crosses from something you do not control into something you do. The boundary between the browser and the server is the most important on any website. Everything that crosses it, in either direction, must be treated with suspicion.</p>
+<br>
+
+<h3>Finding Threats With STRIDE</h3>
+<p>To make sure no kind of threat is forgotten, Microsoft developed <strong>STRIDE</strong>, a checklist of six kinds of threat. For each part of the system, you ask whether each one could happen:</p>
+<ul>
+    <li><strong>Spoofing:</strong> pretending to be someone else, such as logging in with a stolen password. Threatens authentication.</li>
+    <li><strong>Tampering:</strong> changing data that should not be changed, such as altering the price in a booking request. Threatens integrity.</li>
+    <li><strong>Repudiation:</strong> denying having done something, when there is no record to prove it. Threatens accountability.</li>
+    <li><strong>Information disclosure:</strong> revealing data to people who should not see it, such as another user's bookings, or a detailed error message that reveals the database structure. Threatens confidentiality.</li>
+    <li><strong>Denial of service:</strong> stopping the service working for others, such as flooding it with requests. Threatens availability.</li>
+    <li><strong>Elevation of privilege:</strong> gaining more power than you should have, such as an ordinary user reaching the admin pages. Threatens authorisation.</li>
+</ul>
+<br>
+
+<h3>Try It</h3>
+<p>The leisure centre wants to let members book classes online. Members log in with an email address and password, see the class timetable, book or cancel places, and see a list of their own bookings. Staff log in to an admin page to add classes and see everyone's bookings. The site sends a confirmation email for each booking. Bookings are stored in a database.</p>
+<ol>
+    <li>Describe the system in words, as you would draw it: list its parts, the data each one holds, and the flows of data between them. Mark where the trust boundaries are.</li>
+    <li>List the assets that need protecting.</li>
+    <li>For each letter of STRIDE, write at least one threat to this system, and a control that would reduce it.</li>
+    <li>Rate each threat's likelihood and impact as low, medium or high, and decide which three you would deal with first.</li>
+</ol>
+<details>
+    <summary>Reveal some example answers</summary>
+    <ul>
+        <li><strong>Parts:</strong> the member's browser, the staff member's browser, the web server, the database, and the email service. The main trust boundaries are between each browser and the server, and between the server and the email service.</li>
+        <li><strong>Assets:</strong> members' personal details and passwords, the booking records, the admin page, the site's availability, and the centre's reputation.</li>
+        <li><strong>Spoofing:</strong> an attacker logs in with passwords leaked from another site. Controls: rate limiting, checking for breached passwords, and offering multi-factor authentication (lesson 3).</li>
+        <li><strong>Tampering:</strong> a member edits a request to book a full class, or to change the price. Control: the server checks every request, never trusting values sent by the browser (lesson 6).</li>
+        <li><strong>Repudiation:</strong> a member claims they never cancelled a booking. Control: the server logs bookings and cancellations, with times (lesson 11).</li>
+        <li><strong>Information disclosure:</strong> a member changes the booking number in an address to see someone else's booking; or SQL injection reveals the whole database. Controls: authorisation checks on every request (lesson 6) and parameterised queries (lesson 5).</li>
+        <li><strong>Denial of service:</strong> a flood of requests takes the site offline as classes are released. Controls: rate limiting and a content delivery network (lesson 10).</li>
+        <li><strong>Elevation of privilege:</strong> a member reaches the admin page by guessing its address. Control: the server checks the user's role on every admin request, not just by hiding the link (lesson 6).</li>
+        <li><strong>Likely priorities:</strong> stolen passwords, other members' data being exposed, and the admin page, because each is quite likely and would cause serious harm.</li>
+    </ul>
+</details>
+<br>
+
+<h2>Security Principles</h2>
+<p>A few principles guide good security decisions, whatever the technology:</p>
+<ul>
+    <li><strong>Never trust input:</strong> treat everything from outside your code as potentially hostile, and check it on the server.</li>
+    <li><strong>Defence in depth:</strong> use several layers of protection, so that if one fails, another still stands. You saw this in the last unit, when the comment wall checked web addresses both in the form and when displaying them.</li>
+    <li><strong>Least privilege:</strong> give every user, program and account only the access it needs, and no more.</li>
+    <li><strong>Secure by default:</strong> the default settings should be the safe ones, such as accounts that start with the lowest permissions.</li>
+    <li><strong>Fail securely:</strong> when something goes wrong, the system should end up in a safe state, such as denying access, rather than allowing it, and showing users a plain message, not technical details.</li>
+    <li><strong>Keep it simple:</strong> complex systems are harder to understand, and so harder to secure. Every extra feature is extra attack surface.</li>
+    <li><strong>No security through obscurity:</strong> hiding something, such as an admin page with an unusual address, is not protection. Assume attackers know how your system works.</li>
+</ul>
+<br>
+
+<h2>The OWASP Top 10</h2>
+<p>The <strong>Open Worldwide Application Security Project</strong> (OWASP) is a non-profit organisation that publishes free guidance on web security. Its best-known publication, the <strong>OWASP Top 10</strong>, lists the ten most critical security risks to web applications, based on data from real applications and a survey of security professionals. It is updated every few years. The current edition, <strong>OWASP Top 10:2025</strong>, lists:</p>
+<ol>
+    <li><strong>Broken Access Control:</strong> users can see or do things they should not be allowed to. Lesson 6.</li>
+    <li><strong>Security Misconfiguration:</strong> insecure settings, such as default passwords, detailed error messages or missing security headers. Lesson 7.</li>
+    <li><strong>Software Supply Chain Failures:</strong> vulnerable or compromised third-party code, libraries and tools. Lesson 8.</li>
+    <li><strong>Cryptographic Failures:</strong> sensitive data that is not encrypted, or encrypted badly, such as passwords stored in plain text, or pages sent without HTTPS. Lessons 2 and 3.</li>
+    <li><strong>Injection:</strong> untrusted data being run as code, such as SQL injection and cross-site scripting. Lesson 5.</li>
+    <li><strong>Insecure Design:</strong> security flaws built into the design itself, which careful coding cannot fix. Threat modelling, in this lesson, is the main defence.</li>
+    <li><strong>Authentication Failures:</strong> weaknesses in logging in and sessions, such as allowing unlimited password guesses. Lessons 3 and 4.</li>
+    <li><strong>Software or Data Integrity Failures:</strong> trusting code or data without checking it has not been changed. Lesson 8.</li>
+    <li><strong>Security Logging and Alerting Failures:</strong> attacks going unnoticed because nothing is recorded or watched. Lesson 11.</li>
+    <li><strong>Mishandling of Exceptional Conditions:</strong> errors and unexpected situations handled in unsafe ways, such as failing open, or revealing internal details. Lessons 1 and 11.</li>
+</ol>
+<p>Notice that injection, which topped the list for many years, has moved down as frameworks have made safe queries the default, while broken access control has been first since the 2021 edition.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Open the <a href="https://owasp.org/Top10/" target="_blank" rel="noopener">OWASP Top 10</a> and read the page for <strong>Broken Access Control</strong>. Note two example attack scenarios it gives.</li>
+    <li>Look back at your threat model. Which of your threats belong to which Top 10 categories?</li>
+</ol>
+<br>
+
+<h2>Security, Ethics and the Law</h2>
+<p>Learning how attacks work is essential for defending against them, but the same knowledge can cause real harm. In the UK, the <strong>Computer Misuse Act 1990</strong> makes it a criminal offence to access a computer system, or its data, without permission, even if you do not change or take anything, and even if you are "only testing".</p>
+<div class="warning-box"><strong>⚠️ Warning:</strong> Only ever test the security of systems you own, or have clear written permission to test. Throughout this unit, you will only attack pages that you have built yourself, inside this platform. Never try the techniques from this unit on a real website, including the university's.</div>
+<p>Professional security testers, called <strong>penetration testers</strong>, always work under a signed agreement that sets out exactly what they may test. Many organisations also run <strong>vulnerability disclosure programmes</strong>, which explain how to report a weakness you discover by accident, safely and legally.</p>
+<br>
+
+<h2>Check Your Understanding</h2>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>Why are small, little-known websites attacked as often as large ones?</li>
+    <li>What do confidentiality, integrity and availability each mean? Give a web example of a breach of each.</li>
+    <li>What is the difference between authentication and authorisation?</li>
+    <li>What is the difference between a vulnerability, a threat and a risk?</li>
+    <li>What is the attack surface of a website, and how can it be reduced?</li>
+    <li>What are the four questions of threat modelling, and why is it best done during design?</li>
+    <li>What is a trust boundary, and which is the most important one on any website?</li>
+    <li>What does each letter of STRIDE stand for?</li>
+    <li>What is the OWASP Top 10, and which risk is first in the 2025 edition?</li>
+    <li>What does the Computer Misuse Act 1990 mean for how you practise security skills?</li>
+</ul>
+<p>In the next lesson, you will learn how HTTPS protects data on its way between the browser and the server.</p>

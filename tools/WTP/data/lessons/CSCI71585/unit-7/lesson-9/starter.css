@@ -1,0 +1,138 @@
+:root {
+    --colour-primary: #00579b;
+    --colour-primary-dark: #003c6c;
+    --colour-background: #f4f7fa;
+    --colour-surface: #ffffff;
+    --colour-text: #222222;
+    --colour-border: #d0d7de;
+    --space: 16px;
+    --radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding-bottom: 120px; /* Room for the accessibility view at the bottom */
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--colour-text);
+    background-color: var(--colour-background);
+}
+
+:focus-visible {
+    outline: 3px solid #1a1a1a;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #ffdd00;
+}
+
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px var(--space);
+    padding: var(--space);
+    background-color: var(--colour-primary-dark);
+}
+
+.site-name {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.site-header a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px var(--space);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: var(--space);
+}
+
+h1,
+h2 {
+    color: var(--colour-primary-dark);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: var(--space);
+}
+
+.button {
+    display: inline-block;
+    padding: 8px var(--space);
+    font: inherit;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: var(--colour-primary);
+    border: 2px solid var(--colour-primary);
+    border-radius: var(--radius);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button-secondary {
+    color: var(--colour-primary-dark);
+    background-color: var(--colour-surface);
+}
+
+.pool-info {
+    margin-bottom: var(--space);
+    padding: 4px var(--space) var(--space);
+    background-color: var(--colour-surface);
+    border-radius: var(--radius);
+}
+
+/* ---------- Accessibility view: you do not need to change this ---------- */
+.a11y-view {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 10px var(--space);
+    font-family: "Courier New", monospace;
+    font-size: 0.95rem;
+    color: #ffffff;
+    background-color: #263238;
+    border-top: 4px solid #ffdd00;
+}
+
+.a11y-view-heading {
+    margin: 0 0 4px;
+    font-family: Arial, sans-serif;
+    font-size: 0.8rem;
+    color: #cfd8dc;
+}
+
+.a11y-view-output {
+    margin: 0;
+    font-weight: bold;
+}
+
+.a11y-view-warning {
+    color: #ffab91;
+}
+
+/* Write your CSS below */
+

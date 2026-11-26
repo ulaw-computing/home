@@ -1,0 +1,276 @@
+<h1>Tutorial</h1> <!--Lesson 3: From Wireframe to Design-->
+<p>In the last two lessons, you decided what users need and how a site's content should be organised. The next step is deciding what each page should look like. Designers rarely jump straight to colours and fonts: they first sketch the layout as a <strong>wireframe</strong>, then turn it into a finished visual design.</p>
+<p>In this lesson you will read a wireframe for the leisure centre's Fitness Classes page, and turn it into a finished design in CSS, making decisions about layout, hierarchy, typography, readability and colour as you go. The HTML is complete, and the CSS is almost empty. Whenever you see a <strong>Try It</strong> section, make that change in the editor before moving on.</p>
+<br>
+
+<h2>From Idea to Design</h2>
+<p>Designs usually develop through several stages, each with more detail, or <strong>fidelity</strong>, than the last:</p>
+<ol>
+    <li><strong>Sketches:</strong> quick drawings on paper, to explore several ideas in minutes.</li>
+    <li><strong>Wireframes:</strong> simple, usually grey, diagrams of a page's layout. They show what goes where and how important each part is, but not how it looks.</li>
+    <li><strong>Mockups:</strong> detailed images of the finished design, with real colours, fonts, images and content.</li>
+    <li><strong>Prototypes:</strong> clickable versions that users can try, to test a design before it is built.</li>
+</ol>
+<p>Working from low to high fidelity lets you settle the most important decisions first. It is quick to move a box in a wireframe, and there is no point choosing the perfect shade of blue for a button that turns out to be in the wrong place. Leaving out colour and style also keeps early discussions focused on structure and priority, rather than on personal taste.</p>
+<p>Designers draw wireframes and mockups on paper or in design tools such as Figma or Penpot. On small projects, it is common to go from a wireframe straight to code, as you will in this lesson.</p>
+<br>
+
+<h2>Reading a Wireframe</h2>
+<p>Here is the wireframe for the Fitness Classes page, at desktop and mobile widths. The numbered notes, called <strong>annotations</strong>, explain decisions that a picture alone cannot show.</p>
+<p><img src="images/unit-7/classes-wireframe.svg" alt="Wireframe of the Fitness Classes page. On desktop: a header with the logo and six navigation links; breadcrumbs; the heading and a two-line introduction; a filter bar with Day and Level menus and a Show button; a grid of six class cards in two columns, each with a class name, a line of details, a Level tag, another line and a Book button; and a Need help choosing box with a phone button in a sidebar on the right. On mobile: the navigation becomes a Menu button, the breadcrumbs become a single back link, the filters stack, the cards are in one column with full-width Book buttons, and the help box moves below the classes." style="max-width: 100%; height: auto; border: 1px solid #ccc;"></p>
+<p><a href="images/unit-7/classes-wireframe.svg" target="_blank" rel="noopener">Open the wireframe at full size in a new tab</a>, so that you can keep it beside the editor while you work.</p>
+<ol>
+    <li><strong>Heading and introduction:</strong> the largest text on the page, followed by a short explanation.</li>
+    <li><strong>Filters:</strong> menus to narrow the classes by day and level.</li>
+    <li><strong>Class cards:</strong> the main content. Every card has the same parts in the same order (name, day and time, level, spaces left, and a Book button), so that users can compare classes at a glance.</li>
+    <li><strong>Help box:</strong> secondary content. It sits beside the classes on desktop, and after them on mobile.</li>
+    <li><strong>Mobile Book buttons:</strong> on small screens, each Book button fills the width of its card, giving a large target for a thumb.</li>
+</ol>
+<p>Notice what the wireframe <strong>does</strong> decide: the layout, the order of content, what is grouped together, and how important each part is, through size and position. It also shows how the layout changes on a small screen. Notice what it <strong>does not</strong> decide: colours, fonts, exact sizes and spacing. Those are the decisions you will make in this lesson, guided by the wireframe and the brand.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Read through the starter HTML, and find the part that matches each area of the wireframe. Notice that the help box comes <strong>after</strong> <code>&lt;main&gt;</code> in the HTML. The mobile wireframe shows it after the classes, which is the HTML's natural order, so only the desktop layout needs CSS to move it to the side.</li>
+    <li>Look at the preview. The content is all there, but without design it has no hierarchy: it is hard to tell what matters most, or where one class ends and the next begins.</li>
+</ol>
+<br>
+
+<h2>Design Tokens</h2>
+<p>A visual design is built from a small set of agreed values: the colours, the font sizes and the spacing. These are often called <strong>design tokens</strong>. Deciding them first, and storing them as custom properties, as you learned in the last unit, keeps the whole design consistent.</p>
+<p>The leisure centre's <strong>brand guidelines</strong> give its colours: a primary blue, <code>#00579b</code>, and a dark blue, <code>#003c6c</code>, on a very light grey background, <code>#f4f7fa</code>. Body text is a dark grey, <code>#222222</code>, with a lighter grey, <code>#555555</code>, for less important text.</p>
+<p>For font sizes, a <strong>type scale</strong> gives a set of sizes that look related, rather than sizes chosen one at a time. Each size is the one below it multiplied by the same ratio, here 1.25. For spacing, a scale of multiples of 8 pixels gives the same effect: everything lines up, and the gaps feel deliberate.</p>
+<pre><code class="language-css">:root {
+    /* Colours, named by their role */
+    --colour-primary: #00579b;
+    --colour-primary-dark: #003c6c;
+    --colour-background: #f4f7fa;
+    --colour-surface: #ffffff;
+    --colour-text: #222222;
+    --colour-muted: #555555;
+    --colour-border: #d0d7de;
+    --colour-focus: #ffb300;
+
+    /* Type scale: each step is 1.25 times the one below */
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-md: 1.25rem;
+    --text-lg: 1.563rem;
+    --text-xl: 1.953rem;
+    --text-xxl: 2.441rem;
+
+    /* Spacing scale: multiples of 8px */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-xxl: 48px;
+
+    --radius: 8px;
+}</code></pre>
+<p>Colours are named by their <strong>role</strong>, such as <code>--colour-primary</code>, rather than by what they look like, such as <code>--blue</code>. If the brand changes, the names still make sense.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add the <code>:root</code> rule above to the CSS tab, below the comment.</li>
+    <li>Add a <code>body</code> rule that sets the font size to <code>var(--text-base)</code>, the line height to <code>1.6</code>, the text colour to <code>var(--colour-text)</code>, and the background colour to <code>var(--colour-background)</code>.</li>
+</ol>
+<div class="tip-box"><strong>💡 Tip:</strong> From now on, use only the tokens for colours, font sizes and spacing. If you find yourself typing a new value, ask whether one of the tokens would do. This is how professional design systems, such as the GOV.UK Design System, keep large sites consistent.</div>
+<br>
+
+<h2>Layout</h2>
+<p>Start with the large structure, exactly as the wireframe does. On wide screens, the page has two columns: the main content, and the help box beside it. The cards inside the main content form their own grid:</p>
+<pre><code class="language-css">.page {
+    display: grid;
+    gap: var(--space-xl);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--space-lg);
+}
+
+@media (min-width: 900px) {
+    .page {
+        grid-template-columns: 1fr 280px;
+        align-items: start;
+    }
+}
+
+.class-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--space-md);
+}</code></pre>
+<p>This is <strong>mobile-first</strong>: the single column is the default, and the media query adds the sidebar only when there is room for it, matching the two wireframes.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add the layout rules above, and check the help box moves beside the classes in a wide preview, and below them in a narrow one.</li>
+    <li>Style the header to match the wireframe: a flex container with the site name on the left and the navigation list on the right, with a <code>var(--colour-primary-dark)</code> background, white links without underlines, and the navigation links in a row. Mark the current section with a bottom border and bold text, as you did in the last lesson.</li>
+</ol>
+<br>
+
+<h2>Visual Hierarchy</h2>
+<p><strong>Visual hierarchy</strong> is the order in which the eye notices things on a page. A clear hierarchy lets users see at once what matters most, and scan the rest. You control it with:</p>
+<ul>
+    <li><strong>Size:</strong> larger things are noticed first.</li>
+    <li><strong>Weight and colour:</strong> bold and strongly coloured text stands out more than light text.</li>
+    <li><strong>Position:</strong> people read from the top left, so the most important content goes there.</li>
+    <li><strong>Space:</strong> things with more space around them look more important.</li>
+</ul>
+<p>Designers also rely on how people naturally group what they see, described by the <strong>Gestalt principles</strong>:</p>
+<ul>
+    <li><strong>Proximity:</strong> things close together seem related. The parts of one class card should be closer to each other than to the next card.</li>
+    <li><strong>Similarity:</strong> things that look the same seem to have the same job. Every Book button should look the same.</li>
+    <li><strong>Alignment:</strong> things lined up on the same edge look organised. The cards' buttons should line up across each row.</li>
+</ul>
+
+<h3>Try It</h3>
+<ol>
+    <li>Style the <code>h1</code> as the top of the hierarchy: <code>var(--text-xxl)</code>, a line height of <code>1.2</code>, the dark blue, and margins from the spacing scale.</li>
+    <li>Style the class cards. Give each one a white background, a thin border in <code>var(--colour-border)</code>, rounded corners, and padding. Make it a flex column with a small gap between its parts, so they are grouped by proximity:
+<pre><code class="language-css">.class-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg) var(--space-lg);
+    background-color: var(--colour-surface);
+    border: 1px solid var(--colour-border);
+    border-radius: var(--radius);
+}</code></pre>
+    </li>
+    <li>Within each card, set the hierarchy: the class name as <code>var(--text-lg)</code> in the dark blue with no margin, the time and place in the muted grey, and the spaces left in bold, as it is what users check before booking. Remove the default margins from the card's paragraphs.</li>
+    <li>Give the card's button <code>margin-top: auto</code>, which pushes it to the bottom of the card, so that buttons line up across each row even when cards have different amounts of text.</li>
+</ol>
+<br>
+
+<h2>Typography and Readability</h2>
+<p>Text is most of the web, so its design matters more than anything else on the page. A few rules make text much easier to read:</p>
+<ul>
+    <li><strong>Line length:</strong> lines of about 45 to 75 characters are the most comfortable to read. Longer lines make it hard to find the start of the next one. The <code>ch</code> unit is roughly the width of one character, so <code>max-width: 65ch</code> keeps a paragraph to a readable length.</li>
+    <li><strong>Line height:</strong> body text needs space between its lines, about 1.5 times the font size. Headings can be tighter.</li>
+    <li><strong>Size:</strong> body text should be at least 16 pixels, which is the browser's default of <code>1rem</code>.</li>
+    <li><strong>Alignment:</strong> left-aligned text is easiest to read. Justified text, aligned to both edges, creates uneven gaps between words, which some readers, including many with dyslexia, find hard to follow.</li>
+    <li><strong>Capitals:</strong> blocks of text in capitals are harder to read, as words lose their shapes. Save them for very short labels, if at all.</li>
+</ul>
+
+<h3>Try It</h3>
+<ol>
+    <li>Style the introduction: <code>max-width: 65ch</code>, <code>var(--text-md)</code>, and a margin below it from the spacing scale.</li>
+    <li>Make the preview very wide, and check the introduction stays at a comfortable line length.</li>
+</ol>
+<br>
+
+<h3>Plain English</h3>
+<p>Readability is about the words as well as the design. Read the introduction in the starter HTML aloud. It is one sentence of 43 words, full of formal words such as <em>facilitates</em> and <em>ascertained</em>, and it is hard to tell what it is asking you to do.</p>
+<p><strong>Plain English</strong> means writing so that people can understand something the first time they read it. It helps everyone, including people reading in a second language, people with cognitive or learning disabilities, and anyone in a hurry:</p>
+<ul>
+    <li>Use short sentences, of about 15 to 20 words on average.</li>
+    <li>Use common words: <em>help</em> rather than <em>facilitate</em>, <em>check</em> rather than <em>ascertain</em>.</li>
+    <li>Write in the active voice: <em>book your place</em>, rather than <em>a booking can be made</em>.</li>
+    <li>Put the most important information first.</li>
+</ul>
+
+<h3>Try It</h3>
+<ol>
+    <li>Rewrite the introduction in plain English, in two short sentences that say what the classes are and what to do next. For example: <em>Group classes for every fitness level, from gentle yoga to high-intensity training. Check the spaces left on each class, then book your place online.</em></li>
+</ol>
+<br>
+
+<h2>Colour</h2>
+<p>Colour should support the hierarchy, not compete with it. A common approach is to use mostly neutral colours, the brand's main colour for important elements such as buttons and headings, and a small amount of an accent colour for highlights.</p>
+<p>Two rules always apply:</p>
+<ul>
+    <li><strong>Contrast:</strong> text must stand out clearly from its background. You will learn the exact requirements and how to measure them in lesson 6. All the colours in this lesson have been checked.</li>
+    <li><strong>Not colour alone:</strong> colour can help users scan, but it must never be the only way information is shown. The level tags on the cards are coloured, but they also contain the level in words, so users who cannot tell the colours apart lose nothing.</li>
+</ul>
+
+<h3>Try It</h3>
+<ol>
+    <li>Style the buttons, with one consistent style for every main action: bold white text on the primary blue, padding from the spacing scale, rounded corners, no underline, and the dark blue on hover. Give <code>.button-secondary</code> a white background with dark blue text, for the less common waiting list action. Add a focus style using <code>var(--colour-focus)</code>.</li>
+    <li>Style the level tags as rounded labels, with a small bold font and these checked colour pairs:
+<pre><code class="language-css">.level {
+    padding: 2px var(--space-sm);
+    font-size: var(--text-sm);
+    font-weight: bold;
+    border-radius: 999px;
+}
+
+.level-all { color: #003c6c; background-color: #e3ecf6; }
+.level-beginner { color: #1b5e20; background-color: #e3f2e5; }
+.level-intermediate { color: #6d4c00; background-color: #fff3cd; }
+.level-advanced { color: #8e1b17; background-color: #fde2e1; }</code></pre>
+    </li>
+    <li>Style the filters bar, the help box and the footer, using only the tokens. The help box is secondary, so keep it calmer than the cards, for example with a white background and a coloured top border.</li>
+</ol>
+<br>
+
+<h2>Following the Mobile Wireframe</h2>
+<p>The mobile wireframe makes two more decisions: the heading is a little smaller, so it does not fill the small screen, and each Book button fills the width of its card (annotation 5). Larger targets are easier to tap, as you will learn in the next lesson.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add a media query for screens narrower than 600 pixels that reduces the <code>h1</code> to <code>var(--text-xl)</code>, the introduction to <code>var(--text-base)</code>, and makes the card buttons full width with extra padding:
+<pre><code class="language-css">@media (max-width: 599px) {
+    .class-card .button {
+        width: 100%;
+        padding: var(--space-md);
+    }
+}</code></pre>
+    </li>
+    <li>Use the <strong>Hide</strong> button on the preview to give the editor more room while you work, and <strong>Show</strong> to check your changes.</li>
+</ol>
+<br>
+
+<h2>Comparing With the Wireframe</h2>
+<h3>Try It</h3>
+<ol>
+    <li>Pop out the preview, and compare it with the desktop wireframe. Check each annotation: is the hierarchy the same? Do the cards look alike and line up? Is the help box clearly secondary?</li>
+    <li>Make the pop-out window narrow, and compare it with the mobile wireframe in the same way.</li>
+</ol>
+<div class="tip-box"><strong>💡 Tip:</strong> Keep a short record of your design decisions and the reason for each one, such as "full-width buttons on mobile, for larger tap targets". This is a <strong>design rationale</strong>. It helps you stay consistent, and it is how you explain and justify your design to a client or a marker.</div>
+<br>
+
+<h2>Check Your Page</h2>
+<p>Your card styles should be similar to this:</p>
+<pre><code class="language-css">.class-card h2 {
+    margin: 0;
+    font-size: var(--text-lg);
+    color: var(--colour-primary-dark);
+}
+
+.class-card p {
+    margin: 0;
+}
+
+.class-time {
+    color: var(--colour-muted);
+}
+
+.spaces {
+    font-weight: bold;
+}
+
+.class-card .button {
+    margin-top: auto;
+}</code></pre>
+<p>Also check that:</p>
+<ul>
+    <li>Colours, font sizes and spacing all come from the tokens in <code>:root</code>.</li>
+    <li>The page matches both wireframes, including the position of the help box.</li>
+    <li>The introduction is in plain English, and no wider than 65 characters a line.</li>
+    <li>Every button has the same style, apart from the secondary waiting list button.</li>
+    <li>Every link and button shows a clear focus outline when you press <kbd>Tab</kbd>.</li>
+</ul>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>What are the stages from sketch to prototype, and why work from low to high fidelity?</li>
+    <li>What does a wireframe decide, and what does it leave for the visual design?</li>
+    <li>What are design tokens, and why are colours named by their role?</li>
+    <li>What tools create visual hierarchy?</li>
+    <li>What do the Gestalt principles of proximity, similarity and alignment mean for the class cards?</li>
+    <li>Why limit line length, and how does <code>max-width: 65ch</code> do it?</li>
+    <li>What makes writing plain English?</li>
+    <li>Why do the level tags need words as well as colours?</li>
+</ul>
+<p>In the next lesson, you will learn the principles that make a website easy to use, and fix a page that breaks them.</p>

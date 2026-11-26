@@ -1,0 +1,139 @@
+<h1>Tutorial</h1> <!--Lesson 9: Deploying and Administering a Website-->
+<p>A website is not finished when its code works on a developer's computer. It has to be put on a server, given a domain name, updated safely, and looked after for as long as it is live, often for many years. This is the work of <strong>web administration</strong>, and many security incidents start here, with a forgotten domain renewal, an admin account without multi-factor authentication, or an untested change made directly on the live site.</p>
+<p>This lesson covers hosting, domain names, environments, version control workflows and the security of the accounts that control a site. It is mostly reading, so there is no code editor. Write your answers to the <strong>Try It</strong> activities in your notes.</p>
+<br>
+
+<h2>Types of Hosting</h2>
+<p><strong>Hosting</strong> means running a website on a server connected to the internet. The main options differ in how much control they give, and how much responsibility comes with it:</p>
+<ul>
+    <li><strong>Static hosting</strong>, such as GitHub Pages, Netlify or Cloudflare Pages, serves HTML, CSS, JavaScript and images exactly as they are. There is no server-side code or database, so there is very little to attack or maintain, and it is often free. It cannot run code such as PHP or store data on the server.</li>
+    <li><strong>Shared hosting</strong> puts many customers' sites on one server, managed by the hosting company. It is cheap and usually supports PHP and MySQL, but gives little control, and a problem with one site can affect others.</li>
+    <li><strong>Virtual private servers</strong> (VPS) and <strong>cloud virtual machines</strong> give you a whole server of your own, with full control. You are also responsible for everything on it: installing updates, configuring the firewall and web server, and backups.</li>
+    <li><strong>Platform as a service</strong> (PaaS), such as Heroku, Render or Azure App Service, runs your application code while the provider manages the servers and operating system.</li>
+    <li><strong>Serverless functions</strong> and <strong>containers</strong> run small pieces of code, or packaged applications, on demand, scaling automatically with traffic.</li>
+</ul>
+<p>Under the <strong>shared responsibility model</strong>, the provider secures what it manages, and the customer secures everything else. On static hosting, that is little more than your own files and account. On a VPS, it is almost everything above the hardware.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>For each of these, suggest a type of hosting and explain your choice: a student portfolio; a small business site with a contact form and a booking database; a ticket-selling site whose traffic jumps when tickets go on sale.</li>
+</ol>
+<br>
+
+<h2>Domain Names and DNS</h2>
+<p>A <strong>domain name</strong>, such as <code>riverside-leisure.example</code>, is rented, usually yearly, from a <strong>registrar</strong>. The <strong>Domain Name System</strong> (DNS) then converts it into the address of the server. The domain's owner controls its <strong>DNS records</strong>:</p>
+<ul>
+    <li><code>A</code> and <code>AAAA</code> records point a name to an IPv4 or IPv6 address.</li>
+    <li><code>CNAME</code> records make one name an alias for another, such as <code>www.riverside-leisure.example</code> pointing to <code>riverside-leisure.github.io</code>.</li>
+    <li><code>MX</code> records say which servers receive the domain's email.</li>
+    <li><code>TXT</code> records hold text, used to prove ownership of a domain to services such as GitHub, and for email security settings that stop others sending email that pretends to come from the domain.</li>
+</ul>
+<p>Each record has a <strong>time to live</strong> (TTL), which says how long other computers may remember it. Changes can take up to the TTL to reach everyone, so administrators lower the TTL a day or two before a planned move.</p>
+<p>Whoever controls a domain's DNS controls where its visitors go, and where its email is delivered, so domains need protecting:</p>
+<ul>
+    <li><strong>Renew on time</strong>, preferably automatically. When a domain expires, anyone can register it, and receive all of its visitors and email.</li>
+    <li><strong>Secure the registrar account</strong> with multi-factor authentication, and turn on the registrar's transfer lock.</li>
+    <li><strong>Remove records that are no longer used.</strong> A CNAME pointing to a service the organisation no longer uses can let someone else claim that service and take over the subdomain, known as <strong>subdomain takeover</strong>.</li>
+</ul>
+
+<h3>Try It</h3>
+<ol>
+    <li>The leisure centre wants <code>www.riverside-leisure.example</code> to show its GitHub Pages site, and its email to go to its email provider. Which types of DNS record does it need?</li>
+</ol>
+<details>
+    <summary>Reveal an example answer</summary>
+    <p>A <code>CNAME</code> record for <code>www</code> pointing to the organisation's <code>github.io</code> address, <code>MX</code> records for the email provider, and probably a <code>TXT</code> record to verify the domain with GitHub. If the bare domain, without <code>www</code>, should also work, it needs <code>A</code> and <code>AAAA</code> records for GitHub Pages' addresses, which GitHub's documentation lists.</p>
+</details>
+<br>
+
+<h2>Environments</h2>
+<p>Changes should never be made directly on the live site. Professional teams use separate <strong>environments</strong>:</p>
+<ul>
+    <li><strong>Development:</strong> each developer's own computer, where code is written and tried out.</li>
+    <li><strong>Testing or staging:</strong> a copy of the live site, set up in the same way, where changes are tested before release. It should use made-up test data, never copies of real customers' personal data.</li>
+    <li><strong>Production:</strong> the live site that real users see.</li>
+</ul>
+<p>Each environment has its own settings and secrets. A test environment must never be able to send real emails to customers or take real payments, and debug settings must never reach production, as you saw in Lesson 7.</p>
+<br>
+
+<h2>Version Control Workflows</h2>
+<p>You have used Git and GitHub throughout this module. For a site with real users, a few more habits matter:</p>
+<ul>
+    <li><strong>Branches:</strong> each change is made on its own branch, leaving the main branch always working and ready to deploy.</li>
+    <li><strong>Pull requests and code review:</strong> another developer reviews each change before it is merged. Reviewers look for security problems as well as bugs.</li>
+    <li><strong>Branch protection:</strong> settings that stop anyone, even an administrator, pushing directly to the main branch or merging without a review.</li>
+    <li><strong>Clear commit messages:</strong> a short summary of what changed and why, so that anyone can later find when a problem was introduced.</li>
+    <li><strong>Releases and tags:</strong> a named version, such as <code>v2.3.0</code>, marks exactly what was deployed, so it can be rebuilt or rolled back.</li>
+</ul>
+<p>A good commit message starts with a short summary in the imperative, as if giving an instruction, and adds detail if needed:</p>
+<pre><code class="language-html">Use parameterised queries for class search
+
+The search built SQL from user input, allowing SQL injection.
+Search results are unchanged.</code></pre>
+<p>Messages such as <code>fix</code>, <code>update</code> or <code>final version 2</code> tell future readers nothing.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Write a commit message for each of these changes: adding SRI hashes to the timetable's scripts; correcting a spelling mistake on the contact page; stopping members viewing other members' bookings.</li>
+</ol>
+<br>
+
+<h2>Deployment</h2>
+<p><strong>Deployment</strong> is putting a new version of the site live. Doing it by hand, for example by copying files to a server, is slow and easy to get wrong. Most teams use <strong>continuous integration and continuous deployment</strong> (CI/CD): when a change is pushed, an automated pipeline, such as <strong>GitHub Actions</strong>, runs the tests, checks dependencies and scans for secrets, as you did in Lesson 8, and deploys the site only if everything passes.</p>
+<p>Every deployment should be <strong>reversible</strong>. If a release causes problems, the team <strong>rolls back</strong> to the previous release, and investigates afterwards. Large changes are often released gradually, to a small share of users first.</p>
+<p>GitHub Pages is a simple example of automated deployment. When it is switched on in a repository's settings, every push to the chosen branch publishes the site within a few minutes. Its settings also let you add a custom domain and turn on <strong>Enforce HTTPS</strong>.</p>
+<div class="warning-box"><strong>⚠️ Warning:</strong> On GitHub Pages with a free account, the repository is public, so every file in it, and every earlier version of every file, can be read by anyone. Never put passwords, keys or personal data in a repository that publishes a site.</div>
+<br>
+
+<h2>Documentation</h2>
+<p>A site will be looked after by people who did not build it, including you, a year from now. Every repository should have a <code>README.md</code> file explaining:</p>
+<ul>
+    <li>What the project is, and where it is live.</li>
+    <li>How to set it up and run it locally.</li>
+    <li>How it is deployed, and how to roll back.</li>
+    <li>Which settings and secrets it needs, without the actual values.</li>
+    <li>Who maintains it, and how to report a problem or a security issue.</li>
+</ul>
+
+<h3>Try It</h3>
+<ol>
+    <li>On GitHub, look at the README of <a href="https://github.com/alphagov/govuk-frontend" target="_blank" rel="noopener">GOV.UK Frontend</a>, the code behind GOV.UK's design. Which of the points above does it cover, and how does it explain how to report a security issue?</li>
+    <li>Look at the same project's <strong>Releases</strong> page. How are the releases named, and what does each one describe?</li>
+    <li>Write an outline README for the leisure centre's site.</li>
+</ol>
+<br>
+
+<h2>Securing Administration</h2>
+<p>The accounts that control a website are worth more to an attacker than any single user's account. Anyone who can sign in to the registrar, the hosting, the repository or the CMS can change the whole site. Good practice includes:</p>
+<ul>
+    <li><strong>Multi-factor authentication</strong> on every administrative account, preferably with passkeys or security keys, as you saw in Lesson 3.</li>
+    <li><strong>Least privilege:</strong> give each person only the access they need. A content editor does not need access to the DNS settings.</li>
+    <li><strong>Individual accounts</strong>, never a shared login, so that every action can be traced to a person.</li>
+    <li><strong>Joiners and leavers:</strong> remove access on someone's last day, and review regularly who has access to what.</li>
+    <li><strong>Separate admin accounts</strong>, used only for administration, not for everyday email and browsing.</li>
+    <li><strong>Audit logs</strong>, which record who changed what and when. GitHub, registrars and hosting providers all keep them.</li>
+    <li><strong>Keeping everything updated:</strong> the server's operating system, the web server, the CMS and its plugins, and the site's dependencies. Out-of-date software is one of the most common ways in.</li>
+</ul>
+<p>Many organisations follow the UK government's <strong>Cyber Essentials</strong> scheme, which certifies five basic controls: firewalls, secure configuration, user access control, malware protection and security update management.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Write a one-page administration checklist for the leisure centre's website, covering its domain, hosting, repository and admin accounts. Include what should be checked each month and each year.</li>
+</ol>
+<br>
+
+<h2>Check Your Understanding</h2>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>What are the advantages and disadvantages of static hosting, shared hosting and a virtual private server?</li>
+    <li>What is the shared responsibility model?</li>
+    <li>What do <code>A</code>, <code>CNAME</code>, <code>MX</code> and <code>TXT</code> records do, and what is a TTL?</li>
+    <li>What can happen if a domain expires, or an unused DNS record is left in place?</li>
+    <li>Why do teams use separate development, testing and production environments?</li>
+    <li>What do branch protection and code review add to a Git workflow?</li>
+    <li>What makes a good commit message?</li>
+    <li>What does a CI/CD pipeline do, and why should every deployment be reversible?</li>
+    <li>What should a README include?</li>
+    <li>Why are administrative accounts such valuable targets, and how should they be protected?</li>
+</ul>
+<p>In the next lesson, you will measure and improve how fast a site loads, and look at how sites stay available under heavy traffic and attack.</p>

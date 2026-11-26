@@ -1,0 +1,260 @@
+<h1>Tutorial</h1> <!--Lesson 10: Testing Accessibility-->
+<p>In the last four lessons, you learned what makes a page accessible. This lesson is about how to <strong>check</strong>. Accessibility testing combines automated tools, which are fast but limited, with manual checks, which find what tools cannot, and, ideally, testing with disabled people.</p>
+<p>To understand what automated tools can and cannot do, you will write a small one yourself. The starter page lists the leisure centre's events, and has a number of accessibility problems. Below it is an <strong>Accessibility Audit</strong> panel, which you will program to find them. Whenever you see a <strong>Try It</strong> section, make that change in the editor before moving on.</p>
+<br>
+
+<h2>Automated Testing</h2>
+<p>Automated accessibility tools read a page's code and check it against rules that a computer can test. They are quick, consistent, and good at finding problems that are easy to miss by eye, such as a missing <code>alt</code> attribute or a duplicated id.</p>
+<p>But many accessibility questions need human judgement. A tool can tell that an image has alt text, but not whether the text is <strong>right</strong>. It can tell that a link has text, but not whether that text makes sense. It cannot tell whether the focus order is logical, whether a page makes sense to a screen reader user, or whether instructions are clear. When the UK Government Digital Service tested a range of automated tools against a page with deliberately planted problems, even the best tool found fewer than half of them.</p>
+<p>So automated testing is the <strong>first</strong> step, never the only one. A page that passes every automated check may still be very hard to use.</p>
+<br>
+
+<h2>Writing an Audit Script</h2>
+<p>Every automated tool works in the same basic way: it selects elements, tests each one against a rule, and reports the ones that fail. You will write checks for eight common problems, each linked to the WCAG success criterion it relates to.</p>
+<p>First, two helpers. The audit should only check the leisure centre's page, not the audit panel itself, and it needs somewhere to collect the problems it finds:</p>
+<pre><code class="language-javascript">// Selects elements on the page, ignoring the audit panel itself
+function pageElements(selector) {
+    return [...document.querySelectorAll(selector)]
+        .filter((element) =&gt; !element.closest(".dev-tool"));
+}
+
+let problems = [];
+
+function report(criterion, message, element) {
+    problems.push({ criterion: criterion, message: message, element: element });
+}</code></pre>
+<p>Then a function that clears the list, runs every check, and shows the results. The report is built with <code>createElement</code> and <code>textContent</code>, because it includes text from the page, and, as you learned in the last unit, text from elsewhere must never be added with <code>innerHTML</code>:</p>
+<pre><code class="language-javascript">function runAudit() {
+    problems = [];
+
+    // Checks go here
+
+    auditResults.replaceChildren();
+    problems.forEach((problem) =&gt; {
+        const item = document.createElement("li");
+        const criterion = document.createElement("code");
+        criterion.textContent = problem.criterion;
+        item.append(criterion, ` ${problem.message}`);
+        if (problem.element) {
+            item.append(` ${describeElement(problem.element)}`);
+        }
+        auditResults.append(item);
+    });
+
+    auditSummary.textContent = problems.length === 0
+        ? "No problems found by the automated checks. Now test by hand."
+        : `${problems.length} possible problems found.`;
+}
+
+auditButton.addEventListener("click", runAudit);</code></pre>
+<p>The <code>describeElement</code> function, already in the starter code, turns an element into a short description, such as <code>&lt;img src="images/unit-7/pool.svg"&gt;</code>, so that each problem says where it is.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add the two helpers and the <code>runAudit</code> function above to the JS tab.</li>
+    <li>Click <strong>Run audit</strong>. It reports no problems yet, because it has no checks.</li>
+</ol>
+<br>
+
+<h2>The Checks</h2>
+<p>Add each check below inside <code>runAudit</code>, where the comment <code>// Checks go here</code> is. After each one, click <strong>Run audit</strong> and check it finds what you expect.</p>
+
+<h3>1. Page Language and Title</h3>
+<pre><code class="language-javascript">if (!document.documentElement.lang) {
+    report("3.1.1", "The page has no lang attribute.", null);
+}
+
+const title = document.title.trim().toLowerCase();
+if (title === "" || title === "page" || title === "untitled" || title === "document") {
+    report("2.4.2", `The page title "${document.title}" does not describe the page.`, null);
+}</code></pre>
+<p><code>document.documentElement</code> is the <code>&lt;html&gt;</code> element.</p>
+
+<h3>2. Images Without Alt Attributes</h3>
+<pre><code class="language-javascript">pageElements("img").forEach((image) =&gt; {
+    if (!image.hasAttribute("alt")) {
+        report("1.1.1", "Image has no alt attribute.", image);
+    }
+});</code></pre>
+<p>This checks that the attribute exists, not that it has text, because <code>alt=""</code> is correct for decorative images.</p>
+
+<h3>3. Form Controls Without Labels</h3>
+<p>Form controls have a <code>labels</code> property, listing the <code>&lt;label&gt;</code> elements connected to them:</p>
+<pre><code class="language-javascript">pageElements("input, select, textarea").forEach((control) =&gt; {
+    const hasLabel = control.labels.length &gt; 0
+        || control.getAttribute("aria-label")
+        || control.getAttribute("aria-labelledby");
+    if (!hasLabel) {
+        report("3.3.2", "Form control has no label.", control);
+    }
+});</code></pre>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add checks 1 to 3, and run the audit after each. You should now have four problems.</li>
+</ol>
+<br>
+
+<h3>4. Links and Buttons Without Names</h3>
+<p>A link or button with no text, no <code>aria-label</code> and no image with alt text has no accessible name:</p>
+<pre><code class="language-javascript">pageElements("a[href], button").forEach((control) =&gt; {
+    const hasText = control.textContent.trim() !== "";
+    const hasLabel = control.getAttribute("aria-label") || control.getAttribute("aria-labelledby");
+    const hasImageAlt = [...control.querySelectorAll("img")].some((image) =&gt; image.alt.trim() !== "");
+    if (!hasText &amp;&amp; !hasLabel &amp;&amp; !hasImageAlt) {
+        report("4.1.2", "Link or button has no accessible name.", control);
+    }
+});</code></pre>
+<p>The <code>some</code> method returns <code>true</code> if the function returns <code>true</code> for at least one item in the array.</p>
+
+<h3>5. Vague Link Text</h3>
+<p>A tool cannot fully judge whether link text is clear, but it can flag phrases that are almost always unclear:</p>
+<pre><code class="language-javascript">const vagueText = ["click here", "here", "read more", "more", "link"];
+pageElements("a[href]").forEach((link) =&gt; {
+    if (vagueText.includes(link.textContent.trim().toLowerCase())) {
+        report("2.4.4", `Link text "${link.textContent.trim()}" does not say where the link goes.`, link);
+    }
+});</code></pre>
+
+<h3>6. Heading Structure</h3>
+<p>Screen reader users often move around a page by its headings, so the heading levels should form a sensible outline: one <code>&lt;h1&gt;</code>, and no levels skipped on the way down, such as an <code>&lt;h1&gt;</code> followed directly by an <code>&lt;h3&gt;</code>:</p>
+<pre><code class="language-javascript">const headings = pageElements("h1, h2, h3, h4, h5, h6");
+let previousLevel = 0;
+headings.forEach((heading) =&gt; {
+    const level = Number(heading.tagName[1]);
+    if (previousLevel &gt; 0 &amp;&amp; level &gt; previousLevel + 1) {
+        report("1.3.1", `Heading level jumps from h${previousLevel} to h${level}.`, heading);
+    }
+    previousLevel = level;
+});
+
+if (pageElements("h1").length !== 1) {
+    report("1.3.1", "The page should have exactly one h1.", null);
+}</code></pre>
+<p><code>heading.tagName[1]</code> is the second character of the tag name, such as the <code>3</code> in <code>H3</code>.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add checks 4 to 6, and run the audit after each.</li>
+</ol>
+<br>
+
+<h3>7. Duplicate IDs</h3>
+<p>An object can record each id the first time it is seen:</p>
+<pre><code class="language-javascript">const seenIds = {};
+pageElements("[id]").forEach((element) =&gt; {
+    if (seenIds[element.id]) {
+        report("4.1.2", `The id "${element.id}" is used more than once.`, element);
+    }
+    seenIds[element.id] = true;
+});</code></pre>
+
+<h3>8. Positive Tabindex</h3>
+<pre><code class="language-javascript">pageElements("[tabindex]").forEach((element) =&gt; {
+    if (Number(element.getAttribute("tabindex")) &gt; 0) {
+        report("2.4.3", "A positive tabindex changes the focus order.", element);
+    }
+});</code></pre>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add checks 7 and 8, and run the full audit. It should report ten possible problems.</li>
+    <li>In a comment at the top of the HTML, list each problem, and how you will fix it.</li>
+</ol>
+<br>
+
+<h2>Fixing the Problems</h2>
+<h3>Try It</h3>
+<ol>
+    <li>Fix every problem the audit found, using what you learned in lessons 6 to 9:
+        <ul>
+            <li>Add <code>lang="en"</code>, and a descriptive title.</li>
+            <li>Give the search link a name, with visually hidden text or an <code>aria-label</code>, and add <code>aria-hidden="true"</code> to its icon.</li>
+            <li>Give the pool image suitable alt text.</li>
+            <li>Change the event headings to <code>&lt;h2&gt;</code>.</li>
+            <li>Change <em>Click here</em> to <em>Find out about the Family Fun Swim</em>.</li>
+            <li>Remove the positive <code>tabindex</code>.</li>
+            <li>Remove the duplicate <code>id="content"</code> from the newsletter heading.</li>
+            <li>Give the email input a visible label, and the button the text <em>Sign up</em>.</li>
+        </ul>
+    </li>
+    <li>Run the audit again, until it reports no problems.</li>
+</ol>
+<br>
+
+<h2>What the Script Missed</h2>
+<p>Your audit now reports no problems, but the page is not yet fully accessible. Look at the Charity Spinathon image: its alt text is <em>"photo"</em>. It passes the check, because it has an <code>alt</code> attribute, but it tells a screen reader user nothing. Only a person can judge that.</p>
+<p>The same is true of much of WCAG. These checks need a person:</p>
+<ul>
+    <li><strong>Keyboard:</strong> can you reach and use everything, in a logical order, and always see the focus?</li>
+    <li><strong>Zoom and reflow:</strong> does the page work at 200% and 400% zoom, without sideways scrolling?</li>
+    <li><strong>Text alternatives:</strong> is each alt text accurate and useful in its context, and are decorative images empty?</li>
+    <li><strong>Headings and labels:</strong> do they describe their content clearly?</li>
+    <li><strong>Links:</strong> does every link make sense from its text and context?</li>
+    <li><strong>Colour and contrast:</strong> is anything shown by colour alone, and does all text pass the contrast check from lesson 6?</li>
+    <li><strong>Forms:</strong> are errors described clearly, and do they suggest a fix?</li>
+    <li><strong>Motion and timing:</strong> can moving content be paused, and is reduced motion respected?</li>
+    <li><strong>Screen reader:</strong> does the page make sense when heard rather than seen?</li>
+</ul>
+
+<h3>Try It</h3>
+<ol>
+    <li>Fix the Spinathon image's alt text.</li>
+    <li>Work through the manual checks above on the page, in the pop-out, and note anything else you find in your comment.</li>
+    <li>As an extra check for your script, add a rule that flags alt text which is a common placeholder word, such as <em>photo</em>, <em>image</em> or <em>picture</em>, or which ends in a file extension such as <em>.jpg</em>. This catches some poor alt text, but never all of it.</li>
+</ol>
+<br>
+
+<h2>Professional Testing Tools</h2>
+<p>Professional tools run hundreds of checks like yours. Three are widely used, and free:</p>
+<ul>
+    <li><strong>Lighthouse</strong>, built into Chrome's developer tools: open the <em>Lighthouse</em> tab, tick <em>Accessibility</em>, and run a report. It gives a score out of 100, and a list of failed checks.</li>
+    <li><strong>WAVE</strong>, from WebAIM: enter a published page's address at <a href="https://wave.webaim.org/" target="_blank" rel="noopener">wave.webaim.org</a>, or install its browser extension. It marks problems directly on the page, which makes them easy to find.</li>
+    <li><strong>axe DevTools</strong>, from Deque: a browser extension that adds an accessibility scanner to the developer tools. Its rules are also used by Lighthouse.</li>
+</ul>
+<div class="warning-box"><strong>⚠️ Warning:</strong> Do not run these tools on the preview in this editor. They would test the platform's own page, and inspecting the preview with the developer tools causes problems. Instead, download your work and open it through a local web server, such as Live Server, or test your published site.</div>
+<div class="info-box"><strong>ℹ️ Info:</strong> A Lighthouse score of 100 means only that every automated check passed. It does not mean a page is accessible, for exactly the reasons you have just seen.</div>
+<br>
+
+<h2>Screen Reader Testing</h2>
+<p>If you can, finish with a quick screen reader check using the screen reader on your own device, as described in lesson 5. You do not need to be an expert: a few keys show a great deal. With NVDA on Windows, try:</p>
+<ul>
+    <li><kbd>H</kbd> and <kbd>Shift</kbd> + <kbd>H</kbd>: next and previous heading.</li>
+    <li><kbd>D</kbd>: next landmark, such as the header, navigation or main content.</li>
+    <li><kbd>K</kbd>: next link. <kbd>F</kbd>: next form field.</li>
+    <li><kbd>Tab</kbd>: next focusable element, as for keyboard users.</li>
+    <li><kbd>Insert</kbd> + <kbd>F7</kbd>: a list of all the headings, links and landmarks on the page.</li>
+</ul>
+<p>With VoiceOver on a Mac, the <strong>rotor</strong>, opened with <kbd>Ctrl</kbd> + <kbd>Option</kbd> + <kbd>U</kbd>, gives similar lists. Listening to the list of headings and links alone often reveals problems, such as unclear link text, at once.</p>
+<br>
+
+<h2>Recording the Results</h2>
+<p>For each problem you find, record:</p>
+<ul>
+    <li>Where it is, and what is wrong.</li>
+    <li>The WCAG success criterion it fails, and its level.</li>
+    <li>How serious it is. For example, a <strong>blocker</strong> stops some users completing a task altogether, while a <strong>minor</strong> problem causes inconvenience.</li>
+    <li>How to fix it.</li>
+</ul>
+<p>A record like this lets you fix the most serious problems first, and is the basis of an <strong>accessibility statement</strong>, which you will meet in the next lesson. It is also exactly the evidence you need when you evaluate your own projects against accessibility criteria.</p>
+<br>
+
+<h2>Check Your Page</h2>
+<p>Your complete <code>runAudit</code> function should contain all eight checks, followed by the code that displays the results. Also check that:</p>
+<ul>
+    <li>The audit reports no problems on your fixed page.</li>
+    <li>Undoing any one of your fixes makes the right problem reappear.</li>
+    <li>Your comment records the problems the script found, and those you found by hand.</li>
+</ul>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>What are automated accessibility tools good at, and what can they not judge?</li>
+    <li>Why does the audit check for an <code>alt</code> attribute, rather than for alt text?</li>
+    <li>Why is the report built with <code>textContent</code>, not <code>innerHTML</code>?</li>
+    <li>What heading structure should a page have, and why does it matter to screen reader users?</li>
+    <li>What does a Lighthouse score of 100 tell you, and what does it not?</li>
+    <li>Why must the professional tools be run on a downloaded or published page, rather than the preview?</li>
+    <li>Which screen reader keys would you use to check a page's headings and links?</li>
+    <li>What should you record for each accessibility problem you find?</li>
+</ul>
+<p>In the next lesson, you will learn how to test a design with real users, and how to design inclusively for everyone.</p>

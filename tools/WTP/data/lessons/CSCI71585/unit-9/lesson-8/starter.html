@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Timetable | Riverside Leisure Centre</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <p class="site-name">Riverside Leisure Centre</p>
+    </header>
+
+    <main>
+        <h1>Class Timetable</h1>
+        <section class="card">
+            <h2>This Week</h2>
+            <p class="message" id="library-status" role="status"></p>
+            <ul class="timetable" id="timetable"></ul>
+        </section>
+    </main>
+
+    <!-- Developer tools for this lesson -->
+    <section class="dev-tool" aria-labelledby="tools-title">
+        <h2 id="tools-title">Supply Chain Tools</h2>
+
+        <h3>SRI Hash Generator</h3>
+        <label for="sri-url">Script address</label>
+        <input type="url" id="sri-url" value="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.10/dayjs.min.js">
+        <button type="button" class="dev-tool-button" id="make-hash">Generate hash</button>
+        <p class="dev-tool-output" id="sri-output" role="status"></p>
+
+        <h3>Dependency Checker</h3>
+        <button type="button" class="dev-tool-button" id="check-dependencies">Check dependencies</button>
+        <ul class="dev-tool-output" id="dependency-results"></ul>
+
+        <h3>Secret Scanner</h3>
+        <button type="button" class="dev-tool-button" id="scan-secrets">Scan project files</button>
+        <ul class="dev-tool-output" id="secret-results"></ul>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/dayjs/dayjs.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

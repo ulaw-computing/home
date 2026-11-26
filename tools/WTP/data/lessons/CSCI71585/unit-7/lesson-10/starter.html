@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <p class="site-name"><a href="index.html">Riverside Leisure Centre</a></p>
+        <a href="search.html" class="icon-link"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="12.5" y1="12.5" x2="18" y2="18" stroke="currentColor" stroke-width="2.5"/></svg></a>
+    </header>
+
+    <main id="content">
+        <h1>Events This Month</h1>
+
+        <article class="event">
+            <h3>Family Fun Swim</h3>
+            <img src="images/unit-7/pool.svg" width="400" height="240">
+            <p>Inflatables in the main pool, every Sunday afternoon.</p>
+            <a href="family-swim.html">Click here</a>
+        </article>
+
+        <article class="event">
+            <h3>Charity Spinathon</h3>
+            <img src="images/unit-7/gym.svg" alt="photo" width="400" height="240">
+            <p>Twelve hours of spin to raise money for the local hospice.</p>
+            <a href="spinathon.html" tabindex="2">Sign up for the Spinathon</a>
+        </article>
+
+        <section class="newsletter">
+            <h2 id="content">Get Event News</h2>
+            <input type="email" placeholder="Your email address">
+            <button type="button" class="button"></button>
+        </section>
+    </main>
+
+    <!-- Developer tool for this lesson: not part of the leisure centre's page -->
+    <section class="dev-tool" aria-labelledby="audit-title">
+        <h2 id="audit-title">Accessibility Audit</h2>
+        <button type="button" class="dev-tool-button" id="audit-button">Run audit</button>
+        <p class="dev-tool-summary" id="audit-summary" role="status"></p>
+        <ul class="dev-tool-results" id="audit-results"></ul>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

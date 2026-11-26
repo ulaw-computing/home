@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fitness Classes | Riverside Leisure Centre</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <p class="site-name"><a href="index.html">Riverside Leisure Centre</a></p>
+        <nav aria-label="Main">
+            <ul class="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="swimming.html">Swimming</a></li>
+                <li><a href="gym-and-classes.html" aria-current="true">Gym and Classes</a></li>
+                <li><a href="prices.html">Prices and Membership</a></li>
+                <li><a href="visit-us.html">Visit Us</a></li>
+                <li><a href="about.html">About Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page">
+        <main>
+            <nav aria-label="Breadcrumb">
+                <ol class="breadcrumbs">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="gym-and-classes.html">Gym and Classes</a></li>
+                    <li aria-current="page">Fitness classes</li>
+                </ol>
+            </nav>
+
+            <h1>Fitness Classes</h1>
+            <p class="intro">Our comprehensive programme of group exercise sessions facilitates the attainment of a diverse range of fitness objectives, with provision for participants of all ability levels, and sessions are subject to availability, which may be ascertained below prior to the making of a booking.</p>
+
+            <div class="filters">
+                <div class="filter">
+                    <label for="filter-day">Day</label>
+                    <select id="filter-day">
+                        <option>Any day</option>
+                        <option>Monday</option>
+                        <option>Tuesday</option>
+                        <option>Wednesday</option>
+                        <option>Thursday</option>
+                        <option>Friday</option>
+                        <option>Saturday</option>
+                    </select>
+                </div>
+                <div class="filter">
+                    <label for="filter-level">Level</label>
+                    <select id="filter-level">
+                        <option>Any level</option>
+                        <option>Beginner</option>
+                        <option>Intermediate</option>
+                        <option>Advanced</option>
+                    </select>
+                </div>
+                <button type="button" class="button">Show classes</button>
+            </div>
+
+            <section class="class-list" aria-label="Classes">
+                <article class="class-card">
+                    <h2>Spin</h2>
+                    <p class="class-time">Monday, 6:30pm to 7:15pm · Studio</p>
+                    <p class="level level-all">All levels</p>
+                    <p class="spaces">4 spaces left</p>
+                    <a href="book.html?class=spin" class="button">Book Spin</a>
+                </article>
+                <article class="class-card">
+                    <h2>Yoga Flow</h2>
+                    <p class="class-time">Tuesday, 7:00pm to 8:00pm · Studio</p>
+                    <p class="level level-beginner">Beginner</p>
+                    <p class="spaces">10 spaces left</p>
+                    <a href="book.html?class=yoga" class="button">Book Yoga Flow</a>
+                </article>
+                <article class="class-card">
+                    <h2>HIIT</h2>
+                    <p class="class-time">Wednesday, 6:00pm to 6:45pm · Sports hall</p>
+                    <p class="level level-advanced">Advanced</p>
+                    <p class="spaces">2 spaces left</p>
+                    <a href="book.html?class=hiit" class="button">Book HIIT</a>
+                </article>
+                <article class="class-card">
+                    <h2>Pilates</h2>
+                    <p class="class-time">Thursday, 12:15pm to 1:00pm · Studio</p>
+                    <p class="level level-beginner">Beginner</p>
+                    <p class="spaces">8 spaces left</p>
+                    <a href="book.html?class=pilates" class="button">Book Pilates</a>
+                </article>
+                <article class="class-card">
+                    <h2>Boxercise</h2>
+                    <p class="class-time">Friday, 6:00pm to 7:00pm · Sports hall</p>
+                    <p class="level level-intermediate">Intermediate</p>
+                    <p class="spaces">Fully booked</p>
+                    <a href="waiting-list.html?class=boxercise" class="button button-secondary">Join the Boxercise waiting list</a>
+                </article>
+                <article class="class-card">
+                    <h2>Aqua Fit</h2>
+                    <p class="class-time">Saturday, 10:00am to 10:45am · Main pool</p>
+                    <p class="level level-all">All levels</p>
+                    <p class="spaces">12 spaces left</p>
+                    <a href="book.html?class=aqua-fit" class="button">Book Aqua Fit</a>
+                </article>
+            </section>
+        </main>
+
+        <aside class="help-box" aria-labelledby="help-title">
+            <h2 id="help-title">Need help choosing?</h2>
+            <p>Our instructors can recommend a class that suits you, whatever your fitness level.</p>
+            <a href="tel:01134960000" class="button">Call 0113 496 0000</a>
+        </aside>
+    </div>
+
+    <footer class="site-footer">
+        <p>Riverside Leisure Centre, 12 Mill Lane, Leeds LS2 7XY · <a href="tel:01134960000">0113 496 0000</a></p>
+    </footer>
+</body>
+</html>

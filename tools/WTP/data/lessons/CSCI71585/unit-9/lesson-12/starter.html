@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Class Reviews | Riverside Leisure Centre</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <p class="site-name">Riverside Leisure Centre</p>
+        <p class="signed-in" id="signed-in" role="status">Loading…</p>
+    </header>
+
+    <main>
+        <h1>Class Reviews</h1>
+
+        <section class="card" id="sign-in-card">
+            <h2>Sign In</h2>
+            <form id="login-form" action="http://www.riverside-leisure.example/login" method="post">
+                <label for="username">Username</label>
+                <input type="text" id="username" autocomplete="username">
+                <label for="password">Password</label>
+                <input type="password" id="password" autocomplete="current-password">
+                <div class="actions">
+                    <button type="submit" class="button">Sign in</button>
+                </div>
+            </form>
+            <p class="message" id="login-message" role="status"></p>
+        </section>
+
+        <section class="card" id="account-card" hidden>
+            <h2>My Account</h2>
+            <form id="booking-form">
+                <label for="booking-id">Booking number</label>
+                <input type="number" id="booking-id" value="201">
+                <div class="actions">
+                    <button type="submit" class="button">View booking</button>
+                    <button type="button" class="button button-secondary" id="sign-out">Sign out</button>
+                </div>
+            </form>
+            <p class="message" id="booking-details" role="status"></p>
+        </section>
+
+        <section class="card">
+            <h2>What Members Say</h2>
+            <ul class="reviews" id="reviews"></ul>
+            <form id="review-form" hidden>
+                <label for="review-text">Write a review</label>
+                <textarea id="review-text" rows="3"></textarea>
+                <div class="actions">
+                    <button type="submit" class="button">Post review</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card staff-panel" id="staff-panel" hidden>
+            <h2>Staff Tools</h2>
+            <p>Use the Delete buttons next to each review to remove it.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Updated <span id="updated"></span>. <a href="http://www.riverside-leisure.example/privacy">Privacy notice</a></p>
+    </footer>
+
+    <div class="cookie-notice" id="cookie-notice">
+        <label><input type="checkbox" id="analytics-consent" checked> Allow analytics cookies</label>
+        <button type="button" class="button" id="cookie-continue">Continue</button>
+    </div>
+
+    <!-- Developer tools for this lesson -->
+    <section class="dev-tool" aria-labelledby="tools-title">
+        <h2 id="tools-title">Audit Tools</h2>
+
+        <h3>Server Log</h3>
+        <ol class="dev-tool-output" id="server-log"></ol>
+
+        <h3>Tracking Scripts Running</h3>
+        <ul class="dev-tool-output" id="tracker-log"></ul>
+
+        <h3>Local Storage Editor</h3>
+        <label for="storage-key">Key</label>
+        <input type="text" id="storage-key" value="session">
+        <label for="storage-value">Value</label>
+        <input type="text" id="storage-value" value='{"username":"tom","role":"member"}'>
+        <button type="button" class="dev-tool-button" id="set-storage">Save to local storage</button>
+
+        <h3>Request Sender</h3>
+        <label for="request-action">Action</label>
+        <input type="text" id="request-action" list="action-names" value="viewBooking">
+        <datalist id="action-names">
+            <option value="viewBooking"></option>
+            <option value="addReview"></option>
+            <option value="deleteReview"></option>
+        </datalist>
+        <label for="request-data">Data (JSON)</label>
+        <input type="text" id="request-data" value='{ "bookingId": 202 }'>
+        <button type="button" class="dev-tool-button" id="send-request">Send request</button>
+        <p class="dev-tool-output" id="response" role="status"></p>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs/dayjs.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

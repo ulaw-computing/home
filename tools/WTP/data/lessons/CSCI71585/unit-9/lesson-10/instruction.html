@@ -1,0 +1,177 @@
+<h1>Tutorial</h1> <!--Lesson 10: Performance and Availability-->
+<p>Availability is the third part of the CIA triad you met in Lesson 1. A site that is too slow to use, or that collapses when lots of people visit at once, fails its users as surely as one that has been hacked. Speed also matters commercially: people leave slow sites, and search engines rank faster pages higher.</p>
+<p>In this lesson you will measure how the leisure centre's Outdoor Programme page loads, using the browser's own Performance API, then make it dramatically faster. You will also look at how sites stay available under heavy traffic and attack. Whenever you see a <strong>Try It</strong> section, make that change in the editor before moving on.</p>
+<br>
+
+<h2>Measuring Before Changing</h2>
+<p>The first rule of performance work is to measure before changing anything, so that you know where the real problems are, and can prove that your changes helped. Browsers record detailed timings for every page, which JavaScript can read through the <strong>Performance API</strong>.</p>
+<p><code>performance.getEntriesByType("resource")</code> returns an entry for every file the page has loaded. Each entry includes:</p>
+<ul>
+    <li><code>name</code>: the file's full address.</li>
+    <li><code>initiatorType</code>: what requested it, such as <code>"img"</code>, <code>"script"</code> or <code>"link"</code>.</li>
+    <li><code>encodedBodySize</code>: the size of the file, in bytes, as it was downloaded.</li>
+    <li><code>duration</code>: how long it took to load, in milliseconds.</li>
+</ul>
+
+<h3>Try It</h3>
+<ol>
+    <li>Write a function that lists every image the page has loaded, with its size and time, and the total size:
+<pre><code class="language-javascript">// Returns a file's size in bytes
+async function getFileSize(entry) {
+    if (entry.encodedBodySize &gt; 0) {
+        return entry.encodedBodySize;
+    }
+    // The browser reused a copy it already had, so ask the server for the file's size
+    const response = await fetch(entry.name, { method: "HEAD" });
+    return Number(response.headers.get("Content-Length"));
+}
+
+async function showImages() {
+    const list = document.querySelector("#resource-list");
+    list.innerHTML = "";
+    let total = 0;
+    const images = performance.getEntriesByType("resource")
+        .filter((entry) =&gt; entry.initiatorType === "img");
+    for (const entry of images) {
+        const kilobytes = Math.round((await getFileSize(entry)) / 1024);
+        total += kilobytes;
+        const item = document.createElement("li");
+        item.textContent = `${entry.name.split("/").pop()}: ${kilobytes} KB, ${Math.round(entry.duration)} ms`;
+        list.appendChild(item);
+    }
+    document.querySelector("#total-size").textContent = `Total: ${total} KB`;
+}</code></pre>
+    </li>
+    <li>Make the <strong>Measure images</strong> button call <code>showImages</code>, and click it. Write down the total.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> Browsers keep copies of files they have already downloaded, called the <strong>cache</strong>. Each time you change your code, the preview reloads, and the browser reuses its copies of the images instead of downloading them again. That is why the times can be only a few milliseconds, and why the browser sometimes reports a size of 0 bytes. In that case, <code>getFileSize</code> sends a <code>HEAD</code> request, which asks the server for a file's details without downloading it, and reads its size from the <code>Content-Length</code> header.</div>
+<p>The page loads more than 8,000 KB of images: over 8 MB. On a typical mobile connection, that takes many seconds, and uses up a noticeable share of some users' monthly data allowance. The main image alone is 6,853 pixels wide, but is never shown wider than 800 pixels.</p>
+<br>
+
+<h2>Core Web Vitals</h2>
+<p>Google's <strong>Core Web Vitals</strong> measure how a page feels to use, and are used in search rankings:</p>
+<ul>
+    <li><strong>Largest Contentful Paint</strong> (LCP): how long until the largest image or block of text appears. Good is 2.5 seconds or less.</li>
+    <li><strong>Cumulative Layout Shift</strong> (CLS): how much content jumps around while the page loads, such as text moving down when an image appears above it. Good is 0.1 or less.</li>
+    <li><strong>Interaction to Next Paint</strong> (INP): how quickly the page responds when the user clicks, taps or types. Good is 200 milliseconds or less.</li>
+</ul>
+<p>Layout shift is more than an annoyance: when a button moves just as a user taps it, they can tap the wrong thing.</p>
+<p>These are reported to a <code>PerformanceObserver</code>, which calls a function whenever a new entry is recorded. The option <code>buffered: true</code> also delivers entries recorded before your code ran:</p>
+<pre><code class="language-javascript">new PerformanceObserver((list) =&gt; {
+    const entries = list.getEntries();
+    const latest = entries[entries.length - 1];
+    const tag = latest.element ? latest.element.tagName : "unknown";
+    document.querySelector("#lcp-result").textContent =
+        `Largest Contentful Paint: ${Math.round(latest.startTime)} ms (${tag})`;
+}).observe({ type: "largest-contentful-paint", buffered: true });</code></pre>
+<p>The browser may report several LCP entries as larger content appears, so the latest one is the one that counts.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add the LCP observer above to your code, and check which element is the largest.</li>
+    <li>Write a second observer, for the type <code>"layout-shift"</code>. Each entry has a <code>value</code>: add up the values of every entry whose <code>hadRecentInput</code> is <code>false</code>, as shifts straight after the user does something are expected, and show the total in <code>#cls-result</code>, rounded to three decimal places with <code>toFixed(3)</code>.</li>
+    <li>Write down both results.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> Your results depend on your connection and computer, and the preview loads files quickly because they may already be stored by your browser. The image sizes, however, are the same for everyone. Real users on slow mobile connections will see far worse timings than you do.</div>
+<br>
+
+<h2>Optimising Images</h2>
+<p>Images are usually the largest part of a page. The original photographs here came straight from a camera, and were never prepared for the web. Optimising an image means:</p>
+<ul>
+    <li><strong>Resizing</strong> it to the largest size it will actually be shown at, allowing for high-resolution screens.</li>
+    <li><strong>Compressing</strong> it, which reduces the quality in ways people rarely notice.</li>
+    <li><strong>Choosing a modern format.</strong> WebP and AVIF files are usually much smaller than JPEG for the same quality.</li>
+</ul>
+<p>Optimised copies of this page's images have been prepared in the <code>images/unit-9</code> folder:</p>
+<ul>
+    <li><code>riverside-800.jpg</code>, <code>riverside-800.webp</code> (800 × 535 pixels)</li>
+    <li><code>riverside-1600.jpg</code>, <code>riverside-1600.webp</code> (1,600 × 1,069 pixels, for high-resolution screens)</li>
+    <li><code>dog-600.jpg</code> (600 × 899 pixels) and <code>coast-600.jpg</code> (600 × 450 pixels)</li>
+</ul>
+
+<h3>Responsive Images</h3>
+<p>The <code>srcset</code> attribute lists several versions of an image, with their widths, and <code>sizes</code> tells the browser how wide the image will be shown. The browser then downloads only the version that suits the user's screen:</p>
+<pre><code class="language-html">&lt;img src="images/unit-9/riverside-800.jpg"
+     srcset="images/unit-9/riverside-800.jpg 800w, images/unit-9/riverside-1600.jpg 1600w"
+     sizes="(max-width: 832px) 100vw, 800px"
+     alt="…"&gt;</code></pre>
+<p>Here, <code>sizes</code> says the image fills the viewport width on screens up to 832 pixels wide, and is 800 pixels wide on anything larger. A <code>&lt;picture&gt;</code> element can also offer a modern format, with the JPEG as a fallback for browsers that do not support it:</p>
+<pre><code class="language-html">&lt;picture&gt;
+    &lt;source type="image/webp" srcset="images/unit-9/riverside-800.webp 800w, images/unit-9/riverside-1600.webp 1600w" sizes="(max-width: 832px) 100vw, 800px"&gt;
+    &lt;img …&gt;
+&lt;/picture&gt;</code></pre>
+
+<h3>Width and Height</h3>
+<p>Until an image downloads, the browser does not know how tall it will be, so it leaves no space for it, and everything below jumps down when it appears: that is layout shift. Adding <code>width</code> and <code>height</code> attributes, set to the image file's real size, lets the browser reserve the right space straight away. The CSS still controls the displayed size, as long as it includes <code>height: auto</code>, so that the image keeps its proportions.</p>
+
+<h3>Lazy Loading</h3>
+<p><code>loading="lazy"</code> tells the browser not to download an image until the user scrolls near it. Images far down the page may never be needed. "Near" is generous: Chrome starts downloading a lazy image when it is around 1,250 pixels below the visible area, so that it is ready by the time the user reaches it. On a short page like this one, the gallery is close enough to load straight away, but on long pages, such as a news site or a product list, lazy loading saves a great deal. Never lazy load the main image at the top of the page, as that delays the Largest Contentful Paint. For that image, <code>fetchpriority="high"</code> asks the browser to download it first.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Replace the main image with a <code>&lt;picture&gt;</code> element that offers the WebP versions, with an <code>&lt;img&gt;</code> fallback using the JPEG versions. Give the <code>&lt;img&gt;</code> the class <code>hero</code>, the original alt text, <code>width="1600"</code>, <code>height="1069"</code> and <code>fetchpriority="high"</code>.</li>
+    <li>Add <code>height: auto;</code> to the <code>.hero</code> rule in the CSS tab.</li>
+    <li>Change the two gallery images to <code>dog-600.jpg</code> and <code>coast-600.jpg</code> in the <code>images/unit-9</code> folder. Give each its real <code>width</code> and <code>height</code>, and <code>loading="lazy"</code>.</li>
+    <li>Measure again. Compare the total, the LCP and the CLS with your earlier results.</li>
+</ol>
+<br>
+
+<h2>Other Ways to Load Faster</h2>
+<ul>
+    <li><strong>Caching:</strong> the <code>Cache-Control</code> response header tells browsers how long they may keep a file, so returning visitors do not download it again. Files whose names include a version, such as <code>dayjs/1.11.10/dayjs.min.js</code> from Lesson 8, can be cached for a year, because a new version always has a new address.</li>
+    <li><strong>Compression:</strong> servers compress text files, such as HTML, CSS and JavaScript, with gzip or Brotli before sending them, often making them 70% smaller.</li>
+    <li><strong>Minification:</strong> build tools remove spaces, comments and long names from CSS and JavaScript.</li>
+    <li><strong>Loading scripts without blocking:</strong> the <code>defer</code> attribute downloads a script while the page is being read, and runs it afterwards.</li>
+    <li><strong>Sending less:</strong> every library, font and tracking script adds weight. The fastest file is one that is never sent.</li>
+</ul>
+<div class="tip-box"><strong>💡 Tip:</strong> To see a full performance report, download your finished page, open it in Chrome, and run <strong>Lighthouse</strong> from the developer tools. The <strong>Network</strong> tab can also slow the connection down to a typical mobile speed.</div>
+<br>
+
+<h2>Content Delivery Networks</h2>
+<p>A <strong>content delivery network</strong> (CDN) keeps copies of a site's files on servers in many countries, and serves each visitor from the nearest one. Pages load faster because the files travel a shorter distance, and the site's own server receives far fewer requests. Most CDNs also add protection, such as filtering malicious traffic, and can add security headers, as you saw in Lesson 7. GitHub Pages itself is served through a CDN.</p>
+<br>
+
+<h2>Staying Available</h2>
+<p>Availability is usually expressed as a percentage of time a site is working. A <strong>service level agreement</strong> (SLA) of 99.9%, often called "three nines", still allows almost nine hours of downtime a year. Sites become unavailable because of:</p>
+<ul>
+    <li><strong>Hardware and software failures</strong>, and mistakes during changes, the most common cause of all.</li>
+    <li><strong>Sudden popularity</strong>, such as tickets going on sale or a link from a popular news site.</li>
+    <li><strong>Denial of service attacks</strong>, the D in STRIDE. In a <strong>distributed denial of service</strong> (DDoS) attack, thousands of compromised computers, often hacked home devices such as cameras and routers, flood a site with requests until it cannot serve real users.</li>
+</ul>
+<p>Sites stay available through:</p>
+<ul>
+    <li><strong>Redundancy:</strong> more than one server, ideally in different locations, so one failure does not take the site down.</li>
+    <li><strong>Load balancing:</strong> spreading requests across several servers.</li>
+    <li><strong>Scaling:</strong> adding servers automatically when traffic rises, which cloud hosting makes possible.</li>
+    <li><strong>DDoS protection:</strong> CDNs and specialist services absorb and filter attack traffic before it reaches the site, and <strong>rate limiting</strong>, as you used for sign-in in Lesson 3, limits how many requests each visitor can make.</li>
+    <li><strong>Efficient pages:</strong> a page that sends 300 KB instead of 8 MB lets the same server handle many more visitors.</li>
+    <li><strong>Monitoring:</strong> automatic checks that alert staff when the site goes down or slows, often before users notice. You will look at monitoring in the next lesson.</li>
+</ul>
+<br>
+
+<h2>Check Your Page</h2>
+<p>Your main image should now be similar to this:</p>
+<pre><code class="language-html">&lt;picture&gt;
+    &lt;source type="image/webp"
+            srcset="images/unit-9/riverside-800.webp 800w, images/unit-9/riverside-1600.webp 1600w"
+            sizes="(max-width: 832px) 100vw, 800px"&gt;
+    &lt;img class="hero" src="images/unit-9/riverside-800.jpg"
+         srcset="images/unit-9/riverside-800.jpg 800w, images/unit-9/riverside-1600.jpg 1600w"
+         sizes="(max-width: 832px) 100vw, 800px"
+         width="1600" height="1069" fetchpriority="high"
+         alt="Autumn trees reflected in a still river"&gt;
+&lt;/picture&gt;</code></pre>
+<p>Measure the page once more. The total image size should have fallen from over 8,000 KB to a few hundred KB at most, and the layout shift should be close to zero.</p>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>Why should you measure performance before trying to improve it?</li>
+    <li>What do LCP, CLS and INP measure, and what are good values for each?</li>
+    <li>What three things does optimising an image involve?</li>
+    <li>How do <code>srcset</code> and <code>sizes</code> let the browser choose an image?</li>
+    <li>Why do <code>width</code> and <code>height</code> attributes prevent layout shift?</li>
+    <li>Which images should be lazy loaded, and which should not?</li>
+    <li>How do caching, compression and CDNs make sites faster?</li>
+    <li>What is a DDoS attack, and how can sites stay available during one?</li>
+    <li>How much downtime does an availability of 99.9% allow in a year?</li>
+</ul>
+<p>In the next lesson, you will look at monitoring, backups and the law, and build a cookie consent banner that follows UK rules.</p>

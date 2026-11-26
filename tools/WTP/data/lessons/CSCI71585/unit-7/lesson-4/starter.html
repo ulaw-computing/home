@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Join | Riverside Leisure Centre</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <p class="site-name">Riverside Leisure Centre</p>
+    </header>
+
+    <main>
+        <h1>Membership Application</h1>
+
+        <div class="promo">
+            <p class="promo-title">🎉 WINTER SALE! 🎉</p>
+            <p>Our café now serves hot chocolate! Ask at the counter. Car park resurfacing complete. New spin bikes in the studio. Follow us on social media for the latest news!</p>
+        </div>
+
+        <p class="form-error" id="form-error"></p>
+
+        <form id="join-form">
+            <div class="field">
+                <label for="full-name">Name</label>
+                <input type="text" id="full-name">
+            </div>
+
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="text" id="email">
+            </div>
+
+            <div class="field">
+                <label for="dob">DOB</label>
+                <input type="text" id="dob">
+            </div>
+
+            <div class="field">
+                <label for="category">Member category code</label>
+                <input type="text" id="category">
+                <p class="small-print">See price list for codes (A1, A2, C1, C2, F1).</p>
+            </div>
+
+            <div class="field">
+                <label for="start">Start (dd/mm/yy?)</label>
+                <input type="text" id="start">
+            </div>
+
+            <div class="field checkbox-field">
+                <input type="checkbox" id="comms">
+                <label for="comms">Comms opt-in</label>
+            </div>
+
+            <div class="actions">
+                <button type="reset" class="button-red">Clear form</button>
+                <button type="submit" class="button-blue">Submit to CRM</button>
+            </div>
+        </form>
+
+        <p class="tiny-links"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="prices.html">Price list</a><a href="help.html">Help</a></p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

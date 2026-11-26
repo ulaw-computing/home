@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Facilities | Riverside Leisure Centre</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <p class="site-name"><a href="index.html">Riverside Leisure Centre</a></p>
+        <div class="header-actions">
+            <a href="tel:01134960000" class="icon-link">📞</a>
+            <button type="button" class="icon-button">
+                <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="12.5" y1="12.5" x2="18" y2="18" stroke="currentColor" stroke-width="2.5"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <h1>Our Facilities</h1>
+        <p class="note">To search the site, use the round button at the top right.</p>
+
+        <section class="facility">
+            <h2>Swimming Pool</h2>
+            <img src="images/unit-7/pool.svg" alt="IMG_2041.jpg" width="400" height="240">
+            <p>A 25-metre pool with six lanes, and a separate learner pool for lessons and families.</p>
+            <p class="status"><span class="dot dot-open"></span></p>
+        </section>
+
+        <img src="images/unit-7/wave.svg" alt="Decorative blue wave divider image" class="divider">
+
+        <section class="facility">
+            <h2>Fitness Suite</h2>
+            <img src="images/unit-7/gym.svg" width="400" height="240">
+            <p>Over 60 pieces of equipment, with staff on hand to help you get started.</p>
+            <p class="status"><span class="dot dot-closed"></span></p>
+        </section>
+
+        <img src="images/unit-7/wave.svg" alt="Decorative blue wave divider image" class="divider">
+
+        <section class="facility">
+            <h2>When Is the Pool Quietest?</h2>
+            <img src="images/unit-7/visits-chart.svg" alt="chart" width="420" height="260">
+        </section>
+
+        <section class="facility">
+            <h2>Virtual Tour</h2>
+            <p>Take a two-minute video tour of the centre, with our manager, Sam.</p>
+            <p class="note">The video is coming soon.</p>
+        </section>
+
+        <div class="opening-banner">
+            <p>Open 7 days a week · Monday to Friday 6:30am to 10:00pm · Saturday 8:00am to 6:00pm · Sunday 8:00am to 4:00pm</p>
+        </div>
+    </main>
+
+    <!-- Developer tool for this lesson: not part of the leisure centre's page -->
+    <section class="dev-tool" aria-labelledby="dev-tool-title">
+        <h2 id="dev-tool-title">Contrast Checker</h2>
+        <div class="dev-tool-inputs">
+            <div>
+                <label for="text-colour">Text colour</label>
+                <input type="text" id="text-colour" value="#aaaaaa">
+            </div>
+            <div>
+                <label for="background-colour">Background colour</label>
+                <input type="text" id="background-colour" value="#ffffff">
+            </div>
+        </div>
+        <p class="dev-tool-sample" id="sample">Sample text</p>
+        <p class="dev-tool-result" id="result" role="status"></p>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

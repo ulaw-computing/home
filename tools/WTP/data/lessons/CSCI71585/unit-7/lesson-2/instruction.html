@@ -1,0 +1,208 @@
+<h1>Tutorial</h1> <!--Lesson 2: Information Architecture and Navigation-->
+<p>In the last lesson, you organised a single page around its users' top tasks. Most websites have many pages, though, and users need to find the right one. In this lesson you will learn how to organise the content of a whole site, known as its <strong>information architecture</strong>, and how to build navigation that shows users where they are and helps them get where they want to go.</p>
+<p>The starter code contains the Swimming Lessons page of the Riverside Leisure Centre website from the last lesson. Its main navigation has grown over the years into nine vague links. You will reorganise the site, then rebuild the navigation on this page. Whenever you see a <strong>Try It</strong> section, make that change in the editor before moving on.</p>
+<br>
+
+<h2>What Is Information Architecture?</h2>
+<p><strong>Information architecture</strong> (IA) is the way a website's content is organised, structured and labelled. It answers three questions:</p>
+<ul>
+    <li><strong>Organisation:</strong> which pieces of content belong together?</li>
+    <li><strong>Structure:</strong> how are those groups arranged into sections and pages, and how deep does the structure go?</li>
+    <li><strong>Labelling:</strong> what is each section and link called?</li>
+</ul>
+<p>Good IA is mostly invisible: users simply find what they are looking for. Poor IA shows itself quickly. Look at the starter page's navigation: <em>Services</em>, <em>Activities</em>, <em>Info</em> and <em>Resources</em>. Where would you expect to find the swimming timetable? It could reasonably be under any of them, so users have to guess, and guessing wrong a few times is enough to make many people give up.</p>
+<br>
+
+<h3>Ways to Organise Content</h3>
+<p>Content can be grouped in several ways. The right one depends on how your users think about it:</p>
+<ul>
+    <li><strong>By topic:</strong> swimming, gym, classes. This suits most sites, because it matches how people describe what they want.</li>
+    <li><strong>By task:</strong> book, pay, find us. This suits sites that people mostly use to get something done.</li>
+    <li><strong>By audience:</strong> for families, for members, for schools. This can work when groups need very different content, but it fails when users do not know which group they are in, or belong to several.</li>
+</ul>
+<p>Avoid organising content around the structure of the organisation behind the site. Visitors do not know or care which department runs the café; they just want to find it.</p>
+<br>
+
+<h3>Depth and Breadth</h3>
+<p>A site's structure can be <strong>broad</strong>, with many sections at the top level, or <strong>deep</strong>, with few sections but many levels below each one. Both extremes cause problems: a menu of fifteen items is hard to scan, and content five clicks down is hard to find. Most sites aim for a balance, such as five to seven clear sections, each no more than two or three levels deep.</p>
+<br>
+
+<h3>Labels in the Users' Words</h3>
+<p>Labels should use the words your users would use, not internal jargon. A leisure centre might call its fitness classes "group exercise programmes", but visitors search for "classes". Vague labels such as <em>Info</em>, <em>Resources</em> or <em>Services</em> could mean almost anything, so they tell users very little.</p>
+<br>
+
+<h2>Finding the Right Structure</h2>
+<p>Designers use two research methods to check that a structure matches the way users think:</p>
+<ul>
+    <li><strong>Card sorting:</strong> each piece of content is written on a card, and users sort the cards into groups that make sense to them. In an <strong>open</strong> card sort, users also name the groups, which shows the words they use. In a <strong>closed</strong> sort, they sort cards into groups that already exist.</li>
+    <li><strong>Tree testing:</strong> users are given the structure as a plain list of labels, with no design, and asked where they would look for something. This shows whether the labels and groups work on their own.</li>
+</ul>
+<p>The result is usually written down as a <strong>site map</strong>: a diagram or nested list of every section and page.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Here is the content the leisure centre's site needs. Imagine running a card sort with Priya and Harold from the last lesson, and sort these items into <strong>five</strong> groups, each with a short, clear label:
+        <ul>
+            <li>Public swimming times, swimming lessons, aqua fit, pool timetable</li>
+            <li>Gym inductions, fitness classes, class timetable, personal training</li>
+            <li>Membership options, pay-as-you-go prices, concessions</li>
+            <li>Opening times, getting here, parking, accessibility, contact us</li>
+            <li>News, history of the centre, jobs</li>
+        </ul>
+    </li>
+    <li>In the HTML tab, add a comment at the top of the <code>&lt;body&gt;</code> with your site map, written as a nested list, starting with <em>Home</em>. For example:
+<pre><code class="language-html">&lt;!--
+    Site map
+    Home
+        Swimming
+            Public swimming
+            Swimming lessons
+            ...
+--&gt;</code></pre>
+    </li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> There is more than one good answer. The rest of this lesson uses these five sections: <em>Swimming</em>, <em>Gym and Classes</em>, <em>Prices and Membership</em>, <em>Visit Us</em> and <em>About Us</em>. Notice that "Visit Us" brings together everything Harold needs before a visit.</div>
+<br>
+
+<h2>Types of Navigation</h2>
+<p>Most websites combine several kinds of navigation, each with a different job:</p>
+<ul>
+    <li><strong>Main (global) navigation:</strong> the top-level sections, shown on every page.</li>
+    <li><strong>Section (local) navigation:</strong> the pages within the current section, often in a sidebar.</li>
+    <li><strong>Breadcrumbs:</strong> a trail showing where the current page sits in the structure, such as <em>Home › Swimming › Swimming lessons</em>, with each step a link.</li>
+    <li><strong>Contextual links:</strong> links within the content to related pages and the next step, such as a <em>Book a lesson</em> button.</li>
+    <li><strong>Footer navigation:</strong> useful links repeated at the bottom of every page, such as contact details and policies.</li>
+    <li><strong>Search:</strong> essential for large sites, as some users always prefer to search.</li>
+</ul>
+<p>Offering more than one way to reach a page is not repetition for its own sake. People find things in different ways, and the Web Content Accessibility Guidelines (WCAG), which you will study later in this unit, require more than one way to find a page within a site.</p>
+<br>
+
+<h2>The Main Navigation</h2>
+<p>The main navigation must be <strong>consistent</strong>: the same links, in the same order, in the same place, on every page. When it is, users learn it once and rely on it everywhere. WCAG also requires this.</p>
+<p>It should also show users <strong>where they are</strong>. The <code>aria-current</code> attribute marks the link for the current location, and tells screen reader users, who hear <em>"current page"</em> or <em>"current"</em> when they reach it. Its value depends on what the link points to:</p>
+<ul>
+    <li><code>aria-current="page"</code> marks a link to the page the user is on now.</li>
+    <li><code>aria-current="true"</code> marks the current item in a set, such as the section the user is in, when the link points to that section's main page rather than this one.</li>
+</ul>
+<p>The same attribute is a convenient CSS selector, so the visual style and the information for screen readers always match:</p>
+<pre><code class="language-css">.nav-list a[aria-current] {
+    font-weight: bold;
+    border-bottom-color: #ffffff;
+}</code></pre>
+<p>This style uses an underline and bold text, rather than colour alone, so it works for users who cannot tell the colours apart.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Replace the nine links in the main navigation with the six from your site map: <em>Home</em> (<code>index.html</code>), <em>Swimming</em> (<code>swimming.html</code>), <em>Gym and Classes</em> (<code>gym-and-classes.html</code>), <em>Prices and Membership</em> (<code>prices.html</code>), <em>Visit Us</em> (<code>visit-us.html</code>) and <em>About Us</em> (<code>about.html</code>).</li>
+    <li>This page is in the Swimming section, but the Swimming link goes to the section's main page, not this one. Add <code>aria-current="true"</code> to it.</li>
+    <li>In the CSS tab, below the comment at the end, add the rule above to style the current link.</li>
+    <li>Change the page's <code>&lt;title&gt;</code> to <em>Swimming Lessons | Riverside Leisure Centre</em>. Each page needs a title that says what it is, starting with the most specific part, as this is what users see in their tabs, bookmarks and search results.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> This lesson has only one page, so if you click a link to another page in the preview, the platform tells you there is nothing to open. In your own multi-page sites, test the navigation through a local web server, such as Live Server, or on your published site.</div>
+<br>
+
+<h2>Breadcrumbs</h2>
+<p>Breadcrumbs help users who arrive deep inside a site, often from a search engine, to understand where they are and move up a level. They are a list of links, in order, wrapped in a <code>&lt;nav&gt;</code> with a label, so that screen reader users can tell it apart from the main navigation:</p>
+<pre><code class="language-html">&lt;nav aria-label="Breadcrumb"&gt;
+    &lt;ol class="breadcrumbs"&gt;
+        &lt;li&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="swimming.html"&gt;Swimming&lt;/a&gt;&lt;/li&gt;
+        &lt;li aria-current="page"&gt;Swimming lessons&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+<p>An ordered list is used because the order matters. The last item is the current page, so it is not a link, and <code>aria-current="page"</code> marks it. The starter CSS already adds the <em>›</em> separators, so that they are not part of the HTML.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add the breadcrumbs above inside <code>&lt;main&gt;</code>, just before the <code>&lt;h1&gt;</code>.</li>
+</ol>
+<br>
+
+<h2>Section Navigation</h2>
+<p>Section navigation lists the pages within the current section, so that users can move between related pages without returning to the top. It is a second <code>&lt;nav&gt;</code>, so it also needs a label. This one uses <code>aria-labelledby</code> to take its label from its heading:</p>
+<pre><code class="language-html">&lt;nav class="section-nav" aria-labelledby="section-nav-title"&gt;
+    &lt;h2 id="section-nav-title"&gt;Swimming&lt;/h2&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="public-swimming.html"&gt;Public swimming&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="swimming-lessons.html" aria-current="page"&gt;Swimming lessons&lt;/a&gt;&lt;/li&gt;
+        ...
+    &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add the section navigation inside the <code>&lt;div class="page"&gt;</code>, before <code>&lt;main&gt;</code>, with links to every page in the Swimming section of your site map. Mark the Swimming lessons link with <code>aria-current="page"</code>. The starter CSS lays it out as a sidebar on wider screens.</li>
+    <li>Add a CSS rule to make the current link stand out, using more than colour alone. For example:
+<pre><code class="language-css">.section-nav a[aria-current] {
+    font-weight: bold;
+    border-left-color: var(--colour-primary);
+    background-color: var(--colour-background);
+}</code></pre>
+    </li>
+    <li>Make the preview narrow, and check that the section navigation moves above the content rather than squeezing it.</li>
+</ol>
+<br>
+
+<h2>User Flows and Calls to Action</h2>
+<p>A <strong>user flow</strong> is the path a user takes through several pages to complete a task. Priya's flow to book a lesson might be: <em>Home → Swimming lessons → Choose a block → Your details → Confirmation</em>. Every page in a flow should make the next step obvious, usually with a <strong>call to action</strong>: a prominent link or button that names that step.</p>
+<p>At the moment, the Booking section of this page tells Priya that places are booked by the block, but gives her no way to do it. This is a dead end in her flow.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>In the Booking section, add a call to action that continues Priya's flow, using the <code>call-to-action</code> class from the starter CSS: <code>&lt;a href="book-swimming.html" class="call-to-action"&gt;Book a block of lessons&lt;/a&gt;</code>.</li>
+    <li>In the Stages section, turn "Book a free assessment" into a contextual link to <code>assessment.html</code>, for parents who are unsure.</li>
+    <li>In your site map comment, write down Harold's flow to check the access information and phone the centre, using the pages in your new structure.</li>
+</ol>
+<br>
+
+<h2>Footer Navigation</h2>
+<p>The footer is the last place users look when they cannot find something, and many expect contact details and key links there. A footer navigation is another labelled <code>&lt;nav&gt;</code>.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>In the footer, before the address, add a <code>&lt;nav class="footer-nav" aria-label="Footer"&gt;</code> containing a list of links to <em>Opening times</em>, <em>Getting here</em>, <em>Accessibility</em>, <em>Contact us</em> and <em>Jobs</em>.</li>
+    <li>Add the phone number to the footer as a <code>tel:</code> link, as you did in the last lesson.</li>
+</ol>
+<br>
+
+<h2>Navigation on Small Screens</h2>
+<p>Six links fit on a phone screen if they wrap onto two lines, as they do here. Larger menus are often hidden behind a menu button on small screens, which you built in JavaScript lesson 11. A hidden menu saves space but hides the site's structure, so only use one when the links genuinely do not fit, and keep the most important actions, such as booking, visible on the page itself.</p>
+<br>
+
+<h2>Check Your Page</h2>
+<p>The top of your page should now be similar to this:</p>
+<pre><code class="language-html">&lt;nav aria-label="Main"&gt;
+    &lt;ul class="nav-list"&gt;
+        &lt;li&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="swimming.html" aria-current="true"&gt;Swimming&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="gym-and-classes.html"&gt;Gym and Classes&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="prices.html"&gt;Prices and Membership&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="visit-us.html"&gt;Visit Us&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="about.html"&gt;About Us&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;
+...
+&lt;div class="page"&gt;
+    &lt;nav class="section-nav" aria-labelledby="section-nav-title"&gt;...&lt;/nav&gt;
+    &lt;main&gt;
+        &lt;nav aria-label="Breadcrumb"&gt;...&lt;/nav&gt;
+        &lt;h1&gt;Swimming Lessons&lt;/h1&gt;
+        ...</code></pre>
+<p>Also check that:</p>
+<ul>
+    <li>The current section, the breadcrumb and the current page in the section navigation are all marked with <code>aria-current</code>, and styled with more than colour alone.</li>
+    <li>Every <code>&lt;nav&gt;</code> on the page has a different label.</li>
+    <li>The Booking section ends with a clear call to action.</li>
+    <li>The layout works in a narrow preview.</li>
+</ul>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>What three things does information architecture describe?</li>
+    <li>Why are labels such as <em>Info</em> and <em>Resources</em> a problem?</li>
+    <li>What is the difference between card sorting and tree testing?</li>
+    <li>What are the jobs of main navigation, section navigation, breadcrumbs and footer navigation?</li>
+    <li>When would you use <code>aria-current="page"</code>, and when <code>aria-current="true"</code>?</li>
+    <li>Why does every <code>&lt;nav&gt;</code> on a page need its own label?</li>
+    <li>What is a user flow, and what is a dead end in one?</li>
+</ul>
+<p>In the next lesson, you will take a page from a wireframe to a finished visual design.</p>

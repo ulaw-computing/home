@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Members' Area | Riverside Leisure Centre</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <p class="site-name">Riverside Leisure Centre</p>
+        <p class="signed-in" id="signed-in" role="status"></p>
+    </header>
+
+    <main>
+        <h1>Members' Area</h1>
+
+        <section class="card">
+            <h2>Sign In for Testing</h2>
+            <p>Lesson 3 covered passwords, so here you can simply choose who to be.</p>
+            <label for="current-user">Signed in as</label>
+            <select id="current-user">
+                <option value="1">Amara Okafor (member)</option>
+                <option value="2">Tom Hughes (member)</option>
+                <option value="3">Priya Shah (staff)</option>
+            </select>
+        </section>
+
+        <section class="card">
+            <h2>My Bookings</h2>
+            <ul id="my-bookings"></ul>
+        </section>
+
+        <section class="card">
+            <h2>View a Booking</h2>
+            <form id="booking-form">
+                <label for="booking-id">Booking number</label>
+                <input type="number" id="booking-id" value="101">
+                <div class="actions">
+                    <button type="submit" class="button">View booking</button>
+                </div>
+            </form>
+            <pre class="response" id="booking-details"></pre>
+        </section>
+
+        <section class="card">
+            <h2>My Profile</h2>
+            <form id="profile-form">
+                <label for="display-name">Name</label>
+                <input type="text" id="display-name" autocomplete="name">
+                <div class="actions">
+                    <button type="submit" class="button">Save</button>
+                </div>
+            </form>
+            <p class="message" id="profile-message" role="status"></p>
+        </section>
+
+        <section class="card staff-panel" id="staff-panel" hidden>
+            <h2>Staff: Members</h2>
+            <ul id="member-list"></ul>
+        </section>
+    </main>
+
+    <!-- Developer tool for this lesson: send any request to the server -->
+    <section class="dev-tool" aria-labelledby="sender-title">
+        <h2 id="sender-title">Request Sender</h2>
+        <p>Anyone can send their own requests to a server, whatever buttons the page shows them.</p>
+        <label for="request-action">Action</label>
+        <input type="text" id="request-action" list="action-names" value="viewBooking">
+        <datalist id="action-names">
+            <option value="viewBooking"></option>
+            <option value="updateProfile"></option>
+            <option value="listMembers"></option>
+            <option value="deleteMember"></option>
+        </datalist>
+        <label for="request-data">Data (JSON)</label>
+        <textarea id="request-data" rows="3">{ "bookingId": 102 }</textarea>
+        <button type="button" class="dev-tool-button" id="send-request">Send request</button>
+        <pre class="response" id="response"></pre>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

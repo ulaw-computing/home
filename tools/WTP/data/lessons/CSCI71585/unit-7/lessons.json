@@ -1,0 +1,280 @@
+{
+    "unitId": 5,
+    "unitTitle": "User Focused Design and Accessibility",
+    "lessons": [
+        {
+            "id": 1,
+            "title": "User-Centred Design",
+            "description": "Designing around users: personas, scenarios, user stories, user journeys and top tasks.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-7/lesson-1/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-7/lesson-1/starter.html",
+                "css": "data/lessons/CSCI71585/unit-7/lesson-1/starter.css"
+            },
+            "hints": [
+                "Top tasks are the few things most visitors come to do. Ask: what would Priya or Harold do first?",
+                "A user story follows the format: As a [type of user], I want [something], so that [benefit].",
+                "A link to #booking jumps to the element with id=\"booking\" on the same page.",
+                "Phone links have no spaces in the address: href=\"tel:01134960000\".",
+                "Link text should make sense on its own, such as \"Book a class or swimming lesson\", never \"click here\".",
+                "To move a section, cut the whole block from <section> to </section>, including the closing tag, and paste it in its new place."
+            ]
+        },
+        {
+            "id": 2,
+            "title": "Information Architecture and Navigation",
+            "description": "Organising a site's content and labels, and building main, section, breadcrumb and footer navigation.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-7/lesson-2/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-7/lesson-2/starter.html",
+                "css": "data/lessons/CSCI71585/unit-7/lesson-2/starter.css"
+            },
+            "hints": [
+                "Group content the way users think about it, and give each group a short label in their words.",
+                "Use aria-current=\"page\" for a link to the current page, and aria-current=\"true\" for the current section.",
+                "Breadcrumbs are an ordered list inside <nav aria-label=\"Breadcrumb\">, and the last item is not a link.",
+                "Every <nav> on a page needs a different label, from aria-label or aria-labelledby.",
+                "Style [aria-current] with more than colour alone, such as bold text and a border.",
+                "Links to other pages show a message in the preview, because this lesson has only one page."
+            ]
+        },
+        {
+            "id": 3,
+            "title": "From Wireframe to Design",
+            "description": "Reading a wireframe and turning it into a visual design with tokens, layout, hierarchy, readable typography and plain English.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-7/lesson-3/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-7/lesson-3/starter.html",
+                "css": "data/lessons/CSCI71585/unit-7/lesson-3/starter.css"
+            },
+            "hints": [
+                "Declare the colours, type scale and spacing scale as custom properties on :root first, then use only those.",
+                "Mobile first: a single column by default, and a media query adds the sidebar on wide screens.",
+                "margin-top: auto on a card's button pushes it to the bottom, so buttons line up across a row.",
+                "max-width: 65ch keeps a paragraph to a comfortable line length.",
+                "Plain English: short sentences, common words, active voice, and the important information first.",
+                "Use the Hide button on the preview to give the editor more room while you write CSS."
+            ]
+        },
+        {
+            "id": 4,
+            "title": "Usability Principles",
+            "description": "Nielsen's ten usability heuristics, target size, and fixing a membership form that breaks them.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css",
+                "js"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-7/lesson-4/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-7/lesson-4/starter.html",
+                "css": "data/lessons/CSCI71585/unit-7/lesson-4/starter.css",
+                "js": "data/lessons/CSCI71585/unit-7/lesson-4/starter.js"
+            },
+            "hints": [
+                "Radio buttons with the same name attribute let users pick one option, and a <fieldset> with a <legend> groups them.",
+                "type=\"date\" gives a date picker and only accepts real dates.",
+                "A <details> element with a <summary> shows help only when the user asks for it.",
+                "Targets should be at least 24 by 24 pixels, or well spaced.",
+                "Give the status paragraph tabindex=\"-1\" so that focus() can move to it.",
+                "An error message should say what is wrong and how to fix it, next to the field."
+            ]
+        },
+        {
+            "id": 5,
+            "title": "Introducing Accessibility",
+            "description": "Who accessibility affects, assistive technology, UK law, and the structure of WCAG 2.2.",
+            "language": "web",
+            "layout": "instructions",
+            "activePanels": [],
+            "instructionFile": "data/lessons/CSCI71585/unit-7/lesson-5/instruction.html",
+            "hints": [
+                "POUR stands for Perceivable, Operable, Understandable and Robust.",
+                "Level AA, which includes all level A criteria, is the standard most laws and organisations require.",
+                "Learn how to turn a screen reader off before you turn it on.",
+                "Zoom in and out with Ctrl and + or -, or Cmd on a Mac, and reset with Ctrl or Cmd and 0."
+            ]
+        },
+        {
+            "id": 6,
+            "title": "Perceivable",
+            "description": "Text alternatives, media, sensory characteristics, colour, contrast and reflow, with a JavaScript contrast checker.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css",
+                "js"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-7/lesson-6/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-7/lesson-6/starter.html",
+                "css": "data/lessons/CSCI71585/unit-7/lesson-6/starter.css",
+                "js": "data/lessons/CSCI71585/unit-7/lesson-6/starter.js"
+            },
+            "hints": [
+                "Informative images need a short description, decorative images need alt=\"\", and icon-only controls need a name that says what they do.",
+                "Hide icons from assistive technology with aria-hidden=\"true\" once the control has a name.",
+                "Relative luminance: linearise each channel, then 0.2126 × red + 0.7152 × green + 0.0722 × blue.",
+                "Contrast ratio = (lighter + 0.05) / (darker + 0.05). Normal text needs 4.5, large text 3.",
+                "parseInt(\"9b\", 16) reads a hexadecimal number: 155.",
+                "Remove fixed widths and white-space: nowrap so content can reflow on narrow screens."
+            ]
+        },
+        {
+            "id": 7,
+            "title": "Operable",
+            "description": "Keyboard access, focus visibility and order, skip links, toggle buttons, and pausing moving content.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css",
+                "js"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-7/lesson-7/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-7/lesson-7/starter.html",
+                "css": "data/lessons/CSCI71585/unit-7/lesson-7/starter.css",
+                "js": "data/lessons/CSCI71585/unit-7/lesson-7/starter.js"
+            },
+            "hints": [
+                "Test with the keyboard in the pop-out preview, so Tab stays inside your page.",
+                "If it does something, use a <button>; if it goes somewhere, use a link.",
+                "aria-pressed=\"true\" or \"false\" tells screen readers whether a toggle button is on.",
+                "Never use a positive tabindex. Let the HTML order set the focus order.",
+                "scroll-padding-top stops focused elements being hidden under a sticky header.",
+                "Content that moves or changes automatically for more than five seconds needs a way to pause it."
+            ]
+        },
+        {
+            "id": 8,
+            "title": "Understandable and Robust",
+            "description": "Language, labels, input purpose, predictable behaviour, helpful errors, name, role and value, and status messages.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css",
+                "js"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-7/lesson-8/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-7/lesson-8/starter.html",
+                "css": "data/lessons/CSCI71585/unit-7/lesson-8/starter.css",
+                "js": "data/lessons/CSCI71585/unit-7/lesson-8/starter.js"
+            },
+            "hints": [
+                "Add lang=\"en\" to <html>, and lang=\"cy\" to a Welsh phrase.",
+                "Placeholders are not labels: every input needs a visible <label>.",
+                "Use autocomplete=\"name\", \"email\" and \"tel\", with type=\"email\" and type=\"tel\".",
+                "Choosing from a menu must not submit the form or change the page.",
+                "Set aria-invalid=\"true\" on a field with an error, and remove it when the error is fixed.",
+                "A native checkbox gives a name, role, state and keyboard support with no JavaScript."
+            ]
+        },
+        {
+            "id": 9,
+            "title": "ARIA in Depth",
+            "description": "The accessibility tree, the rules of ARIA, accessible names, and an accessible tabs component with a roving tabindex.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css",
+                "js"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-7/lesson-9/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-7/lesson-9/starter.html",
+                "css": "data/lessons/CSCI71585/unit-7/lesson-9/starter.css",
+                "js": "data/lessons/CSCI71585/unit-7/lesson-9/starter.js"
+            },
+            "hints": [
+                "Watch the simplified accessibility view at the bottom of the preview as you press Tab.",
+                "ARIA changes only the accessibility tree. It adds no behaviour and no styling.",
+                "aria-label replaces the visible text as the accessible name, so the name must include the visible words.",
+                "Only the selected tab has tabindex=\"0\"; the others have tabindex=\"-1\".",
+                "Keep aria-selected, tabindex and the panels' hidden attributes in step by updating them all in one function.",
+                "Call event.preventDefault() for the arrow keys, Home and End, so the page does not scroll."
+            ]
+        },
+        {
+            "id": 10,
+            "title": "Testing Accessibility",
+            "description": "Automated and manual accessibility testing, writing an audit script, professional tools and screen reader checks.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css",
+                "js"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-7/lesson-10/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-7/lesson-10/starter.html",
+                "css": "data/lessons/CSCI71585/unit-7/lesson-10/starter.css",
+                "js": "data/lessons/CSCI71585/unit-7/lesson-10/starter.js"
+            },
+            "hints": [
+                "Run the audit after adding each check, to see what it finds.",
+                "Check for the alt attribute with hasAttribute(\"alt\"), because alt=\"\" is correct for decorative images.",
+                "A form control's labels property lists the <label> elements connected to it.",
+                "Number(heading.tagName[1]) gives a heading's level.",
+                "Build the report with createElement and textContent, never innerHTML.",
+                "Run Lighthouse, WAVE and axe on a downloaded or published page, not on the preview."
+            ]
+        },
+        {
+            "id": 11,
+            "title": "Usability Testing and Inclusive Design",
+            "description": "Planning, running and analysing usability tests, the System Usability Scale, inclusive design, dark patterns and accessibility statements.",
+            "language": "web",
+            "layout": "instructions",
+            "activePanels": [],
+            "instructionFile": "data/lessons/CSCI71585/unit-7/lesson-11/instruction.html",
+            "hints": [
+                "A good task gives a goal, not instructions, and never uses the words on the page.",
+                "SUS: odd statements score rating − 1, even statements score 5 − rating; add them up and multiply by 2.5.",
+                "An average SUS score is about 68.",
+                "Pre-ticked boxes do not count as valid consent under UK GDPR."
+            ]
+        },
+        {
+            "id": 12,
+            "title": "Consolidation: Audit and Fix",
+            "description": "Auditing a library's home page for usability and accessibility against two personas and WCAG 2.2 AA, then fixing it.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css",
+                "js"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-7/lesson-12/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-7/lesson-12/starter.html",
+                "css": "data/lessons/CSCI71585/unit-7/lesson-12/starter.css",
+                "js": "data/lessons/CSCI71585/unit-7/lesson-12/starter.js"
+            },
+            "hints": [
+                "Audit everything before fixing anything, and record each problem with its criterion, severity and fix.",
+                "Walk through both personas' journeys: Aisha on a narrow screen, Dennis with the keyboard and zoom.",
+                "Re-run the audit tool after each group of fixes.",
+                "Keep all the library's content and features: change how they work, not what they offer.",
+                "Fix the most severe problems first: anything that stops a persona completing a task.",
+                "Finish with a full re-test, and an honest accessibility statement."
+            ]
+        }
+    ]
+}

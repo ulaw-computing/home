@@ -75,6 +75,9 @@ instructionHeaderBar.addEventListener('click', (e) => {
 });
 
 function toggleInstructions() {
+    // Reading lessons have nothing beside the instructions, so they stay open
+    if (document.body.classList.contains('reading-mode')) return;
+
     instructionPanel.classList.toggle('collapsed');
     
     if (instructionPanel.classList.contains('collapsed')) {
@@ -347,6 +350,15 @@ popoutBtn.addEventListener('click', () => {
         if (typeof openPopoutPreview === 'function') {
             openPopoutPreview();
         }
+    }
+});
+
+// Show / Hide Preview Button
+const previewToggleBtn = document.getElementById('previewToggleBtn');
+
+previewToggleBtn.addEventListener('click', () => {
+    if (typeof togglePreview === 'function') {
+        togglePreview();
     }
 });
 

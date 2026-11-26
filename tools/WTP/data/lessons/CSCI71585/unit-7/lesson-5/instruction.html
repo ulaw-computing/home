@@ -1,0 +1,165 @@
+<h1>Tutorial</h1> <!--Lesson 5: Introducing Accessibility-->
+<p>So far in this unit, you have designed for particular users, such as Priya and Harold. <strong>Accessibility</strong> is about making sure a website works for <strong>everyone</strong>, including disabled people, whatever abilities they have and whatever technology they use. It is a legal requirement for many websites, and one of the clearest signs of professional web development.</p>
+<p>This lesson is mostly reading, so there is no code editor. It explains who accessibility affects, how disabled people use the web, the law in the UK, and the guidelines that the next four lessons are built around. There are still <strong>Try It</strong> activities, which you will do on real websites.</p>
+<br>
+
+<h2>What Is Accessibility?</h2>
+<p>A website is <strong>accessible</strong> when people can perceive it, understand it, navigate it and interact with it, whether or not they are disabled. On the web, most barriers are created by design decisions, not by a person's impairment. A screen reader user can use a well-built page perfectly well; it is an image with no text alternative, or a button that only works with a mouse, that stops them.</p>
+<p>This idea, that barriers come from how things are designed, is often called the <strong>social model of disability</strong>. It puts the responsibility, and the power to fix things, with designers and developers.</p>
+<br>
+
+<h2>Who Does Accessibility Affect?</h2>
+<p>According to the UK government's Family Resources Survey, about 16.8 million people in the UK, a quarter of the population, reported a disability in 2023 to 2024. The World Health Organization estimates that about 1.3 billion people worldwide, one in six, experience a significant disability. Disability is also common later in life, so as people live longer, the number grows.</p>
+<p>It helps to think of disability in three ways, an idea from Microsoft's inclusive design guidance:</p>
+<ul>
+    <li><strong>Permanent:</strong> such as a person who is blind, or who has one arm.</li>
+    <li><strong>Temporary:</strong> such as someone with a broken wrist, an eye infection, or recovering from an operation, like Harold.</li>
+    <li><strong>Situational:</strong> such as a parent holding a baby in one arm, someone in bright sunlight, or a commuter on a noisy train.</li>
+</ul>
+<p>A design that works for a person with one arm also works for the parent holding a baby. Accessibility helps far more people than it first seems.</p>
+<br>
+
+<h3>Types of Impairment</h3>
+<p>Disabilities that affect how people use the web are often grouped like this:</p>
+<ul>
+    <li><strong>Visual:</strong> blindness, low vision, colour blindness. Needs: text alternatives for images, good contrast, pages that still work when zoomed, and not relying on colour alone.</li>
+    <li><strong>Hearing:</strong> deafness and hearing loss. Needs: captions and transcripts for audio and video.</li>
+    <li><strong>Motor (physical):</strong> limited movement, tremors, paralysis, or the loss of a limb. Needs: everything to work from the keyboard, large targets, and no time pressure.</li>
+    <li><strong>Cognitive and learning:</strong> dyslexia, autism, ADHD, memory difficulties, learning disabilities. Needs: plain language, clear and consistent layouts, help with forms, and few distractions.</li>
+    <li><strong>Seizures and vestibular disorders:</strong> flashing content can trigger seizures, and large movements can cause dizziness or nausea. Needs: no flashing, and respect for reduced motion settings, as you learned in the last unit.</li>
+</ul>
+<p>Many people have more than one impairment, and many do not describe themselves as disabled at all.</p>
+<br>
+
+<h2>Assistive Technology</h2>
+<p><strong>Assistive technology</strong> is any software or hardware that helps disabled people use a computer. Web pages must work with it, so it is worth knowing the main kinds:</p>
+<ul>
+    <li><strong>Screen readers</strong> read the page aloud, or send it to a refreshable braille display. Users move through the page by headings, landmarks, links and form controls, rather than reading it top to bottom. Common screen readers include NVDA and JAWS on Windows, VoiceOver on Apple devices, Narrator on Windows and TalkBack on Android. Everything a screen reader says comes from the HTML: the element, its text, its alternative text and its ARIA attributes. This is why semantic HTML matters so much.</li>
+    <li><strong>Screen magnifiers and zoom</strong> enlarge part or all of the screen. Users may see only a small part of the page at once, so related content needs to be close together.</li>
+    <li><strong>Keyboard and switch access:</strong> some people cannot use a mouse, so they use the keyboard, or one or two switches that step through each interactive element in turn. Everything must work without a mouse.</li>
+    <li><strong>Voice control</strong> software, such as Voice Control on Apple devices and Voice Access on Windows, lets users say the name of a link or button to activate it. This only works if the visible label matches the element's accessible name.</li>
+    <li><strong>Display settings</strong> such as larger text, high contrast or forced colours, dark mode and reduced motion. Pages must keep working when users change them.</li>
+    <li><strong>Captions and reading tools</strong>, such as tools that read text aloud or change fonts and spacing, which many people with dyslexia use.</li>
+</ul>
+
+<div class="info-box"><strong>ℹ️ Info:</strong> <strong>Optional: try a screen reader on your own device.</strong> This preview cannot simulate a screen reader, but most devices have one built in:
+<ul>
+    <li><strong>Windows:</strong> Narrator. Press <kbd>Ctrl</kbd> + <kbd>Windows</kbd> + <kbd>Enter</kbd> to turn it on or off. NVDA, a free screen reader that many blind people use, can be downloaded from nvaccess.org.</li>
+    <li><strong>Mac:</strong> VoiceOver. Press <kbd>Cmd</kbd> + <kbd>F5</kbd> to turn it on or off.</li>
+    <li><strong>iPhone and iPad:</strong> VoiceOver, in <em>Settings → Accessibility</em>.</li>
+    <li><strong>Android:</strong> TalkBack, in <em>Settings → Accessibility</em>.</li>
+</ul>
+Screen readers change how your device responds to touches and keys, so learn how to turn one off before you turn it on. Start with a simple, well-built site, such as gov.uk, and try moving from heading to heading.</div>
+<br>
+
+<h2>Accessibility Helps Everyone</h2>
+<p>Features designed for disabled people regularly turn out to help everyone. Dropped kerbs, built for wheelchair users, help people with prams, suitcases and bicycles, which is why this is sometimes called the <strong>curb-cut effect</strong>, from the American spelling of kerb. On the web:</p>
+<ul>
+    <li>Captions help people watching videos in a quiet office or a noisy café, and people learning a language.</li>
+    <li>Good contrast helps everyone reading a phone outdoors.</li>
+    <li>Keyboard support helps power users who prefer shortcuts.</li>
+    <li>Plain language helps everyone in a hurry.</li>
+    <li>Semantic HTML helps search engines understand pages, as well as screen readers.</li>
+</ul>
+<br>
+
+<h2>Accessibility and the Law in the UK</h2>
+<p>Accessibility is not only good practice; in many situations it is a legal duty. This is a summary for web developers, not legal advice.</p>
+<ul>
+    <li><strong>The Equality Act 2010</strong> makes it unlawful to discriminate against disabled people, and requires organisations that provide services to the public to make <strong>reasonable adjustments</strong> so that disabled people are not put at a substantial disadvantage. Websites and apps are part of the service, so an inaccessible website can be unlawful discrimination.</li>
+    <li><strong>The Public Sector Bodies (Websites and Mobile Applications) Accessibility Regulations 2018</strong> require most public sector websites and apps, such as those of councils, the NHS, universities and government, to meet the <strong>WCAG 2.2 AA</strong> standard, and to publish an <strong>accessibility statement</strong> explaining how accessible they are and how to report problems. The Government Digital Service monitors compliance.</li>
+    <li><strong>The European Accessibility Act</strong> has applied since June 2025 to certain products and services sold to customers in the European Union, including online shops, banking and e-books. UK businesses that sell to EU customers may need to comply.</li>
+</ul>
+<p>Accessibility is also part of professional responsibility. The Code of Conduct of BCS, the Chartered Institute for IT, for example, requires members to carry out their work without discrimination, including on the grounds of disability.</p>
+<br>
+
+<h2>The Web Content Accessibility Guidelines</h2>
+<p>The <strong>Web Content Accessibility Guidelines</strong> (WCAG) are the international standard for web accessibility. They are published by the World Wide Web Consortium (W3C), the organisation that also publishes HTML and CSS, and they are what laws such as the UK's regulations refer to. The current version is <strong>WCAG 2.2</strong>, published in 2023. A very different WCAG 3 is in development, but is not yet a standard.</p>
+<br>
+
+<h3>Principles, Guidelines and Success Criteria</h3>
+<p>WCAG is organised in layers:</p>
+<ul>
+    <li><strong>Four principles</strong>, which say that content must be <strong>P</strong>erceivable, <strong>O</strong>perable, <strong>U</strong>nderstandable and <strong>R</strong>obust. Their initials make the word <strong>POUR</strong>.</li>
+    <li><strong>Guidelines</strong> under each principle, which describe general goals, such as <em>Text Alternatives</em> or <em>Keyboard Accessible</em>.</li>
+    <li><strong>Success criteria</strong> under each guideline: specific, testable statements that a page either meets or fails, such as <em>1.4.3 Contrast (Minimum)</em>. Each has a number, so that it can be referred to exactly.</li>
+</ul>
+<p>The four principles mean:</p>
+<ul>
+    <li><strong>Perceivable:</strong> users must be able to sense the content, whether by sight, hearing or touch. Lesson 6.</li>
+    <li><strong>Operable:</strong> users must be able to use every control and move around the page, whatever input they use. Lesson 7.</li>
+    <li><strong>Understandable:</strong> users must be able to understand the content and how the interface works. Lesson 8.</li>
+    <li><strong>Robust:</strong> the content must work reliably with browsers and assistive technology, now and in the future. Lessons 8 and 9.</li>
+</ul>
+<br>
+
+<h3>Conformance Levels</h3>
+<p>Each success criterion has a level:</p>
+<ul>
+    <li><strong>Level A:</strong> the essentials. Without these, some people cannot use the content at all.</li>
+    <li><strong>Level AA:</strong> removes the most common significant barriers. <strong>A and AA together are the standard most laws and organisations require</strong>, and the level you should aim for.</li>
+    <li><strong>Level AAA:</strong> the highest level. It is not required for whole sites, as some content cannot meet every AAA criterion, but individual AAA criteria are often worth meeting.</li>
+</ul>
+<p>To <strong>conform</strong> at level AA, a page must meet every A and AA success criterion.</p>
+<br>
+
+<h3>Reading WCAG</h3>
+<p>WCAG itself is precise but dense. Two companion resources from the W3C make it easier to use:</p>
+<ul>
+    <li><strong>How to Meet WCAG</strong>, a quick reference that can be filtered by level and topic.</li>
+    <li><strong>Understanding WCAG</strong>, which explains each success criterion: its intent, who it helps, and examples.</li>
+</ul>
+<p>Both are linked from the W3C's Web Accessibility Initiative site, at <a href="https://www.w3.org/WAI/" target="_blank" rel="noopener">w3.org/WAI</a>.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Open the W3C's <a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener">How to Meet WCAG (Quick Reference)</a>.</li>
+    <li>Find success criterion <strong>2.1.1 Keyboard</strong>. Note its level, and read its short description.</li>
+    <li>Find <strong>2.5.8 Target Size (Minimum)</strong>, which you met in the last lesson, and <strong>1.4.10 Reflow</strong>. Note the level of each.</li>
+</ol>
+<br>
+
+<h2>Experiencing Barriers</h2>
+<p>The quickest way to understand accessibility is to try using websites in a different way. These two checks need no special software, and you will use them throughout the rest of this unit.</p>
+
+<h3>Try It: Keyboard Only</h3>
+<ol>
+    <li>Open a website you use often, such as a shopping or news site, in a new tab.</li>
+    <li>Put your mouse aside. Use <kbd>Tab</kbd> to move forwards through the links and controls, <kbd>Shift</kbd> + <kbd>Tab</kbd> to move backwards, <kbd>Enter</kbd> to follow a link or press a button, and <kbd>Space</kbd> to tick checkboxes and scroll.</li>
+    <li>Try to complete a real task, such as finding a product and adding it to a basket. As you go, ask: can you always see where the focus is? Can you reach everything? Does the focus ever get stuck, or jump somewhere unexpected?</li>
+    <li>Now try the same on gov.uk, which is designed to be accessible, and compare.</li>
+</ol>
+
+<h3>Try It: Zoom to 400%</h3>
+<ol>
+    <li>On the same website, zoom in to 400% using <kbd>Ctrl</kbd> + <kbd>+</kbd>, or <kbd>Cmd</kbd> + <kbd>+</kbd> on a Mac, several times.</li>
+    <li>WCAG requires content to <strong>reflow</strong> at this zoom on a typical laptop screen: it should rearrange into a single column, so that you only need to scroll up and down, not sideways as well. Does it? Is anything cut off, overlapping, or hidden?</li>
+    <li>Return the zoom to 100% with <kbd>Ctrl</kbd> + <kbd>0</kbd>, or <kbd>Cmd</kbd> + <kbd>0</kbd>.</li>
+</ol>
+<div class="tip-box"><strong>💡 Tip:</strong> Zooming a page to 400% makes the browser behave as if the window were a quarter of its width, so a page built with the responsive techniques from the CSS unit usually reflows well. Responsive design and accessibility support each other.</div>
+<br>
+
+<h2>Accessibility Is Part of the Process</h2>
+<p>Accessibility works best when it is part of every stage of a project, not a check at the end:</p>
+<ul>
+    <li><strong>Research:</strong> include disabled people in your research and personas.</li>
+    <li><strong>Design:</strong> check contrast, target sizes, focus styles and reading order in wireframes and designs.</li>
+    <li><strong>Build:</strong> use semantic HTML first, and test with the keyboard as you go.</li>
+    <li><strong>Test:</strong> combine automated tools, manual checks and, ideally, testing with disabled users, as you will see in lessons 10 and 11.</li>
+</ul>
+<p>Fixing an accessibility problem in a wireframe takes seconds. Fixing it in a finished site can take days.</p>
+<br>
+
+<h2>Check Your Understanding</h2>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>What does the social model of disability say about where barriers come from?</li>
+    <li>What is the difference between a permanent, a temporary and a situational disability? Give an example of each.</li>
+    <li>How do screen reader users move around a page, and where does everything a screen reader says come from?</li>
+    <li>Why must a button's visible label match its accessible name for voice control users?</li>
+    <li>What do the Equality Act 2010 and the 2018 public sector regulations each require?</li>
+    <li>What do the letters in POUR stand for?</li>
+    <li>What are the three conformance levels, and which level should you aim for?</li>
+    <li>What does it mean for content to reflow at 400% zoom?</li>
+</ul>
+<p>In the next lesson, you will look at the first principle, Perceivable, in detail: text alternatives, media, colour and contrast.</p>

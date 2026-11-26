@@ -1,0 +1,197 @@
+<h1>Tutorial</h1> <!--Lesson 11: Monitoring, Backups and the Law-->
+<p>No site is perfectly secure, so organisations also plan for when things go wrong: they watch for attacks, keep backups, and know what to do when an incident happens. They must also follow the law on how they use people's personal data and the cookies they set.</p>
+<p>In this lesson you will improve the leisure centre's server log, so that it records what staff need without recording secrets, and replace its cookie notice with a consent banner that follows UK rules. The <strong>Behind the Scenes</strong> panel shows what the site is doing that visitors cannot see. Whenever you see a <strong>Try It</strong> section, make that change in the editor before moving on.</p>
+<br>
+
+<h2>Logging and Monitoring</h2>
+<p>Security logging and alerting failures are A09 in the OWASP Top 10:2025. Many breaches go unnoticed for months, because nothing records the attack, or nobody looks at the records. A site's <strong>logs</strong> should record security-relevant events, such as:</p>
+<ul>
+    <li>Successful and failed sign-ins, and account lockouts.</li>
+    <li>Password resets and changes to email addresses or multi-factor settings.</li>
+    <li>Requests refused by access control, as in Lesson 6.</li>
+    <li>Administrative actions, such as deleting a member or changing a role.</li>
+    <li>Errors, including the detailed database errors that users must not see, as in Lesson 5.</li>
+</ul>
+<p>Each entry should say <strong>when</strong> it happened, in a standard format, how serious it is, <strong>what</strong> happened, and <strong>who</strong> was involved, so that an incident can be traced afterwards. <strong>Monitoring</strong> tools then watch the logs and the site, and <strong>alert</strong> staff to anything unusual, such as hundreds of failed sign-ins from one address, or the site going down.</p>
+<p>But logs can also become a security risk themselves. They are often kept for a long time, copied to other systems, and read by many staff. Logs must never contain passwords, session IDs, reset tokens, payment card numbers or keys, and should hold as little other personal data as possible.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Click <strong>Simulate some server events</strong>, and read the log. Find everything in it that should not be there.</li>
+    <li>Write a function that masks an email address, keeping its first character and its domain, so that staff can still tell entries apart:
+<pre><code class="language-javascript">function maskEmail(email) {
+    const [name, domain] = email.split("@");
+    return `${name[0]}***@${domain}`;
+}</code></pre>
+    </li>
+    <li>Write a function called <code>redact(details)</code> that returns a <strong>copy</strong> of the details, with <code>password</code> and <code>token</code> replaced by <code>"[REDACTED]"</code> if present, and <code>email</code> masked. <code>{ ...details }</code> makes a copy of an object.</li>
+    <li>Change <code>logEvent</code> so that it logs <code>redact(details)</code> instead of <code>details</code>. Simulate the events again, and check the new entries.</li>
+</ol>
+<div class="tip-box"><strong>💡 Tip:</strong> Redacting in one central logging function is much safer than relying on every developer to remember, every time they log something. This is the same idea as the single permissions list in Lesson 6.</div>
+<br>
+
+<h2>Backups</h2>
+<p>Backups protect against hardware failure, mistakes, such as deleting the wrong table, and attacks, especially <strong>ransomware</strong>, which encrypts an organisation's data and demands payment to unlock it. A widely used rule is <strong>3-2-1</strong>:</p>
+<ul>
+    <li><strong>3</strong> copies of the data: the live copy and two backups.</li>
+    <li><strong>2</strong> different types of storage.</li>
+    <li><strong>1</strong> copy kept off-site, or offline, where an attacker on the network cannot reach or encrypt it.</li>
+</ul>
+<p>Two measures describe what a backup plan must achieve:</p>
+<ul>
+    <li><strong>Recovery point objective</strong> (RPO): how much recent data the organisation can afford to lose. Backing up every night means up to a day's bookings could be lost.</li>
+    <li><strong>Recovery time objective</strong> (RTO): how long the organisation can afford to be without the system while it is restored.</li>
+</ul>
+<p>Backups must be encrypted, as they contain all of the personal data, and restores must be <strong>tested</strong> regularly. Many organisations have only discovered that their backups did not work when they needed them.</p>
+<br>
+
+<h2>Responding to Incidents</h2>
+<p>An <strong>incident response plan</strong>, written and practised in advance, means staff know what to do when something goes wrong, rather than deciding under pressure. A typical plan has these stages:</p>
+<ol>
+    <li><strong>Prepare:</strong> write the plan, decide who is responsible for what, and practise it.</li>
+    <li><strong>Detect and analyse:</strong> notice the incident, through monitoring or a report, and work out what has happened.</li>
+    <li><strong>Contain:</strong> stop it getting worse, for example by taking a system offline or revoking stolen keys.</li>
+    <li><strong>Eradicate and recover:</strong> remove the cause, fix the weakness, and restore normal service, from backups if needed.</li>
+    <li><strong>Learn:</strong> review what happened and what would prevent it happening again, without blaming individuals.</li>
+</ol>
+<br>
+
+<h2>UK GDPR and Data Protection</h2>
+<p>In the UK, personal data is protected by the <strong>UK General Data Protection Regulation</strong> (UK GDPR) and the <strong>Data Protection Act 2018</strong>, regulated by the <strong>Information Commissioner's Office</strong> (ICO). <strong>Personal data</strong> is any information about an identifiable living person, including names, email addresses, IP addresses and cookie identifiers. Its main principles include:</p>
+<ul>
+    <li><strong>Lawfulness, fairness and transparency:</strong> have a lawful reason to use the data, and tell people clearly what you do with it, usually in a privacy notice.</li>
+    <li><strong>Purpose limitation and data minimisation:</strong> collect only what you need, for a stated purpose.</li>
+    <li><strong>Storage limitation:</strong> keep it no longer than needed.</li>
+    <li><strong>Integrity and confidentiality:</strong> keep it secure, using measures like those in this unit.</li>
+    <li><strong>Accountability:</strong> be able to show that you comply.</li>
+</ul>
+<p>The law also requires <strong>data protection by design and by default</strong>: building privacy into a system from the start, as you did by redacting the logs. People have rights over their data, including to see it, correct it and, in many cases, have it deleted.</p>
+<p>If a <strong>personal data breach</strong> is likely to put people's rights at risk, the organisation must report it to the ICO within <strong>72 hours</strong> of becoming aware of it, and tell the affected people without undue delay if the risk is high. Serious failures can lead to fines of up to £17.5 million or 4% of worldwide annual turnover, whichever is higher: British Airways' £20 million fine, which you met in Lesson 8, was one of the largest.</p>
+<br>
+
+<h2>Cookies and Consent</h2>
+<p>Cookies, and similar technologies such as local storage, are covered by the <strong>Privacy and Electronic Communications Regulations</strong> (PECR). Websites must tell users about them and, for most, get consent <strong>before</strong> setting them. Cookies that are <strong>strictly necessary</strong> for something the user has asked for, such as a session cookie for signing in, or remembering what is in a basket, do not need consent.</p>
+<p>The <strong>Data (Use and Access) Act 2025</strong> added some further exceptions. Analytics used only to understand and improve how a site is used, and cookies that adapt a site's appearance to the user's preferences or device, may now be set without consent, but only if the site gives clear information about them and a simple, free way to object. Advertising and tracking cookies still need consent. The ICO publishes guidance on these rules, which it calls <strong>storage and access technologies</strong>, and it is the place to check the current requirements. Many sites still ask for consent for analytics, which remains allowed.</p>
+<p>Where consent is needed, the ICO says it must be:</p>
+<ul>
+    <li><strong>Given before</strong> the cookies are set or the scripts run.</li>
+    <li><strong>A clear choice:</strong> rejecting must be as easy as accepting, with no pre-ticked boxes, and carrying on browsing does not count as consent.</li>
+    <li><strong>Specific:</strong> users can choose each type of cookie separately.</li>
+    <li><strong>Easy to withdraw</strong> at any time, as easily as it was given.</li>
+</ul>
+
+<h3>Try It</h3>
+<ol>
+    <li>Look at the current cookie notice at the bottom of the preview, and at the tracking scripts in <strong>Behind the Scenes</strong>. List every way the site breaks the rules above.</li>
+</ol>
+<details>
+    <summary>Reveal the problems</summary>
+    <ul>
+        <li>Analytics and marketing scripts run as soon as the page loads, before any choice.</li>
+        <li>"By continuing to browse, you agree" is not valid consent.</li>
+        <li>There is no way to reject cookies, only "OK".</li>
+        <li>Users cannot choose types of cookie separately.</li>
+        <li>The notice does not say what the cookies are for.</li>
+        <li>The Cookie settings button does nothing, so consent cannot be withdrawn.</li>
+    </ul>
+</details>
+<br>
+
+<h2>Building a Consent Banner</h2>
+
+<h3>Try It</h3>
+<ol>
+    <li>Delete the whole <code>cookie-notice</code> element from the HTML tab, and add this banner as the first thing inside <code>&lt;body&gt;</code>, so that keyboard and screen reader users reach it first:
+<pre><code class="language-html">&lt;section class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" hidden&gt;
+    &lt;div class="cookie-banner-content"&gt;
+        &lt;h2 id="cookie-title"&gt;Cookies on Riverside Leisure Centre&lt;/h2&gt;
+        &lt;p&gt;We use some essential cookies to make this site work. We would also like to use analytics cookies to understand how you use the site, and marketing cookies to show you relevant adverts on other sites. You can change your choice at any time with the Cookie settings link at the bottom of every page.&lt;/p&gt;
+        &lt;div class="banner-actions"&gt;
+            &lt;button type="button" class="button" id="accept-all"&gt;Accept all cookies&lt;/button&gt;
+            &lt;button type="button" class="button" id="reject-all"&gt;Reject non-essential cookies&lt;/button&gt;
+            &lt;button type="button" class="button button-secondary" id="manage-cookies" aria-expanded="false" aria-controls="cookie-choices"&gt;Choose cookies&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div id="cookie-choices" hidden&gt;
+            &lt;fieldset&gt;
+                &lt;legend&gt;Which cookies do you allow?&lt;/legend&gt;
+                &lt;div class="choice"&gt;
+                    &lt;input type="checkbox" id="consent-analytics"&gt;
+                    &lt;label for="consent-analytics"&gt;Analytics cookies, to count visits and see which pages are used&lt;/label&gt;
+                &lt;/div&gt;
+                &lt;div class="choice"&gt;
+                    &lt;input type="checkbox" id="consent-marketing"&gt;
+                    &lt;label for="consent-marketing"&gt;Marketing cookies, to show you our adverts on other websites&lt;/label&gt;
+                &lt;/div&gt;
+            &lt;/fieldset&gt;
+            &lt;div class="banner-actions"&gt;
+                &lt;button type="button" class="button" id="save-choices"&gt;Save my choices&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+    Notice that Accept and Reject have the same style, and the checkboxes start unticked.</li>
+    <li>In the JS tab, delete the two lines that start the tracking scripts straight away, and the listener for the old <strong>OK</strong> button.</li>
+</ol>
+<p>The site must remember each visitor's choice, so that it does not ask on every page, and so that it can show what was agreed. This lesson stores the choice in local storage, with the date it was made.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add functions to read and save the choice:
+<pre><code class="language-javascript">const banner = document.querySelector("#cookie-banner");
+
+function getConsent() {
+    try {
+        return JSON.parse(localStorage.getItem("cookie-consent"));
+    } catch {
+        return null;
+    }
+}
+
+function applyConsent(consent) {
+    if (consent.analytics) {
+        startAnalytics();
+    }
+    if (consent.marketing) {
+        startMarketing();
+    }
+}
+
+function saveConsent(analytics, marketing) {
+    const consent = { analytics: analytics, marketing: marketing, date: new Date().toISOString() };
+    localStorage.setItem("cookie-consent", JSON.stringify(consent));
+    applyConsent(consent);
+    banner.hidden = true;
+}</code></pre>
+    </li>
+    <li>When the page loads, if <code>getConsent()</code> returns a saved choice, call <code>applyConsent</code> with it. Otherwise, show the banner by setting <code>banner.hidden</code> to <code>false</code>.</li>
+    <li>Make <strong>Accept all cookies</strong> call <code>saveConsent(true, true)</code>, and <strong>Reject non-essential cookies</strong> call <code>saveConsent(false, false)</code>.</li>
+    <li>Make <strong>Choose cookies</strong> show <code>#cookie-choices</code> and set its <code>aria-expanded</code> to <code>"true"</code>, and <strong>Save my choices</strong> save the two checkboxes' <code>checked</code> values.</li>
+    <li>Make <strong>Cookie settings</strong> in the footer show the banner again, with the choices open and the checkboxes ticked to match the saved choice, then move focus to the banner's heading, using <code>tabindex="-1"</code> on the heading so that it can receive focus.</li>
+    <li>Test every path: accept, reject, and choose only analytics. After each, check <strong>Behind the Scenes</strong>, then change any line of code to reload the preview, and check that the choice is remembered and nothing extra runs.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> Tracking scripts that have already started cannot be stopped without reloading the page. When a user withdraws consent, a real site also deletes the cookies those scripts set, and they do not run on any later page.</div>
+<br>
+
+<h2>Check Your Page</h2>
+<p>Check that:</p>
+<ul>
+    <li>On a first visit, the banner appears and nothing runs in Behind the Scenes until a choice is made.</li>
+    <li>Rejecting is as easy as accepting, and both are equally visible.</li>
+    <li>Choosing only analytics starts only analytics.</li>
+    <li>The choice is remembered when the preview reloads.</li>
+    <li>Cookie settings lets the user change their choice at any time.</li>
+    <li>The server log contains no passwords or tokens, and only masked email addresses.</li>
+</ul>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>Which events should a website log, and what should each entry include?</li>
+    <li>What must never be written to a log, and why?</li>
+    <li>What is the 3-2-1 backup rule, and why should one copy be offline?</li>
+    <li>What is the difference between a recovery point objective and a recovery time objective?</li>
+    <li>What are the stages of incident response?</li>
+    <li>What counts as personal data under UK GDPR, and what are its main principles?</li>
+    <li>When must a personal data breach be reported, and to whom?</li>
+    <li>Which cookies need consent under PECR, and which do not?</li>
+    <li>What makes consent valid, according to the ICO?</li>
+</ul>
+<p>In the final lesson, you will bring the whole unit together by auditing and fixing a web application with many of the flaws you have learned about.</p>

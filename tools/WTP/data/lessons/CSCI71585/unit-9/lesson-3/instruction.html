@@ -1,0 +1,234 @@
+<h1>Tutorial</h1> <!--Lesson 3: Authentication and Passwords-->
+<p><strong>Authentication</strong> means checking that users are who they say they are. On most websites, that still means a password. Handling passwords safely is one of the most important jobs a web application does, because when it goes wrong, the damage spreads far beyond one site: people reuse passwords, so a password stolen from a leisure centre may also open someone's email or bank account.</p>
+<p>In this lesson you will see why passwords must never be stored as they are, and change a simple account system so that it stores them safely, using the browser's built-in cryptography. You will then add a password policy based on UK government advice, and protection against attackers guessing passwords. Whenever you see a <strong>Try It</strong> section, make that change in the editor before moving on.</p>
+<div class="info-box"><strong>ℹ️ Info:</strong> The starter JavaScript has two parts. <strong>The server</strong> stores accounts and checks logins. On a real site, that code runs on the server, where users cannot see or change it; it is in the browser here only so that you can work on it. <strong>The page</strong> connects the forms to it. The panel below the page shows the server's users table, as an attacker would see it if they stole the database.</div>
+<br>
+
+<h2>The Problem With Storing Passwords</h2>
+<p>Look at the users table below the preview. Every password is stored exactly as typed, known as <strong>plain text</strong>. If an attacker ever obtains this table, through SQL injection, a stolen backup, or a dishonest member of staff, they have every member's password immediately, and can try them on other sites.</p>
+<p>A site should be designed on the assumption that its database might one day be stolen. The goal is that, even then, the attacker cannot recover the passwords.</p>
+<br>
+
+<h3>Encryption or Hashing?</h3>
+<p>There are two ways to scramble data:</p>
+<ul>
+    <li><strong>Encryption</strong> is reversible: anyone with the key can turn the scrambled data back into the original. That suits data you need to read again, such as a stored address. It does not suit passwords, because the key has to be stored somewhere, and an attacker who steals the database may well steal the key too.</li>
+    <li><strong>Hashing</strong> is one-way: a <strong>hash function</strong> turns any input into a fixed-length value, called a <strong>hash</strong>, which cannot be turned back into the input.</li>
+</ul>
+<p>Passwords should be <strong>hashed</strong>. A site does not need to know a user's password, only to check that the password typed at sign-in is the same one they chose. So it stores the hash, and at sign-in it hashes whatever is typed and compares the two hashes.</p>
+<p>A cryptographic hash function has three important properties:</p>
+<ul>
+    <li>The same input always gives the same hash.</li>
+    <li>A tiny change to the input, even one letter, gives a completely different hash.</li>
+    <li>It is practically impossible to work back from a hash to the input, or to find two inputs with the same hash.</li>
+</ul>
+<br>
+
+<h2>Hashing in the Browser</h2>
+<p>Browsers include the <strong>Web Crypto API</strong>, a set of well-tested cryptographic functions, available through <code>crypto.subtle</code>. It only works on HTTPS pages, which is one of the reasons you met in the last lesson for using HTTPS everywhere. This function hashes text with <strong>SHA-256</strong>, a widely used hash function:</p>
+<pre><code class="language-javascript">async function sha256(text) {
+    const data = new TextEncoder().encode(text);
+    const hash = await crypto.subtle.digest("SHA-256", data);
+    return toHex(hash);
+}</code></pre>
+<p>Cryptographic functions work on bytes, not text, so <code>TextEncoder</code> first converts the text into bytes. <code>digest</code> returns a promise, so it needs <code>await</code>. The result is 32 bytes, which the <code>toHex</code> helper in the starter code turns into 64 hexadecimal characters.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add the <code>sha256</code> function to the JS tab, below the comment at the end.</li>
+    <li>Test it with <code>sha256("hello").then((hash) =&gt; console.log(hash));</code>. It should log a hash beginning <code>2cf24dba</code>. Then try <code>"Hello"</code>, with a capital letter, and notice that the hash is completely different.</li>
+    <li>In <strong>the server</strong> section, change <code>registerUser</code> to store a hash instead of the password:
+<pre><code class="language-javascript">async function registerUser(email, password) {
+    const hash = await sha256(password);
+    users.push({ email: email, hash: hash });
+    showDatabase();
+}</code></pre>
+    </li>
+    <li>Change <code>checkLogin</code> to hash the password that was typed, and compare it with the stored hash:
+<pre><code class="language-javascript">async function checkLogin(email, password) {
+    const user = users.find((item) =&gt; item.email === email);
+    if (user === undefined) {
+        return false;
+    }
+    const hash = await sha256(password);
+    return hash === user.hash;
+}</code></pre>
+    </li>
+    <li>Sign in as <code>li@example.com</code> with the password <code>otter canal biscuit</code>, and check it still works. Remove your test line.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> The <code>sha256</code> function is declared below <code>registerUser</code> in the code, but it can still be used inside it. Function declarations are available everywhere in a script, wherever they are written.</div>
+<br>
+
+<h2>Salting</h2>
+<p>Look at the users table again. Amara and Tom have exactly the same hash, because they chose the same password. This reveals two problems:</p>
+<ul>
+    <li>An attacker can see which users share a password, and crack them all at once.</li>
+    <li>Common passwords always have the same hash. Attackers keep huge precomputed tables of the hashes of millions of common passwords, sometimes called <strong>rainbow tables</strong>, and can look up a stolen hash in an instant. Searching the web for the hash of <code>password123</code> finds it immediately.</li>
+</ul>
+<p>The fix is a <strong>salt</strong>: a random value, different for every user, added to the password before it is hashed. The salt is stored alongside the hash; it is not a secret. Because every user has a different salt, identical passwords give different hashes, and precomputed tables are useless, as the attacker would need a separate table for every possible salt.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Change <code>registerUser</code> to create a salt with the <code>randomSalt()</code> helper, hash the salt and password together, and store the salt with the hash:
+<pre><code class="language-javascript">const salt = randomSalt();
+const hash = await sha256(salt + password);
+users.push({ email: email, salt: salt, hash: hash });</code></pre>
+    </li>
+    <li>Change <code>checkLogin</code> to hash <code>user.salt + password</code>.</li>
+    <li>Check that Amara's and Tom's hashes are now different, and that signing in still works.</li>
+</ol>
+<br>
+
+<h2>Fast Is Bad: Slow Hashing</h2>
+<p>SHA-256 was designed to be <strong>fast</strong>, which is ideal for checking that a large file has not been changed, but bad for passwords. An attacker with a stolen, salted hash can still try to guess the password: hash a guess with the stored salt, compare, and repeat. With a fast hash, modern graphics cards can make billions of guesses a second, so any short or common password falls quickly.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>See how fast your own browser is. Add this test below your code, and look at the result in the console:
+<pre><code class="language-javascript">async function speedTest() {
+    const start = performance.now();
+    for (let i = 0; i &lt; 10000; i++) {
+        await sha256("guess" + i);
+    }
+    const seconds = (performance.now() - start) / 1000;
+    console.log(`About ${Math.round(10000 / seconds)} SHA-256 hashes per second`);
+}
+speedTest();</code></pre>
+    Even a browser, which is far slower than an attacker's equipment, manages many thousands a second. Remove the test when you have seen the result.</li>
+</ol>
+<p>Password hashing therefore uses functions that are <strong>deliberately slow</strong>, and can be made slower as computers get faster. The recommended choices are <strong>Argon2id</strong>, <strong>scrypt</strong>, <strong>bcrypt</strong> and <strong>PBKDF2</strong>. Server languages provide them in well-tested libraries; you should never write your own. The Web Crypto API includes PBKDF2, which repeats a hash many times. OWASP currently recommends at least 600,000 repetitions, called <strong>iterations</strong>, when it is used with SHA-256:</p>
+<pre><code class="language-javascript">async function slowHash(password, salt) {
+    const encoder = new TextEncoder();
+    const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
+    const bits = await crypto.subtle.deriveBits(
+        { name: "PBKDF2", salt: encoder.encode(salt), iterations: 600000, hash: "SHA-256" },
+        key,
+        256
+    );
+    return toHex(bits);
+}</code></pre>
+<p><code>importKey</code> prepares the password for use by PBKDF2, and <code>deriveBits</code> runs the 600,000 iterations and returns 256 bits, the same length as a SHA-256 hash. For one honest user signing in, a fraction of a second is unnoticeable. For an attacker making billions of guesses, it is the difference between minutes and centuries.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add the <code>slowHash</code> function, and change <code>registerUser</code> and <code>checkLogin</code> to use <code>await slowHash(password, salt)</code> instead of <code>sha256</code>.</li>
+    <li>Time one call, using <code>performance.now()</code> as in the speed test, and compare it with the time for one SHA-256 hash.</li>
+    <li>Because each hash now takes a moment, disable each form's button while it works, and re-enable it afterwards, so users can see something is happening and cannot submit twice. You did this in the last unit with <code>button.disabled</code>.</li>
+</ol>
+<br>
+
+<h2>A Password Policy That Helps</h2>
+<p>Many sites still force rules such as "at least one capital, one number and one symbol", and make users change their password every few months. Research has shown these rules make security <strong>worse</strong>: people respond with predictable patterns, such as <code>Password1!</code>, then <code>Password2!</code>, and write passwords down. The UK's National Cyber Security Centre (NCSC) and the US National Institute of Standards and Technology (NIST) now advise:</p>
+<ul>
+    <li><strong>Length matters most.</strong> Encourage long passwords, such as <strong>three random words</strong>, which are easy to remember and hard to guess.</li>
+    <li><strong>Block common and breached passwords</strong>, by checking against a list.</li>
+    <li><strong>Do not require mixtures of character types</strong>, and do not force regular changes. Ask users to change a password only if there is reason to think it has been compromised.</li>
+    <li><strong>Allow pasting and password managers</strong>, which let people use a long, unique password for every site.</li>
+    <li><strong>Do not use password hints or "security questions"</strong>, whose answers, such as a mother's maiden name, can often be found online.</li>
+</ul>
+
+<h3>Try It</h3>
+<ol>
+    <li>Write a function called <code>checkPassword(password, email)</code> that returns a helpful message if a password should be rejected, or an empty string if it is acceptable. Reject passwords that:
+        <ul>
+            <li>are shorter than 12 characters: <em>Use at least 12 characters. Three random words work well.</em></li>
+            <li>are in this list of common passwords, ignoring capital letters: <em>This is a very common password. Choose something less predictable.</em>
+<pre><code class="language-javascript">const commonPasswords = ["password1234", "passwordpassword", "123456789012", "qwertyuiop12",
+    "iloveyou1234", "letmein12345", "welcome12345", "riverside123", "football1234"];</code></pre>
+            </li>
+            <li>contain the part of the user's email address before the <code>@</code>: <em>Do not include your email address in your password.</em></li>
+        </ul>
+    </li>
+    <li>Show the message in <code>#password-feedback</code> as the user types in the password field.</li>
+    <li>In the registration listener, check the password before registering, and stop with the message if it is rejected. Try registering with <code>password</code>, then <code>password1234</code>, then three random words.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> Real sites check against lists of millions of passwords that have appeared in data breaches. The <em>Have I Been Pwned</em> service offers a free way to do this without ever sending the password itself, by sending only the first five characters of its SHA-1 hash, and checking the matching results locally.</div>
+<br>
+
+<h2>Stopping Guessing Attacks</h2>
+<p>Attackers do not need to steal the database to break into accounts. They can simply try passwords on the sign-in form:</p>
+<ul>
+    <li><strong>Brute force:</strong> trying many passwords against one account.</li>
+    <li><strong>Credential stuffing:</strong> trying email and password pairs leaked from other sites, which works because so many people reuse passwords. It is one of the most common attacks on websites.</li>
+</ul>
+<p>The main defence is <strong>rate limiting</strong>: slowing down or temporarily blocking repeated failed attempts. Sign-in messages should also be the same whether the email address exists or not, as the starter page's already is. Otherwise, attackers can use the form to find out which email addresses have accounts, known as <strong>account enumeration</strong>.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>In the server section, add rate limiting. Keep a record of failed attempts for each email address:
+<pre><code class="language-javascript">const failedAttempts = {};
+
+function isLocked(email) {
+    const record = failedAttempts[email];
+    return record !== undefined &amp;&amp; record.count &gt;= 5 &amp;&amp; Date.now() &lt; record.lockedUntil;
+}
+
+function recordFailure(email) {
+    const record = failedAttempts[email] ?? { count: 0, lockedUntil: 0 };
+    record.count += 1;
+    if (record.count &gt;= 5) {
+        record.lockedUntil = Date.now() + 60000;
+    }
+    failedAttempts[email] = record;
+}</code></pre>
+    </li>
+    <li>In <code>checkLogin</code>, return <code>false</code> straight away if the account is locked. Call <code>recordFailure</code> when a password is wrong, and <code>delete failedAttempts[email]</code> when it is right.</li>
+    <li>In the sign-in listener, if the account is locked, show <em>Too many attempts. Please wait a minute and try again.</em> instead of the usual message.</li>
+    <li>Get Amara's password wrong five times, and check that even the right password is refused for a minute.</li>
+</ol>
+<div class="tip-box"><strong>💡 Tip:</strong> Locking accounts completely can be abused: an attacker could deliberately lock everyone out. Real systems combine short, increasing delays, limits per IP address, and checks such as a CAPTCHA after several failures.</div>
+<br>
+
+<h2>Beyond Passwords</h2>
+<ul>
+    <li><strong>Multi-factor authentication</strong> (MFA) requires something more than a password: something the user <strong>has</strong>, such as a code from an app or a security key, or something they <strong>are</strong>, such as a fingerprint. A stolen password alone is then not enough. Any site holding valuable data should offer it, and admin accounts should require it.</li>
+    <li><strong>Password managers</strong> generate and remember a different strong password for every site, which defeats credential stuffing. Sites should never block them.</li>
+    <li><strong>Passkeys</strong> replace passwords with public-key cryptography, unlocked by the device's fingerprint, face recognition or PIN. There is no password to steal or reuse, and they only work on the real site, so they defeat phishing.</li>
+</ul>
+<br>
+
+<h2>Check Your Page</h2>
+<p>Your server functions should now be similar to this:</p>
+<pre><code class="language-javascript">async function registerUser(email, password) {
+    const salt = randomSalt();
+    const hash = await slowHash(password, salt);
+    users.push({ email: email, salt: salt, hash: hash });
+    showDatabase();
+}
+
+async function checkLogin(email, password) {
+    if (isLocked(email)) {
+        return false;
+    }
+    const user = users.find((item) =&gt; item.email === email);
+    if (user === undefined) {
+        recordFailure(email);
+        return false;
+    }
+    const hash = await slowHash(password, user.salt);
+    if (hash !== user.hash) {
+        recordFailure(email);
+        return false;
+    }
+    delete failedAttempts[email];
+    return true;
+}</code></pre>
+<p>Also check that:</p>
+<ul>
+    <li>The users table shows a different salt and hash for every user, and no passwords.</li>
+    <li>Signing in works with the right password, and fails with the wrong one.</li>
+    <li>Short, common and email-based passwords are rejected with a helpful message.</li>
+    <li>Five wrong passwords lock the account for a minute.</li>
+</ul>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>Why must passwords never be stored in plain text, or with reversible encryption?</li>
+    <li>What are the three properties of a cryptographic hash function?</li>
+    <li>What problem does a salt solve, and why does it not need to be secret?</li>
+    <li>Why is SHA-256 on its own unsuitable for passwords, and what should be used instead?</li>
+    <li>What do the NCSC and NIST advise about password rules, and why do complexity rules backfire?</li>
+    <li>What is credential stuffing, and how does rate limiting help?</li>
+    <li>What is account enumeration, and how do you prevent it?</li>
+    <li>How do multi-factor authentication and passkeys protect users whose passwords are stolen?</li>
+</ul>
+<p>In the next lesson, you will learn how a site remembers that a user has signed in, using sessions and cookies.</p>

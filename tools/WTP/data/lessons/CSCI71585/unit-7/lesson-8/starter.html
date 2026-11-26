@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <p class="site-name"><a href="index.html">Riverside Leisure Centre</a></p>
+    </header>
+
+    <main>
+        <h1>Contact Us</h1>
+        <p class="welcome">Croeso! Welcome to everyone, whichever language you speak.</p>
+        <p>Send us a question or feedback, and we will reply within two working days.</p>
+
+        <p class="thanks" id="thanks"></p>
+
+        <form id="contact-form">
+            <div class="field">
+                <input type="text" id="full-name" placeholder="Full name">
+            </div>
+
+            <div class="field">
+                <input type="text" id="email" placeholder="Email address">
+            </div>
+
+            <div class="field">
+                <label for="email">Confirm email address</label>
+                <input type="text" id="email" placeholder="Type your email address again">
+            </div>
+
+            <div class="field">
+                <label for="phone">Phone number (optional)</label>
+                <input type="text" id="phone">
+                <p class="error-message" id="phone-error"></p>
+            </div>
+
+            <div class="field">
+                <span class="field-label">Call me back</span>
+                <div class="switch" role="switch" tabindex="0"><span class="switch-knob"></span></div>
+            </div>
+
+            <div class="field">
+                <label for="topic">What is your message about?</label>
+                <select id="topic">
+                    <option value="">Choose a topic</option>
+                    <option>Bookings and classes</option>
+                    <option>Membership</option>
+                    <option>Accessibility</option>
+                    <option>Something else</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="message">Your message</label>
+                <textarea id="message" rows="5"></textarea>
+            </div>
+
+            <button type="submit" class="button">Send message</button>
+        </form>
+    </main>
+
+    <footer class="site-footer">
+        <p>Riverside Leisure Centre, 12 Mill Lane, Leeds LS2 7XY · <a href="tel:01134960000">0113 496 0000</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

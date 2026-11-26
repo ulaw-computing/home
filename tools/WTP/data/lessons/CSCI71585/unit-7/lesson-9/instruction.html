@@ -1,0 +1,264 @@
+<h1>Tutorial</h1> <!--Lesson 9: ARIA in Depth-->
+<p>You have used several ARIA attributes in this module, such as <code>aria-expanded</code>, <code>aria-current</code> and <code>aria-pressed</code>. <strong>ARIA</strong> (Accessible Rich Internet Applications) is a W3C standard that adds accessibility information to HTML, for interactive components that HTML has no element for. Used well, it makes complex components accessible. Used badly, it makes pages worse than having no ARIA at all.</p>
+<p>In this lesson you will learn how ARIA works and the rules for using it, fix some common ARIA mistakes, and build an accessible <strong>tabs</strong> component. The starter page includes a <strong>simplified accessibility view</strong> at the bottom of the preview, which you will use to check your work. Whenever you see a <strong>Try It</strong> section, make that change in the editor before moving on.</p>
+<br>
+
+<h2>The Accessibility Tree</h2>
+<p>When a browser loads a page, it builds the visual page you see, and also an <strong>accessibility tree</strong>: a simplified version of the page for assistive technology. Each interactive or meaningful element in the tree has, as you learned in the last lesson:</p>
+<ul>
+    <li>A <strong>role</strong>: what it is, such as a link, button, heading or tab.</li>
+    <li>A <strong>name</strong>: what it is called.</li>
+    <li><strong>States</strong> and <strong>properties</strong>: such as whether it is selected, expanded or pressed, and how it relates to other elements.</li>
+</ul>
+<p>Native HTML elements fill these in automatically. ARIA attributes let you set or change them yourself. ARIA changes <strong>only</strong> the accessibility tree: it does not change how an element looks, and it does not add any behaviour, such as keyboard support. That is the most important thing to understand about it.</p>
+<br>
+
+<h3>The Simplified Accessibility View</h3>
+<p>Screen readers cannot run in the preview, so the starter JavaScript includes a small tool, at the top of the JS tab, that shows the role, name and state of whichever element has focus, in the way a screen reader might announce them. For example, <code>link, "Book a swim"</code>.</p>
+<div class="warning-box"><strong>⚠️ Warning:</strong> The accessibility view is a simplified teaching aid, not a screen reader. Real browsers work out names and roles with a long, detailed algorithm, and real screen readers each announce things in their own way. Use the view to check your ARIA, then, if you can, confirm with a real screen reader, as described in lesson 5.</div>
+
+<h3>Try It</h3>
+<ol>
+    <li>Pop out the preview, click inside the page, and press <kbd>Tab</kbd> to move through it. Watch the view at the bottom.</li>
+    <li>Notice what it shows for the <em>Book a swim</em> link, and for the <em>Share</em> button. Notice that you never reach <em>Print this page</em> at all.</li>
+</ol>
+<br>
+
+<h2>The Rules of ARIA</h2>
+<p>The W3C's guide <em>Using ARIA</em> sets out five rules. They are worth learning by heart:</p>
+<ol>
+    <li><strong>If a native HTML element does the job, use it instead of ARIA.</strong> A <code>&lt;button&gt;</code> is always better than <code>&lt;div role="button"&gt;</code>. This is called the first rule of ARIA, and you followed it in the last two lessons.</li>
+    <li><strong>Do not change native semantics unless you really have to.</strong> For example, do not put <code>role="button"</code> on a heading; put a button inside the heading.</li>
+    <li><strong>Every interactive ARIA control must work with the keyboard.</strong> Adding a role adds no behaviour, so you must add the keyboard support yourself.</li>
+    <li><strong>Never hide a focusable element from assistive technology</strong> with <code>aria-hidden="true"</code> or <code>role="presentation"</code>. Keyboard users would reach it, but screen reader users would hear nothing, or nothing useful.</li>
+    <li><strong>Every interactive element must have an accessible name.</strong></li>
+</ol>
+<p>WebAIM's annual survey of the top million home pages regularly finds that pages using ARIA have <strong>more</strong> detectable accessibility errors, on average, than pages without it. That is not because ARIA is bad, but because it is often used where native HTML would have done the job. The W3C summarises this as <em>"no ARIA is better than bad ARIA"</em>.</p>
+<br>
+
+<h3>Fixing ARIA Mistakes</h3>
+<p>The starter page has four ARIA mistakes, which together break four of the five rules:</p>
+<ul>
+    <li><code>&lt;nav role="navigation"&gt;</code>: the <code>&lt;nav&gt;</code> element already has this role, so the attribute does nothing. It is harmless, but it is a sign of ARIA being added without understanding it.</li>
+    <li><em>Book a swim</em> has <code>aria-label="Click here to proceed"</code>. An <code>aria-label</code> replaces the visible text as the accessible name, so screen reader users hear a vague, different name, and voice control users who say <em>"click Book a swim"</em> get nothing. <strong>2.5.3 Label in Name</strong> (level A) requires the accessible name to contain the visible text. Here, the visible text is already a good name, so the <code>aria-label</code> should simply be removed.</li>
+    <li><em>Print this page</em> is a <code>&lt;span role="button"&gt;</code>. It has a role, but no keyboard support and no place in the tab order, which breaks rules 1 and 3.</li>
+    <li><em>Share</em> is a real button with <code>aria-hidden="true"</code>, which breaks rule 4. Keyboard users can focus it, but assistive technology is told it does not exist.</li>
+</ul>
+
+<h3>Try It</h3>
+<ol>
+    <li>Remove <code>role="navigation"</code> from the <code>&lt;nav&gt;</code>.</li>
+    <li>Remove the <code>aria-label</code> from the <em>Book a swim</em> link.</li>
+    <li>Change <em>Print this page</em> to a real button: <code>&lt;button type="button" class="button button-secondary" id="print-button"&gt;Print this page&lt;/button&gt;</code>. In the JS tab, below the comment, make it call <code>window.print()</code> when it is clicked.</li>
+    <li>Remove <code>aria-hidden="true"</code> from the <em>Share</em> button.</li>
+    <li>Tab through the actions again, and check the accessibility view shows a sensible role and name for each.</li>
+</ol>
+<br>
+
+<h2>How Accessible Names Are Worked Out</h2>
+<p>A browser looks for an element's name in a fixed order, and uses the first one it finds. Simplified, the order is:</p>
+<ol>
+    <li><code>aria-labelledby</code>: the text of one or more other elements, referred to by id.</li>
+    <li><code>aria-label</code>: a name written directly in the attribute.</li>
+    <li>The native label: a <code>&lt;label&gt;</code> for form controls, <code>alt</code> for images, <code>&lt;caption&gt;</code> for tables.</li>
+    <li>The element's own text, for roles that take their name from their content, such as buttons, links, headings and tabs.</li>
+    <li>The <code>title</code> attribute, as a last resort.</li>
+</ol>
+<p>Because the ARIA attributes come first, they <strong>override</strong> everything else, which is why the <code>aria-label</code> on <em>Book a swim</em> hid its visible text. Prefer visible text, then <code>aria-labelledby</code>, which reuses text already on the page, and use <code>aria-label</code> only when there is no visible text to use, as with the icon buttons in lesson 6.</p>
+<p>A <strong>description</strong> is extra information read after the name, such as a hint or an error message. It comes from <code>aria-describedby</code>, which you have used for form errors.</p>
+<br>
+
+<h2>Building Accessible Tabs</h2>
+<p><strong>Tabs</strong> show one panel of content at a time, with a row of tabs to switch between them. HTML has no tabs element, so this is exactly the kind of component ARIA is for. The W3C's <strong>ARIA Authoring Practices Guide</strong> (APG) describes how common components should work, and its tabs pattern needs:</p>
+<ul>
+    <li>A container with <code>role="tablist"</code>, and a name.</li>
+    <li>Each tab: a <code>&lt;button&gt;</code> with <code>role="tab"</code>, <code>aria-selected</code> saying whether it is the current tab, and <code>aria-controls</code> pointing to its panel.</li>
+    <li>Each panel: <code>role="tabpanel"</code>, named by its tab with <code>aria-labelledby</code>, and hidden unless its tab is selected.</li>
+</ul>
+<p>A screen reader user who reaches the second tab then hears something like <em>"Prices, tab, 2 of 3, not selected"</em>, so they know what it is, where it is, and how to use it.</p>
+<pre><code class="language-html">&lt;div class="tabs"&gt;
+    &lt;div role="tablist" aria-label="Pool information"&gt;
+        &lt;button type="button" role="tab" id="tab-times" aria-selected="true" aria-controls="panel-times"&gt;Opening times&lt;/button&gt;
+        &lt;button type="button" role="tab" id="tab-prices" aria-selected="false" aria-controls="panel-prices" tabindex="-1"&gt;Prices&lt;/button&gt;
+        &lt;button type="button" role="tab" id="tab-access" aria-selected="false" aria-controls="panel-access" tabindex="-1"&gt;Access&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div role="tabpanel" id="panel-times" aria-labelledby="tab-times" tabindex="0"&gt;
+        &lt;p&gt;Monday to Friday: 6:30am to 9:30pm&lt;/p&gt;
+        &lt;p&gt;Saturday and Sunday: 8:00am to 5:30pm&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div role="tabpanel" id="panel-prices" aria-labelledby="tab-prices" tabindex="0" hidden&gt;
+        ...
+    &lt;/div&gt;
+    ...
+&lt;/div&gt;</code></pre>
+<p>The tabs are buttons, so they already work with <kbd>Enter</kbd> and <kbd>Space</kbd>. ARIA changes their role to <em>tab</em>, which is one of the few times changing a native role is right. Each panel has <code>tabindex="0"</code>, so that keyboard users can move into a panel that has no links or buttons, and read it.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Replace the three <code>pool-info</code> sections with the tabs markup above. Fill in the Prices and Access panels with the content from the sections, and leave out the <code>&lt;h2&gt;</code> headings, as the tabs now name each panel.</li>
+    <li>Tab to the tabs in the pop-out, and check the accessibility view shows <code>tab, "Opening times", selected</code>.</li>
+</ol>
+<br>
+
+<h3>Styling the Tabs</h3>
+<p>As with <code>aria-current</code> and <code>aria-pressed</code>, styling the ARIA state directly keeps the look and the accessibility information in step:</p>
+<pre><code class="language-css">[role="tablist"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 2px solid var(--colour-primary);
+}
+
+[role="tab"] {
+    padding: 10px var(--space);
+    font: inherit;
+    color: var(--colour-primary-dark);
+    background-color: var(--colour-surface);
+    border: 2px solid var(--colour-border);
+    border-bottom: none;
+    border-radius: var(--radius) var(--radius) 0 0;
+    cursor: pointer;
+}
+
+[role="tab"][aria-selected="true"] {
+    font-weight: bold;
+    color: #ffffff;
+    background-color: var(--colour-primary);
+    border-color: var(--colour-primary);
+}
+
+[role="tabpanel"] {
+    padding: var(--space);
+    background-color: var(--colour-surface);
+    border-radius: 0 0 var(--radius) var(--radius);
+}</code></pre>
+<p>The selected tab is shown by colour, weight and its filled background, not by colour alone.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add the CSS above, below the comment at the end of the CSS tab.</li>
+</ol>
+<br>
+
+<h3>Switching Tabs</h3>
+<p>Selecting a tab must update three things together: every tab's <code>aria-selected</code>, every panel's <code>hidden</code> attribute, and every tab's <code>tabindex</code>. Keeping them in one function makes it impossible for them to get out of step:</p>
+<pre><code class="language-javascript">const tabs = document.querySelectorAll('[role="tab"]');
+
+function selectTab(newTab, moveFocus) {
+    tabs.forEach((tab) =&gt; {
+        const isSelected = tab === newTab;
+        tab.setAttribute("aria-selected", String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+        const panel = document.getElementById(tab.getAttribute("aria-controls"));
+        panel.hidden = !isSelected;
+    });
+
+    if (moveFocus) {
+        newTab.focus();
+    }
+}
+
+tabs.forEach((tab) =&gt; {
+    tab.addEventListener("click", () =&gt; {
+        selectTab(tab, false);
+    });
+});</code></pre>
+<p>The <code>tabIndex</code> property sets the <code>tabindex</code> attribute.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add the code above to the JS tab, below the comment, and click each tab to check the right panel appears.</li>
+</ol>
+<br>
+
+<h3>Arrow Keys and the Roving Tabindex</h3>
+<p>Notice that only the selected tab has <code>tabindex="0"</code>; the others have <code>-1</code>. This means <kbd>Tab</kbd> moves to the selected tab, and the next <kbd>Tab</kbd> moves straight into its panel, skipping the other tabs. Within the tab list, the APG pattern uses the <strong>arrow keys</strong> to move between tabs, as people expect from tabs in desktop applications:</p>
+<ul>
+    <li><kbd>Right arrow</kbd> and <kbd>Left arrow</kbd> move to the next and previous tab, wrapping around at the ends.</li>
+    <li><kbd>Home</kbd> and <kbd>End</kbd> move to the first and last tab.</li>
+</ul>
+<p>As focus moves, the <code>tabindex="0"</code> moves with it. This technique is called a <strong>roving tabindex</strong>, and it is used in many composite components, such as toolbars and menus.</p>
+<pre><code class="language-javascript">document.querySelector('[role="tablist"]').addEventListener("keydown", (event) =&gt; {
+    const tabList = [...tabs];
+    const index = tabList.indexOf(document.activeElement);
+    let next = null;
+
+    if (event.key === "ArrowRight") {
+        next = tabList[(index + 1) % tabList.length];
+    } else if (event.key === "ArrowLeft") {
+        next = tabList[(index - 1 + tabList.length) % tabList.length];
+    } else if (event.key === "Home") {
+        next = tabList[0];
+    } else if (event.key === "End") {
+        next = tabList[tabList.length - 1];
+    }
+
+    if (next) {
+        event.preventDefault();
+        selectTab(next, true);
+    }
+});</code></pre>
+<p><code>[...tabs]</code> copies the tabs into a real array, so that <code>indexOf</code> can find the focused one. The <code>%</code> operator gives the remainder after division, which makes the index wrap around: from the last tab, <code>(2 + 1) % 3</code> is <code>0</code>, the first tab. <code>preventDefault()</code> stops <kbd>Home</kbd>, <kbd>End</kbd> and the arrow keys from also scrolling the page.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add the keyboard listener above.</li>
+    <li>In the pop-out, <kbd>Tab</kbd> to the tabs, and use the arrow keys, <kbd>Home</kbd> and <kbd>End</kbd> to move between them. Check the panel changes, and that the accessibility view follows.</li>
+    <li>Press <kbd>Tab</kbd> from a tab, and check focus moves into its panel, and that the view shows <code>tabpanel</code> with the tab's name.</li>
+    <li>Press <kbd>Shift</kbd> + <kbd>Tab</kbd> from the panel, and check focus returns to the selected tab.</li>
+</ol>
+<br>
+
+<h2>Other Useful ARIA</h2>
+<p>You have now used most of the ARIA that everyday websites need:</p>
+<ul>
+    <li><strong>States:</strong> <code>aria-expanded</code> (menus and disclosures), <code>aria-pressed</code> (toggle buttons), <code>aria-selected</code> (tabs), <code>aria-current</code> (navigation), <code>aria-invalid</code> (form errors).</li>
+    <li><strong>Names and descriptions:</strong> <code>aria-label</code>, <code>aria-labelledby</code>, <code>aria-describedby</code>.</li>
+    <li><strong>Relationships:</strong> <code>aria-controls</code>.</li>
+    <li><strong>Live regions:</strong> <code>role="status"</code> and <code>role="alert"</code>, which announce changes.</li>
+    <li><strong>Hiding:</strong> <code>aria-hidden="true"</code>, for decorative content that is not focusable.</li>
+</ul>
+<p>Before building any other custom component, such as an accordion, a carousel or a combobox, read its pattern in the ARIA Authoring Practices Guide, which describes the roles, states and keyboard support each one needs. Then ask whether a native element, such as <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code> or <code>&lt;select&gt;</code>, would do the job instead.</p>
+<br>
+
+<h2>Check Your Page</h2>
+<p>Your complete tab code should be similar to this:</p>
+<pre><code class="language-javascript">const tabs = document.querySelectorAll('[role="tab"]');
+
+function selectTab(newTab, moveFocus) {
+    tabs.forEach((tab) =&gt; {
+        const isSelected = tab === newTab;
+        tab.setAttribute("aria-selected", String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+        document.getElementById(tab.getAttribute("aria-controls")).hidden = !isSelected;
+    });
+    if (moveFocus) {
+        newTab.focus();
+    }
+}
+
+tabs.forEach((tab) =&gt; {
+    tab.addEventListener("click", () =&gt; selectTab(tab, false));
+});
+
+document.querySelector('[role="tablist"]').addEventListener("keydown", (event) =&gt; {
+    // Arrow keys, Home and End, as above
+});</code></pre>
+<p>Also check that:</p>
+<ul>
+    <li>Every action button has a sensible role and name in the accessibility view, and none is hidden.</li>
+    <li>Only one tab has <code>aria-selected="true"</code> and <code>tabindex="0"</code> at any time, and only its panel is visible.</li>
+    <li>The tabs work with a mouse, with <kbd>Enter</kbd> and <kbd>Space</kbd>, and with the arrow keys, <kbd>Home</kbd> and <kbd>End</kbd>.</li>
+</ul>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>What is the accessibility tree, and what does ARIA change in it?</li>
+    <li>What does ARIA <strong>not</strong> do?</li>
+    <li>What are the five rules of ARIA?</li>
+    <li>In what order does a browser look for an element's accessible name, and why can <code>aria-label</code> cause problems?</li>
+    <li>What does 2.5.3 Label in Name require, and who does it help?</li>
+    <li>Which roles and attributes does the tabs pattern need?</li>
+    <li>What is a roving tabindex, and why do only the selected tab and the panel receive focus from <kbd>Tab</kbd>?</li>
+</ul>
+<p>In the next lesson, you will learn how to test a page for accessibility, and write a script that finds common problems automatically.</p>

@@ -1,0 +1,175 @@
+<h1>Tutorial</h1> <!--Lesson 8: Understandable and Robust-->
+<p>This lesson covers the last two WCAG principles. Content must be <strong>understandable</strong>: users must be able to understand both the information and how the page works. And it must be <strong>robust</strong>: it must work reliably with browsers and assistive technology, which depend on the code being correct and meaningful.</p>
+<p>The starter code contains the leisure centre's Contact Us page. Its form has problems that make it confusing, unpredictable or impossible to use with assistive technology. Whenever you see a <strong>Try It</strong> section, make that change in the editor before moving on.</p>
+<br>
+
+<h2>Readable: Language and Titles</h2>
+<p>Guideline 3.1 says text must be readable and understandable. It starts with telling the browser which language the page is in.</p>
+<p><strong>3.1.1 Language of Page</strong> (level A) requires the <code>lang</code> attribute on the <code>&lt;html&gt;</code> element. Screen readers use it to choose the right voice and pronunciation: without it, a screen reader set up for French might read an English page with French pronunciation, which is very hard to follow. Browsers also use it for translation, hyphenation and spell checking.</p>
+<p><strong>3.1.2 Language of Parts</strong> (level AA) requires a <code>lang</code> attribute on any passage in a different language, so that it is pronounced correctly too. The welcome message begins with <em>Croeso</em>, which is Welsh for <em>welcome</em>:</p>
+<pre><code class="language-html">&lt;p class="welcome"&gt;&lt;span lang="cy"&gt;Croeso!&lt;/span&gt; Welcome to everyone, whichever language you speak.&lt;/p&gt;</code></pre>
+<p>Language codes are short and standard: <code>en</code> for English, <code>cy</code> for Welsh, <code>fr</code> for French, and <code>en-GB</code> for British English specifically.</p>
+<p>The page's title is <em>Untitled</em>. <strong>2.4.2 Page Titled</strong> (level A) requires every page to have a title that describes it. It is the first thing a screen reader announces when a page opens, and how users tell their tabs apart.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add <code>lang="en"</code> to the <code>&lt;html&gt;</code> element.</li>
+    <li>Wrap <em>Croeso!</em> in a <code>&lt;span lang="cy"&gt;</code>, as above.</li>
+    <li>Change the title to <em>Contact Us | Riverside Leisure Centre</em>.</li>
+</ol>
+<br>
+
+<h2>Labels and Instructions</h2>
+<p><strong>3.3.2 Labels or Instructions</strong> (level A) requires a label for every input. The name and email inputs only have <strong>placeholder</strong> text, which causes several problems:</p>
+<ul>
+    <li>It disappears as soon as the user starts typing, so they must remember what the field was for. This is particularly hard for people with memory difficulties.</li>
+    <li>It is usually pale grey, so it fails the contrast requirements you met in lesson 6.</li>
+    <li>It is not reliably announced by every screen reader.</li>
+    <li>It looks like text that has already been filled in, so some users skip the field.</li>
+</ul>
+<p>Every input needs a visible <code>&lt;label&gt;</code>. Placeholders are not needed at all, and should never replace a label. If a field needs an example or instructions, put them in a hint above the input, linked with <code>aria-describedby</code>.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Give the name and email inputs proper labels: <em>Full name</em> and <em>Email address</em>. Remove their placeholders.</li>
+    <li>Add a hint above the phone input, with the class <code>hint</code>, reading <em>We will only call you if you ask us to. For example, 0113 496 0000.</em>, and link it to the input with <code>aria-describedby</code>, alongside the error message.</li>
+</ol>
+<br>
+
+<h3>Input Purpose</h3>
+<p><strong>1.3.5 Identify Input Purpose</strong> (level AA) requires inputs that collect information about the user to say what that information is, using the <code>autocomplete</code> attribute. You used it for usability in lesson 4. It is also an accessibility requirement, because it lets browsers fill in details for people who find typing slow or difficult, and lets some assistive tools show familiar icons next to fields.</p>
+<p>The right <code>type</code> helps too: <code>type="email"</code> and <code>type="tel"</code> show suitable keyboards on phones.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Give the name input <code>autocomplete="name"</code>, the email input <code>type="email"</code> and <code>autocomplete="email"</code>, and the phone input <code>type="tel"</code> and <code>autocomplete="tel"</code>.</li>
+</ol>
+<br>
+
+<h3>Redundant Entry</h3>
+<p>The form asks for the email address twice. <strong>3.3.7 Redundant Entry</strong>, new in WCAG 2.2 at level A, says users should not have to enter the same information twice in one process, unless it is essential, because re-typing is slow and error-prone for many disabled people. "Confirm your email" fields are rarely essential; a clear label and the browser's autofill prevent far more mistakes.</p>
+<p>The confirmation field has also broken the page in another way. It uses <code>id="email"</code>, the same id as the first email input. Ids must be unique, and when they are not, a <code>&lt;label for="email"&gt;</code> may label the wrong input. You will come back to this under Robust, below.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Delete the whole <em>Confirm email address</em> field.</li>
+</ol>
+<br>
+
+<h2>Predictable</h2>
+<p>Guideline 3.2 says pages should behave in predictable ways. Choose a topic from the menu. The form sends immediately, before you have written a message, and empties itself.</p>
+<p><strong>3.2.2 On Input</strong> (level A) says that changing a setting, such as choosing from a menu or ticking a box, must not cause a <strong>change of context</strong>, such as sending a form, opening a new window or moving to another page, unless users have been told it will happen. Keyboard users are hit hardest: in some browsers, such as Chrome on Windows, moving through a closed menu with the arrow keys fires a <code>change</code> event for every option, so the form sends as soon as they press a key.</p>
+<p>The related <strong>3.2.1 On Focus</strong> (level A) says the same for focus: simply moving to a control must never trigger a change of context.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>In the JS tab, delete the listener that submits the form when the topic changes. The form should only be sent when the user presses <strong>Send message</strong>.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> Other parts of guideline 3.2 build on lesson 2: <strong>3.2.3 Consistent Navigation</strong> and <strong>3.2.4 Consistent Identification</strong> require navigation and repeated components to be the same across pages, and <strong>3.2.6 Consistent Help</strong>, new in WCAG 2.2, requires help options, such as contact details, to appear in the same place on every page. That is one reason the phone number is in this site's footer on every page.</div>
+<br>
+
+<h2>Input Assistance: Errors</h2>
+<p>Guideline 3.3 is about helping users avoid and correct mistakes, which you have practised in the last unit and in lesson 4. Type <em>abc</em> into the phone field and send the form. The only feedback is a red border and the word <em>Invalid</em>. Two success criteria apply:</p>
+<ul>
+    <li><strong>3.3.1 Error Identification</strong> (level A): the error must be identified, and described to the user in text. A red border alone fails, as you saw in lesson 6.</li>
+    <li><strong>3.3.3 Error Suggestion</strong> (level AA): if the system knows how to fix the error, it must say so. <em>Invalid</em> does not help; <em>Enter a phone number using only numbers and spaces, like 0113 496 0000</em> does.</li>
+</ul>
+<p>Screen reader users also need to know the field has a problem when they reach it, which is what <code>aria-invalid</code> does, as you learned in the last unit.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>In the submit listener, change the error message to <em>Enter a phone number using only numbers and spaces, like 0113 496 0000</em>.</li>
+    <li>Replace the <code>invalid</code> class with <code>aria-invalid</code>: set it to <code>"true"</code> when there is an error, and remove it when there is not. Move focus to the phone input when it has an error.</li>
+    <li>In the CSS tab, below the comment, style <code>input[aria-invalid="true"]</code> with a thick red border.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> <strong>3.3.8 Accessible Authentication (Minimum)</strong>, new in WCAG 2.2 at level AA, applies to sign-in forms. Users must not have to solve a memory or thinking test to sign in, such as remembering a password with no way to paste it. Never block pasting into password fields, and let password managers fill them in, as they help everyone and are essential for many people with cognitive disabilities.</div>
+<br>
+
+<h2>Robust</h2>
+<p>The fourth principle, <strong>Robust</strong>, says content must work reliably with browsers and assistive technology, including future ones. Assistive technology cannot see the page. It relies entirely on the information the browser gives it, which comes from your HTML. So robust content is correct, meaningful code.</p>
+<br>
+
+<h3>Valid HTML</h3>
+<p>Earlier versions of WCAG had a success criterion, 4.1.1 Parsing, requiring valid HTML. It was removed in WCAG 2.2, because browsers now handle most invalid HTML consistently. But some errors still cause real accessibility problems, and the duplicate id you removed earlier is a good example: labels, <code>aria-describedby</code> and in-page links all find elements by id. Checking your HTML with the W3C validator, as you did in the HTML unit, is still the quickest way to catch them.</p>
+<br>
+
+<h3>Name, Role, Value</h3>
+<p><strong>4.1.2 Name, Role, Value</strong> (level A) says every control must expose three things to assistive technology:</p>
+<ul>
+    <li>Its <strong>name</strong>: what it is called, such as <em>Call me back</em>.</li>
+    <li>Its <strong>role</strong>: what kind of control it is, such as a checkbox or a button.</li>
+    <li>Its <strong>value</strong> or state: such as whether it is checked, and changes to it.</li>
+</ul>
+<p>Native HTML controls do all of this automatically. The home-made switch does not:</p>
+<ul>
+    <li>It has <code>role="switch"</code>, so it has a role.</li>
+    <li>It has no name: the text <em>Call me back</em> is a separate <code>&lt;span&gt;</code>, not connected to it.</li>
+    <li>It has no state: nothing tells assistive technology whether it is on or off, as the JavaScript only changes a class.</li>
+    <li>It has <code>tabindex="0"</code>, so keyboard users can reach it, but pressing <kbd>Space</kbd> does nothing, as there is only a click listener.</li>
+</ul>
+<p>Each of these could be fixed with more ARIA and JavaScript, but there is a simpler, more robust solution. A switch that is on or off is a checkbox, and a native checkbox has a name from its label, a role, a checked state, keyboard support and form support, with no JavaScript at all:</p>
+<pre><code class="language-html">&lt;div class="field checkbox"&gt;
+    &lt;input type="checkbox" id="call-back"&gt;
+    &lt;label for="call-back"&gt;Call me back&lt;/label&gt;
+&lt;/div&gt;</code></pre>
+<p>You will learn more about when ARIA is the right tool, and when it is not, in the next lesson.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Replace the whole <em>Call me back</em> field, including the switch, with the checkbox above. The starter CSS already styles the <code>.checkbox</code> class.</li>
+    <li>In the JS tab, delete the <code>callSwitch</code> constant and its click listener, as they are no longer needed.</li>
+</ol>
+<br>
+
+<h3>Status Messages</h3>
+<p>When the form is sent, a thank-you message appears above the form. A sighted user notices it, but a screen reader user, whose focus is still on the <strong>Send message</strong> button, hears nothing. <strong>4.1.3 Status Messages</strong> (level AA) requires status messages to be announced without moving focus, using a live region such as <code>role="status"</code>, as you did in the last unit.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add <code>role="status"</code> to the thanks paragraph.</li>
+</ol>
+<br>
+
+<h2>Check Your Page</h2>
+<p>Your form should now begin like this:</p>
+<pre><code class="language-html">&lt;div class="field"&gt;
+    &lt;label for="full-name"&gt;Full name&lt;/label&gt;
+    &lt;input type="text" id="full-name" autocomplete="name"&gt;
+&lt;/div&gt;
+
+&lt;div class="field"&gt;
+    &lt;label for="email"&gt;Email address&lt;/label&gt;
+    &lt;input type="email" id="email" autocomplete="email"&gt;
+&lt;/div&gt;
+
+&lt;div class="field"&gt;
+    &lt;label for="phone"&gt;Phone number (optional)&lt;/label&gt;
+    &lt;p class="hint" id="phone-hint"&gt;We will only call you if you ask us to. For example, 0113 496 0000.&lt;/p&gt;
+    &lt;input type="tel" id="phone" autocomplete="tel" aria-describedby="phone-hint phone-error"&gt;
+    &lt;p class="error-message" id="phone-error"&gt;&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="field checkbox"&gt;
+    &lt;input type="checkbox" id="call-back"&gt;
+    &lt;label for="call-back"&gt;Call me back&lt;/label&gt;
+&lt;/div&gt;</code></pre>
+<p>Also check that:</p>
+<ul>
+    <li>The page has <code>lang="en"</code>, a descriptive title, and <code>lang="cy"</code> on the Welsh word.</li>
+    <li>Choosing a topic no longer sends the form.</li>
+    <li>An invalid phone number shows a helpful message, sets <code>aria-invalid</code>, and moves focus to the field.</li>
+    <li>The thank-you message has <code>role="status"</code>.</li>
+    <li>The page passes the W3C HTML validator with no errors. Copy your HTML into the validator's <em>Validate by Direct Input</em> tab to check.</li>
+</ul>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>Why does a page need a <code>lang</code> attribute, and when does part of a page need one?</li>
+    <li>Why is placeholder text not a substitute for a label?</li>
+    <li>What is a change of context, and why must choosing from a menu not cause one?</li>
+    <li>What is the difference between 3.3.1 Error Identification and 3.3.3 Error Suggestion?</li>
+    <li>Why is asking users to type their email address twice a problem?</li>
+    <li>What are the name, role and value of a control, and which were missing from the home-made switch?</li>
+    <li>Why was a native checkbox a better fix than adding more ARIA to the switch?</li>
+    <li>What does 4.1.3 Status Messages require?</li>
+</ul>
+<p>In the next lesson, you will learn ARIA in depth, and build an accessible tabs component.</p>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <p class="site-name"><a href="index.html">Hollin Lane Community Library</a></p>
+        <nav aria-label="Main">
+            <ul class="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="info.html">Info</a></li>
+                <li><a href="get-involved.html">Get Involved</a></li>
+            </ul>
+        </nav>
+        <a href="search.html" class="icon-button" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="12.5" y1="12.5" x2="18" y2="18" stroke="currentColor" stroke-width="2.5"/></svg></a>
+    </header>
+
+    <div class="banner">
+        <p id="banner-text">Free Wi-Fi for all members.</p>
+    </div>
+
+    <main id="main">
+        <h1>Hollin Lane Community Library</h1>
+        <p class="welcome">Welcome to Hollin Lane Community Library, a municipally administered repository of literary and informational resources established to facilitate lifelong learning, cultural enrichment and community cohesion for residents of all demographic backgrounds within the locality, offering a diverse portfolio of services.</p>
+        <img src="images/unit-7/books.svg" class="hero-image" width="600" height="160">
+
+        <h4>Study Rooms</h4>
+        <p class="muted">Quiet rooms for up to four people. Rooms shown in green are free today.</p>
+        <table class="rooms" id="events">
+            <thead>
+                <tr>
+                    <th scope="col">Room</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">Today</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Brontë Room</td>
+                    <td>Up to 4 people, with a large screen for group work</td>
+                    <td><span class="dot dot-free"></span></td>
+                </tr>
+                <tr>
+                    <td>Hepworth Room</td>
+                    <td>Up to 2 people, with a height-adjustable desk</td>
+                    <td><span class="dot dot-booked"></span></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="button" id="book-room">Book a room</div>
+        <p class="room-message" id="room-message"></p>
+
+        <h4>Events</h4>
+        <ul class="events" id="events">
+            <li>
+                <strong>Large Print Book Group</strong>, Tuesdays at 2pm.
+                <a href="book-group.html">Click here</a>
+            </li>
+            <li>
+                <strong>Rhyme Time for under-5s</strong>, Fridays at 10am.
+                <a href="rhyme-time.html">Click here</a>
+            </li>
+            <li>
+                <strong>Exam Revision Sessions</strong>, weekday evenings in May.
+                <a href="revision.html" tabindex="3">Click here</a>
+            </li>
+        </ul>
+
+        <h2>Join the Library</h2>
+        <p class="form-status" id="form-status"></p>
+
+        <form id="join-form">
+            <div class="field">
+                <input type="text" id="name" placeholder="Name">
+            </div>
+            <div class="field">
+                <input type="text" id="email" placeholder="Email">
+            </div>
+            <div class="field">
+                <label for="branch">Your nearest library</label>
+                <select id="branch">
+                    <option value="">Choose a library</option>
+                    <option>Hollin Lane</option>
+                    <option>Meanwood</option>
+                    <option>Headingley</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="postcode">Postcode</label>
+                <input type="text" id="postcode">
+                <p class="error-message" id="postcode-error"></p>
+            </div>
+            <div class="field checkbox">
+                <input type="checkbox" id="marketing" checked>
+                <label for="marketing">Send me offers from our partners</label>
+            </div>
+            <div class="actions">
+                <button type="reset" class="button button-secondary">Clear</button>
+                <button type="submit" class="button" aria-label="Send">Join the library</button>
+            </div>
+        </form>
+    </main>
+
+    <footer class="site-footer">
+        <p>Open Monday to Saturday, 9am to 7pm. <span class="muted">Closed on bank holidays.</span></p>
+        <p>Hollin Lane Community Library, 4 Hollin Lane, Leeds LS6 4XY · 0113 496 0123</p>
+    </footer>
+
+    <!-- Developer tool from lesson 10: not part of the library's page -->
+    <section class="dev-tool" aria-labelledby="audit-title">
+        <h2 id="audit-title">Accessibility Audit</h2>
+        <button type="button" class="dev-tool-button" id="audit-button">Run audit</button>
+        <p class="dev-tool-summary" id="audit-summary" role="status"></p>
+        <ul class="dev-tool-results" id="audit-results"></ul>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

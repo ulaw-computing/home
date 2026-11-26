@@ -700,9 +700,12 @@ async function loadLesson() {
             setupPreviewListeners();                     // ← ADD THIS
         } 
 
-        // Detect language and setup UI
+                // Detect lesson type and setup UI
         const language = currentLesson.language || 'web';  // ← ADD THIS
-        if (language === 'python') {                       // ← ADD THIS
+        const isReadingLesson = currentLesson.layout === 'instructions';
+        if (isReadingLesson) {
+            setupReadingLesson();
+        } else if (language === 'python') {                // ← ADD THIS
             setupPythonLesson();                           // ← ADD THIS
         } else {                                           // ← ADD THIS
             setupWebLesson();                              // ← ADD THIS
@@ -713,16 +716,19 @@ async function loadLesson() {
         updatePageTitle(currentLesson);  // ← ADD THIS LINE
         await loadInstructionContent(currentLesson);
 
-        // Check if WIP exists before loading starter code
-        const wipKey = `wip_${moduleId}_${unitId}_${lessonId}`;
-        const hasWip = localStorage.getItem(wipKey);
-        
-        if (!hasWip) {
-            // Only load starter code if no saved work exists
-            await loadStarterCode(currentLesson);
-        }
+                // Reading lessons have no code, so skip starter code and editor setup
+        if (!isReadingLesson) {
+            // Check if WIP exists before loading starter code
+            const wipKey = `wip_${moduleId}_${unitId}_${lessonId}`;
+            const hasWip = localStorage.getItem(wipKey);
 
-        setupEditorPanels(currentLesson);
+            if (!hasWip) {
+                // Only load starter code if no saved work exists
+                await loadStarterCode(currentLesson);
+            }
+
+            setupEditorPanels(currentLesson);
+        }
         // populateHints(currentLesson);  // ← ADD THIS LINE
         // populateMenuModal(currentUnit, allLessons, lessonId);
         updateNavigationButtons();  // ← ADD THIS LINE
@@ -734,11 +740,13 @@ async function loadLesson() {
         populateSidebarLessons();
         populateSidebarHints();
 
-        // Restore work in progress if available
-        restoreWorkInProgress();
+        if (!isReadingLesson) {
+            // Restore work in progress if available
+            restoreWorkInProgress();
 
-        // Start auto-saving work in progress
-        startAutoSave();
+            // Start auto-saving work in progress
+            startAutoSave();
+        }
     } catch (error) {
         console.error('Error loading lesson:', error);
         showToast('Error loading lesson. Please try again.', 'error');
@@ -830,6 +838,20 @@ function setupPythonLesson() {
         // Initialize Pyodide (async - doesn't block page load)
         initializePyodide();
     }
+}
+
+// Reading lessons: instructions fill the screen, with no editors or preview
+function setupReadingLesson() {
+    document.body.classList.add('reading-mode');
+
+    document.querySelector('.editor-pane').style.display = 'none';
+    document.querySelector('.preview-pane').style.display = 'none';
+    document.getElementById('pythonEditorContainer').style.display = 'none';
+    document.getElementById('pythonOutputPanel').style.display = 'none';
+}
+
+function isReadingMode() {
+    return document.body.classList.contains('reading-mode');
 }
 
 // Update the lesson title in nav bar
@@ -1269,7 +1291,7 @@ function saveWorkInProgress() {
 
 // Manual save (button / Ctrl+S)
 function saveNow() {
-    if (!currentLesson || isResetting) return;
+    if (!currentLesson || isResetting || isReadingMode()) return;
     saveWorkInProgress();
     showToast('Your work has been saved', 'success');
 }
@@ -1375,6 +1397,11 @@ function updateCompletionNotice() {
     const notice = document.getElementById('completionNotice');
     const isComplete = checkLessonComplete(moduleId, unitId, lessonId);
     
+    // Reading lessons have no work to edit or save
+    notice.textContent = isReadingMode()
+        ? "✓ You've completed this lesson."
+        : "✓ You've completed this lesson. You can still edit and save your work.";
+
     if (isComplete) {
         notice.classList.remove('hidden');
     } else {
@@ -1427,7 +1454,9 @@ function updateCompletionNotice() {
 async function resetLessonProgress() {
     const confirmReset = await showConfirmation(
         'Reset Lesson Progress?',
-        `Are you sure you want to reset your progress for this lesson? This will clear your saved work and mark it as incomplete.`
+        isReadingMode()
+        ? 'Are you sure you want to reset your progress for this lesson? This will mark it as incomplete.'
+        : 'Are you sure you want to reset your progress for this lesson? This will clear your saved work and mark it as incomplete.'
     );
     
     if (confirmReset) {
@@ -1596,6 +1625,10 @@ function openPopoutPreview() {
     
     // Write initial content
     updatePopoutPreview();
+
+    // Collapse the inline preview while the pop-out is open, remembering how it was
+    previewCollapsedBeforePopout = isPreviewCollapsed();
+    setPreviewCollapsed(true);
     
     // Hide main preview frame
     document.getElementById('preview').style.display = 'none';
@@ -1622,9 +1655,12 @@ function openPopoutPreview() {
     
     // Listen for window close
     const checkClosed = setInterval(() => {
-        if (popoutWindow.closed) {
-            closePopoutPreview();
+        // Already closed with the button: nothing more to do
+        if (!popoutWindow) {
             clearInterval(checkClosed);
+        } else if (popoutWindow.closed) {
+            clearInterval(checkClosed);
+            closePopoutPreview();
         }
     }, 500);
 }
@@ -1653,6 +1689,9 @@ function closePopoutPreview() {
     popoutBtn.classList.remove('active');
     popoutIcon.textContent = '↗';
     popoutText.textContent = 'Pop Out';
+
+    // Put the inline preview back the way it was before the pop-out opened
+    setPreviewCollapsed(previewCollapsedBeforePopout);
     
     // Refresh main preview
     updatePreview();
@@ -1702,6 +1741,36 @@ function updatePopoutPreview() {
 
     const newFrame = writeToFreshFrame(frame, buildPreviewDocument());
     popoutWindow.document.title = newFrame.contentDocument.title || 'Preview';
+}
+
+// ===========================
+// Show / Hide Preview
+// ===========================
+
+let previewCollapsedBeforePopout = false;
+
+function isPreviewCollapsed() {
+    return document.querySelector('.preview-pane').classList.contains('preview-collapsed');
+}
+
+function setPreviewCollapsed(collapsed) {
+    const previewPane = document.querySelector('.preview-pane');
+    const toggleBtn = document.getElementById('previewToggleBtn');
+
+    previewPane.classList.toggle('preview-collapsed', collapsed);
+    toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+    toggleBtn.title = collapsed ? 'Show the preview' : 'Hide the preview';
+    toggleBtn.querySelector('.preview-toggle-icon').textContent = collapsed ? '▴' : '▾';
+    toggleBtn.querySelector('.preview-toggle-text').textContent = collapsed ? 'Show' : 'Hide';
+
+    // The editors have changed size, so CodeMirror needs to re-measure them
+    [htmlEditorCM, cssEditorCM, jsEditorCM].forEach(cm => {
+        if (cm) cm.refresh();
+    });
+}
+
+function togglePreview() {
+    setPreviewCollapsed(!isPreviewCollapsed());
 }
 
 // ===========================

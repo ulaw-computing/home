@@ -1,0 +1,190 @@
+<h1>Tutorial</h1> <!--Lesson 2: HTTPS and TLS-->
+<p>Every request a browser sends, and every response it receives, travels across many networks on its way: a café's Wi-Fi, an internet provider, and several other organisations' equipment. In this lesson you will learn why plain HTTP is unsafe on that journey, how <strong>HTTPS</strong> and <strong>TLS</strong> protect it, what HTTPS does and does not do, and how to find and fix pages that load content insecurely.</p>
+<p>The starter code contains the sign-in page of the leisure centre's members' area. It loads several resources over plain HTTP. Below it is an <strong>Insecure Resource Scanner</strong>, which you will program to find them. Whenever you see a <strong>Try It</strong> section, make that change in the editor before moving on.</p>
+<div class="info-box"><strong>ℹ️ Info:</strong> The starter page's addresses all end in <code>.example</code>, a domain name reserved for examples, which never belongs to a real website. Nothing on this page sends data anywhere.</div>
+<br>
+
+<h2>The Problem With HTTP</h2>
+<p>Browsers and servers talk using HTTP. Plain HTTP sends everything as readable text. Anyone able to see the traffic on its way, such as someone on the same public Wi-Fi, or a compromised router, can:</p>
+<ul>
+    <li><strong>Read it:</strong> passwords, personal details and session cookies are all visible. This breaks <strong>confidentiality</strong>.</li>
+    <li><strong>Change it:</strong> an attacker in the middle can alter a page on its way to the browser, such as adding a script or changing a bank account number. This breaks <strong>integrity</strong>. Some internet providers have been caught injecting adverts into HTTP pages this way.</li>
+    <li><strong>Impersonate the site:</strong> without proof of identity, the browser cannot tell whether it is really talking to the leisure centre's server, or to an attacker pretending to be it.</li>
+</ul>
+<p>An attack where someone secretly intercepts communication between two parties is called a <strong>person-in-the-middle</strong> attack, also known as a man-in-the-middle attack.</p>
+<br>
+
+<h2>How HTTPS Protects Data</h2>
+<p><strong>HTTPS</strong> is HTTP sent through a secure, encrypted connection created by <strong>TLS</strong> (Transport Layer Security). TLS replaced an older protocol called SSL, and you will still sometimes see the two names used interchangeably. TLS provides three protections, one for each problem above:</p>
+<ul>
+    <li><strong>Encryption:</strong> the data is scrambled so that only the browser and the server can read it.</li>
+    <li><strong>Integrity:</strong> any change to the data on its way is detected, and the connection is rejected.</li>
+    <li><strong>Authentication:</strong> the server proves its identity with a <strong>certificate</strong>, so the browser knows it is talking to the real site.</li>
+</ul>
+<br>
+
+<h3>Certificates</h3>
+<p>A <strong>certificate</strong> is a digital document that links a domain name, such as <code>gov.uk</code>, to a public key that only the real owner of the domain can use. It is issued and digitally signed by a <strong>certificate authority</strong> (CA): an organisation that checks the applicant controls the domain. Browsers and operating systems come with a list of trusted certificate authorities, and accept a certificate only if it is signed by one of them, has not expired, and matches the domain being visited.</p>
+<p>Certificates used to cost money, but <strong>Let's Encrypt</strong>, a non-profit certificate authority, issues them free and automatically, and most hosting services, including GitHub Pages, set up HTTPS for you. There is no longer any reason for a website to use plain HTTP.</p>
+<br>
+
+<h3>The TLS Handshake</h3>
+<p>When a browser connects to an HTTPS site, it first performs a <strong>handshake</strong> with the server, in a few milliseconds. In simplified terms:</p>
+<ol>
+    <li>The browser says which versions of TLS and which encryption methods it supports.</li>
+    <li>The server chooses from them, and sends its certificate.</li>
+    <li>The browser checks the certificate is valid, trusted, and for the right domain.</li>
+    <li>The two use public-key cryptography to agree on a shared secret key, without ever sending the key itself across the network.</li>
+    <li>From then on, everything is encrypted with the shared key, which is much faster than public-key cryptography.</li>
+</ol>
+
+<h3>Try It</h3>
+<ol>
+    <li>In a new browser tab, open <a href="https://www.gov.uk/" target="_blank" rel="noopener">gov.uk</a>. Click the icon to the left of the address, and find the details of its certificate: who it was issued to, which certificate authority issued it, and when it expires.</li>
+    <li>Note how long the certificate is valid for. Public certificates can now be valid for no more than about six months, and the limit is being shortened further, so that a stolen or mistaken certificate cannot be used for long. Renewing them is automated.</li>
+</ol>
+<br>
+
+<h2>What HTTPS Does Not Do</h2>
+<p>The padlock in the address bar means the connection is encrypted and the site is who its certificate says it is. It does <strong>not</strong> mean the site is safe or trustworthy:</p>
+<ul>
+    <li>Phishing sites use HTTPS too. A certificate proves that the site controls <code>riverside-leisure-login.example</code>, not that it belongs to the real leisure centre.</li>
+    <li>HTTPS protects data in transit, not once it arrives. If the server is badly secured, or the database is stolen, HTTPS does not help.</li>
+    <li>HTTPS does not stop attacks that come through the site itself, such as cross-site scripting or SQL injection.</li>
+</ul>
+<br>
+
+<h2>Making Sure Browsers Use HTTPS</h2>
+<p>A site can offer HTTPS, but if a user types <code>riverside-leisure.example</code> or follows an old <code>http://</code> link, their browser may make its first request over plain HTTP, which an attacker could intercept before it is redirected. Two measures close this gap:</p>
+<ul>
+    <li><strong>Redirect HTTP to HTTPS:</strong> the server answers every plain HTTP request with a redirect to the HTTPS address. GitHub Pages does this when <em>Enforce HTTPS</em> is turned on.</li>
+    <li><strong>HSTS</strong> (HTTP Strict Transport Security): a response header that tells the browser to use only HTTPS for this site for a set time, even if the user types <code>http://</code>. Sites can also ask to be added to a <strong>preload list</strong> built into browsers, so that even the very first visit uses HTTPS.</li>
+</ul>
+<pre><code class="language-html">Strict-Transport-Security: max-age=31536000; includeSubDomains</code></pre>
+<p>This header tells browsers to use only HTTPS for this site and its subdomains for a year, as <code>max-age</code> is in seconds. You will learn more about security headers in lesson 7.</p>
+<br>
+
+<h2>Mixed Content</h2>
+<p>A page loaded over HTTPS that then loads some of its resources over plain HTTP has <strong>mixed content</strong>. Those resources travel unprotected, which undermines the whole page. Browsers treat the two kinds differently:</p>
+<ul>
+    <li><strong>Active mixed content</strong>, such as scripts, stylesheets, iframes and form submissions, can change the whole page, so an attacker who altered it would control the page. Browsers <strong>block</strong> it, so the page breaks.</li>
+    <li><strong>Passive mixed content</strong>, such as images, audio and video, can only affect itself. Modern browsers try to load it over HTTPS automatically, and block it if that fails.</li>
+</ul>
+<div class="info-box"><strong>ℹ️ Info:</strong> The banner image, map and widget in the preview use made-up <code>.example</code> addresses, which are reserved for examples and never exist, so they will not load, even once you change them to <code>https://</code>. What matters in this lesson is the addresses themselves.</div>
+<p>Links to <code>http://</code> pages are not mixed content, as they do not load anything into the current page, but they send users to an insecure page, so they should be changed too.</p>
+<p>The fix is to load every resource over HTTPS. Either change <code>http://</code> to <code>https://</code>, or, for files on your own site, use a relative path, such as <code>images/pool.jpg</code>, which automatically uses the same protocol as the page.</p>
+<br>
+
+<h2>Writing a Mixed Content Scanner</h2>
+<p>Finding every insecure address by eye is slow and unreliable on a large site. A short script can check every element that loads something:</p>
+<pre><code class="language-javascript">// Each element that can load a resource, and the attribute that holds its address
+const resourceAttributes = [
+    ["img", "src"],
+    ["script", "src"],
+    ["iframe", "src"],
+    ["link", "href"],
+    ["form", "action"],
+    ["video", "src"],
+    ["audio", "src"],
+    ["source", "src"],
+    ["a", "href"]
+];
+
+function scanPage() {
+    const insecure = [];
+
+    resourceAttributes.forEach(([tag, attribute]) =&gt; {
+        document.querySelectorAll(`${tag}[${attribute}]`).forEach((element) =&gt; {
+            if (element.closest(".dev-tool")) {
+                return;
+            }
+            const address = element.getAttribute(attribute);
+            if (address.toLowerCase().startsWith("http:")) {
+                insecure.push({ tag: tag, address: address });
+            }
+        });
+    });
+
+    return insecure;
+}</code></pre>
+<p>Each item in <code>resourceAttributes</code> is a small array of two values, and <code>([tag, attribute])</code> unpacks them into two variables, as you saw in the last unit. <code>`${tag}[${attribute}]`</code> builds a selector such as <code>img[src]</code>, meaning an <code>&lt;img&gt;</code> that has a <code>src</code> attribute.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add the code above to the JS tab, below the comment.</li>
+    <li>Write a function called <code>showResults()</code> that calls <code>scanPage()</code>, clears the results list, and adds a list item for each insecure address, such as <em>&lt;script&gt; http://cdn.riverside-leisure.example/widget.js</em>. Build each item with <code>textContent</code>, never <code>innerHTML</code>.</li>
+    <li>Make the summary say how many were found, or <em>No insecure addresses found.</em> if there are none.</li>
+    <li>Make the <strong>Scan page</strong> button call <code>showResults</code>, and click it. It should find five insecure addresses.</li>
+</ol>
+<br>
+
+<h3>Active or Passive?</h3>
+<p>Not every insecure address is equally serious. Extend the scanner to say which kind each one is:</p>
+<pre><code class="language-javascript">function describeRisk(tag) {
+    if (tag === "img" || tag === "video" || tag === "audio" || tag === "source") {
+        return "passive mixed content: the browser will try HTTPS, or block it";
+    }
+    if (tag === "a") {
+        return "insecure link: sends users to an unencrypted page";
+    }
+    return "active mixed content: blocked by the browser, and dangerous if loaded";
+}</code></pre>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add the <code>describeRisk</code> function, and include its description in each result.</li>
+    <li>Run the scan again. Which addresses are active mixed content, and so would break the page on a real HTTPS site?</li>
+</ol>
+<br>
+
+<h2>Fixing the Page</h2>
+<p>The form deserves special attention. Its <code>action</code> sends the user's email address and password to an <code>http://</code> address, so even though the sign-in page itself might be on HTTPS, the password would travel in plain text. Modern browsers warn users before submitting a form like this, but the only real fix is to submit to HTTPS.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Change every insecure address in the HTML to use <code>https://</code>, including the form's <code>action</code> and the script at the bottom of the page.</li>
+    <li>Run the scanner again, and check it reports no insecure addresses.</li>
+</ol>
+<div class="tip-box"><strong>💡 Tip:</strong> On a site with many old pages, a <strong>Content Security Policy</strong> header containing <code>upgrade-insecure-requests</code> tells the browser to load every <code>http://</code> resource over HTTPS instead. It is a useful safety net, but fixing the addresses themselves is still the proper solution.</div>
+<br>
+
+<h2>HTTPS Everywhere</h2>
+<p>HTTPS is now expected on every website, not just those that handle passwords or payments:</p>
+<ul>
+    <li>Browsers mark plain HTTP pages as <em>Not secure</em>, which puts users off.</li>
+    <li>Many browser features, such as the Web Crypto API you will use in the next lesson, geolocation, and service workers, only work on HTTPS pages, called <strong>secure contexts</strong>.</li>
+    <li>Search engines favour HTTPS pages.</li>
+    <li>Cookies marked <code>Secure</code>, which you will meet in lesson 4, are only sent over HTTPS.</li>
+</ul>
+<br>
+
+<h2>Check Your Page</h2>
+<p>Your <code>showResults</code> function should be similar to this:</p>
+<pre><code class="language-javascript">function showResults() {
+    const insecure = scanPage();
+
+    scanResults.replaceChildren();
+    insecure.forEach((item) =&gt; {
+        const listItem = document.createElement("li");
+        listItem.textContent = `&lt;${item.tag}&gt; ${item.address}: ${describeRisk(item.tag)}`;
+        scanResults.append(listItem);
+    });
+
+    scanSummary.textContent = insecure.length === 0
+        ? "No insecure addresses found."
+        : `${insecure.length} insecure addresses found.`;
+}
+
+scanButton.addEventListener("click", showResults);</code></pre>
+<p>Also check that the scanner finds five insecure addresses on the starter page, and none once you have fixed it.</p>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>What three things can someone in the middle do to plain HTTP traffic?</li>
+    <li>What three protections does TLS provide?</li>
+    <li>What does a certificate prove, and who issues it?</li>
+    <li>Why does the padlock not mean a website is safe?</li>
+    <li>What does HSTS do, and what gap does it close?</li>
+    <li>What is the difference between active and passive mixed content, and how do browsers treat each?</li>
+    <li>Why is a form that submits to an <code>http://</code> address dangerous, even on an HTTPS page?</li>
+</ul>
+<p>In the next lesson, you will learn how websites should store and check passwords.</p>

@@ -1,0 +1,183 @@
+<h1>Tutorial</h1> <!--Lesson 12: Security and Maintenance Review-->
+<p>This final lesson brings the whole unit together. The leisure centre has a new Class Reviews page, built quickly by a developer who has not taken this module. It works, but it contains at least one example of almost every problem you have studied in this unit.</p>
+<p>You will work as a security reviewer would: understand the application, model the threats, find and record every flaw, fix them in order of risk, and then write a plan for looking after the site once it is live. Whenever you see a <strong>Try It</strong> section, complete it before moving on.</p>
+<div class="info-box"><strong>ℹ️ Info:</strong> The members are <code>amara</code> (password <code>otter canal biscuit</code>) and <code>tom</code> (password <code>lantern pebble fox</code>), and the member of staff is <code>priya</code> (password <code>Riverside!Staff2027</code>). Wait until the header says who is signed in, or <strong>Not signed in</strong>, before testing, as the database takes a moment to load. Changing any line of code reloads the preview and resets the database.</div>
+<br>
+
+<h2>Step 1: Understand the Application</h2>
+<p>You cannot secure something you do not understand. Before looking for flaws, find out what the application does, what data it holds, and who uses it.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Sign in as Amara. View her booking, post a review, and sign out. Then sign in as Priya and look at the staff tools.</li>
+    <li>Read through the JS tab. As in earlier lessons, the top section is the "server" and the bottom section is the page. Note which functions handle sign-in, sessions, reviews and bookings.</li>
+    <li>Look at the <strong>Audit Tools</strong> panel: the server log, the tracking scripts that are running, a local storage editor, and a request sender like the one in Lesson 6.</li>
+</ol>
+<br>
+
+<h2>Step 2: Model the Threats</h2>
+<p>In Lesson 1, you used threat modelling to think systematically about what could go wrong, before looking at any detail. Remember the four questions: what are we working on, what can go wrong, what are we going to do about it, and did we do a good job?</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>List the application's <strong>assets</strong>: what would an attacker want, and what would the leisure centre not want to lose?</li>
+    <li>Sketch the parts of the system, including the browser, the server, the database and any third parties whose code or services the page uses. Mark the <strong>trust boundaries</strong>.</li>
+    <li>For each letter of <strong>STRIDE</strong>, write down at least one threat to this application. For example, for Spoofing: "an attacker signs in as another member".</li>
+</ol>
+<br>
+
+<h2>Step 3: Find the Flaws</h2>
+<p>Now test the application against everything you have learned. Work through the unit's topics in turn: HTTPS, passwords, sessions, injection, access control, headers and configuration, dependencies, logging, and privacy. For each flaw, record:</p>
+<ul>
+    <li><strong>What</strong> the flaw is, and <strong>where</strong>: the line or element.</li>
+    <li><strong>How</strong> you showed it, for example the input you used.</li>
+    <li><strong>The risk</strong>: how likely it is to be exploited, and how much damage it would do. Rate each as high, medium or low.</li>
+    <li><strong>The fix</strong>, and which lesson covered it.</li>
+</ul>
+
+<h3>Try It</h3>
+<ol>
+    <li>Find as many flaws as you can, and record each one in your notes. Aim for at least ten before looking at the list below.</li>
+    <li>For the most serious, prove the flaw is real, using the page and the Audit Tools. For cross-site scripting, a review such as this one changes the heading to show something it should not be able to see:
+<pre><code class="language-html">&lt;img src="" onerror="document.querySelector('h1').textContent = localStorage.getItem('session')"&gt;</code></pre>
+    </li>
+</ol>
+<details>
+    <summary>Reveal the flaws</summary>
+    <ol>
+        <li><strong>SQL injection in sign-in</strong> (Lesson 5): the username <code>priya' --</code> signs in as staff. High risk.</li>
+        <li><strong>Database errors shown to users</strong> (Lesson 5): a single quote mark reveals the SQL error. Medium risk.</li>
+        <li><strong>Passwords stored in plain text</strong> (Lesson 3): anyone who reads the database learns every password. High risk.</li>
+        <li><strong>Passwords written to the server log</strong> (Lesson 11): every sign-in attempt logs the password typed. High risk.</li>
+        <li><strong>No rate limiting on sign-in</strong> (Lesson 3): attackers can guess passwords endlessly. Medium risk.</li>
+        <li><strong>The page decides who is signed in</strong> (Lessons 4 and 6): the session is a username and role in local storage, so saving <code>{"username":"priya","role":"staff"}</code> makes anyone staff. High risk.</li>
+        <li><strong>The server trusts the user sent by the page</strong> (Lesson 6): every action receives the user from the browser, so reviews can be posted under anyone's name. High risk.</li>
+        <li><strong>Staff action protected only by hiding it</strong> (Lesson 6): any member can send <code>deleteReview</code> with the Request Sender. High risk.</li>
+        <li><strong>Insecure direct object reference</strong> (Lesson 6): Amara can view Tom's booking 202. Medium risk.</li>
+        <li><strong>Stored cross-site scripting</strong> (Advanced Front-End Technologies and Lesson 7): reviews are added to the page as HTML, so a review can run code in every visitor's browser, and read their session from local storage. High risk.</li>
+        <li><strong>A secret in front-end code</strong> (Lesson 8): the Riverpay live key at the top of the JS tab can be read by every visitor. High risk.</li>
+        <li><strong>Unpinned library without SRI</strong> (Lesson 8): Day.js loads from an address with no version, and no <code>integrity</code> attribute. Medium risk.</li>
+        <li><strong>Insecure HTTP addresses</strong> (Lesson 2): the sign-in form's <code>action</code> and the privacy notice link use <code>http://</code>. Medium risk.</li>
+        <li><strong>Analytics before consent, and a pre-ticked box</strong> (Lesson 11): analytics start as soon as the page loads, the box is already ticked, and there is no way to reject. Medium risk, and a breach of PECR.</li>
+    </ol>
+</details>
+<br>
+
+<h2>Step 4: Fix the Flaws</h2>
+<p>Real teams rarely have time to fix everything at once, so they fix the highest risks first. Several flaws here share a root cause, which one change can fix: the biggest is that the server does not manage sessions itself. Work through the fixes below in order, testing each one before moving on, and checking that the application still works for Amara, Tom and Priya.</p>
+
+<h3>Fix 1: Sessions on the Server</h3>
+<p>Replace the local storage session with server-side sessions, as in Lesson 4, so that the server always decides who the user is, and takes their role from the database:</p>
+<ol>
+    <li>In the server section, add a <code>sessions</code> object, and functions <code>createSession(username)</code>, using <code>crypto.randomUUID()</code> and a 30-minute expiry, and <code>endSession(id)</code>.</li>
+    <li>Add <code>getSessionUser(id)</code>, which checks the session exists and has not expired, then looks up the member's username and role in the database, with a parameterised query.</li>
+    <li>Change <code>handleRequest</code> to take a session ID instead of a user, and find the user with <code>getSessionUser</code>.</li>
+    <li>Make <code>login</code> return a new session ID instead of the member.</li>
+    <li>In the page section, keep the session ID in a variable, <code>let sessionId = null;</code>, instead of local storage. Change <code>getSignedInUser</code>, sign-out and every call to <code>handleRequest</code> to use it.</li>
+    <li>Test that the local storage editor can no longer make anyone staff.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> On a real site, the session ID would be in a <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code> cookie, which the page's JavaScript could not read at all. A variable is used here only because there is no real server to set the cookie.</div>
+
+<h3>Fix 2: Sign-In</h3>
+<ol>
+    <li>Rewrite the sign-in query with placeholders and <code>bind</code>, as in Lesson 5, and replace the database error message with a general one.</li>
+    <li>Store a salted PBKDF2 hash of each password instead of the password, as in Lesson 3. Change the <code>members</code> table to have <code>salt</code> and <code>hash</code> columns, and add the three members in <code>setUpDatabase</code> with a loop, after the other tables are created. You will need these functions from Lesson 3:
+<pre><code class="language-javascript">function toHex(buffer) {
+    return [...new Uint8Array(buffer)]
+        .map((byte) =&gt; byte.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+function randomSalt() {
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    return toHex(bytes);
+}
+
+async function slowHash(password, salt) {
+    const encoder = new TextEncoder();
+    const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
+    const bits = await crypto.subtle.deriveBits(
+        { name: "PBKDF2", salt: encoder.encode(salt), iterations: 600000, hash: "SHA-256" },
+        key,
+        256
+    );
+    return toHex(bits);
+}</code></pre>
+    As <code>slowHash</code> is asynchronous, <code>login</code> becomes an <code>async</code> function, and the sign-in listener must <code>await</code> it.</li>
+    <li>Lock an account for a minute after five failed attempts, as in Lesson 3.</li>
+    <li>Log only the username and whether sign-in succeeded, never the password.</li>
+</ol>
+
+<h3>Fix 3: Access Control</h3>
+<ol>
+    <li>Add a deny-by-default <code>permissions</code> list to <code>handleRequest</code>, as in Lesson 6, so that only staff can delete reviews. Log refused requests.</li>
+    <li>Make <code>viewBooking</code> return a booking only to its owner, or to staff.</li>
+</ol>
+
+<h3>Fix 4: Cross-Site Scripting</h3>
+<ol>
+    <li>In <code>showReviews</code>, build each review with <code>createElement</code> and <code>textContent</code> instead of HTML, so that anything in a review is shown as text and never run.</li>
+    <li>Post the attack review again, and check that it appears as harmless text.</li>
+</ol>
+<div class="tip-box"><strong>💡 Tip:</strong> When this site is deployed, a Content Security Policy, as in Lesson 7, would add a second layer of protection. It cannot be tested here, because the platform's preview adds its own inline scripts to your page, which a strict policy would block.</div>
+
+<h3>Fix 5: Code, Libraries and Addresses</h3>
+<ol>
+    <li>Delete the Riverpay key from the code. In your notes, write what else the leisure centre must now do about it.</li>
+    <li>Pin Day.js to <code>https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.10/dayjs.min.js</code>, and add its SRI hash and <code>crossorigin="anonymous"</code>, as in Lesson 8. You will need to copy your hash generator from Lesson 8, or use the hash from your Lesson 8 page.</li>
+    <li>Change both <code>http://</code> addresses to <code>https://</code>.</li>
+</ol>
+
+<h3>Fix 6: Consent</h3>
+<ol>
+    <li>Replace the cookie notice with a banner at the top of the page, with equally prominent <strong>Accept analytics cookies</strong> and <strong>Reject analytics cookies</strong> buttons, as in Lesson 11. The class <code>cookie-banner</code> is already styled.</li>
+    <li>Only start analytics after the visitor accepts, and remember their choice in local storage.</li>
+</ol>
+
+<h3>Try It</h3>
+<ol>
+    <li>Repeat every attack from Step 3, and check that each one now fails.</li>
+    <li>Check that Amara, Tom and Priya can still do everything they should, and nothing they should not.</li>
+    <li>Update your notes from Step 3 with the status of each flaw.</li>
+</ol>
+<br>
+
+<h2>Step 5: Plan the Maintenance</h2>
+<p>Security is not something a site achieves once. New vulnerabilities are found in libraries every week, staff join and leave, laws change, and every new feature can introduce new flaws. A <strong>maintenance plan</strong> sets out who does what, and how often, to keep a site secure, fast and lawful.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Write a maintenance plan for the Class Reviews site, covering what should happen with every change, every month, and every year, and who is responsible for each task. Use what you have learned in Lessons 7 to 11.</li>
+</ol>
+<details>
+    <summary>Reveal an example plan</summary>
+    <ul>
+        <li><strong>With every change:</strong> code review, including security; automated tests, dependency checks and secret scanning in the CI/CD pipeline; testing in a staging environment; a clear commit message; a way to roll back.</li>
+        <li><strong>Continuously:</strong> monitoring of uptime, performance and the security logs, with alerts for repeated failed sign-ins, refused requests and errors; daily encrypted backups following the 3-2-1 rule.</li>
+        <li><strong>Every month:</strong> apply security updates to the server and all dependencies; review dependency advisories; check that a backup can be restored; review who has administrative access, and remove leavers.</li>
+        <li><strong>Every year:</strong> renew the domain, and check certificates renew automatically; review the threat model, privacy notice and cookie list; check security headers with the HTTP Observatory; review performance with Lighthouse; commission an independent penetration test; practise the incident response plan.</li>
+        <li><strong>When something goes wrong:</strong> follow the incident response plan, and report personal data breaches to the ICO within 72 hours where required.</li>
+    </ul>
+</details>
+<br>
+
+<h2>Check Your Page</h2>
+<p>Your finished application should resist every attack in the list of flaws, while still working normally for each member and for staff. In particular, check that:</p>
+<ul>
+    <li>Nobody can sign in without the right password, and the server log shows no passwords.</li>
+    <li>The local storage editor and the request sender cannot give anyone powers they should not have.</li>
+    <li>Amara cannot see Tom's booking, but Priya can.</li>
+    <li>A review containing HTML appears as text.</li>
+    <li>No analytics run until the visitor accepts them.</li>
+    <li>There are no <code>http://</code> addresses or secrets left in the code.</li>
+</ul>
+<p>Before finishing the unit, make sure you can answer these questions:</p>
+<ul>
+    <li>How did threat modelling help you find flaws you might otherwise have missed?</li>
+    <li>Which flaws shared a root cause, and how did fixing that cause fix several at once?</li>
+    <li>How did you decide which flaws to fix first?</li>
+    <li>Which of your fixes are defence in depth, adding a second layer to another fix?</li>
+    <li>Why is a maintenance plan as important as fixing the flaws found today?</li>
+</ul>
+<p>Congratulations on completing Web Application Security, Administration, and Management. You can now build websites that are not only usable and accessible, but secure, fast, lawful and ready to be looked after for years to come.</p>

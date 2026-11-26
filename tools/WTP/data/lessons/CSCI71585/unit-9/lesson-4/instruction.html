@@ -1,0 +1,168 @@
+<h1>Tutorial</h1> <!--Lesson 4: Sessions and Cookies-->
+<p>In the last lesson, you checked a password at sign-in. But a website cannot ask for the password on every page, so after signing in, it needs to remember who the user is. It does this with a <strong>session</strong>, usually identified by a <strong>cookie</strong>. Whoever holds that cookie is treated as the signed-in user, which makes it a prime target for attackers.</p>
+<p>In this lesson you will learn how cookies and sessions work, write your own cookie functions, and fix a session system with several serious flaws, using the <strong>Attacker's Tools</strong> panel to test it. Whenever you see a <strong>Try It</strong> section, make that change in the editor before moving on.</p>
+<div class="warning-box"><strong>⚠️ Warning:</strong> Unlike local storage, cookies set in this lesson are real cookies on this platform's website. Every cookie in this lesson has a name starting <code>rlc_demo_</code>, never holds anything personal, and expires within minutes. Use the <strong>Delete all demo cookies</strong> button before you leave the lesson.</div>
+<br>
+
+<h2>Why Sessions Are Needed</h2>
+<p>HTTP is <strong>stateless</strong>: every request is separate, and the server does not automatically know that two requests came from the same person. To remember a signed-in user, the server:</p>
+<ol>
+    <li>Checks the password, then creates a <strong>session</strong>: a record, stored on the server, of who the user is and when they signed in.</li>
+    <li>Gives the session a <strong>session ID</strong>, and sends it to the browser in a cookie.</li>
+    <li>Receives the cookie with every later request, as browsers send cookies back automatically, and looks up the session to see who is making the request.</li>
+</ol>
+<p>The session ID is effectively a temporary password: anyone who has it can act as that user, without knowing their real password. Stealing or guessing a session ID to take over someone's session is called <strong>session hijacking</strong>.</p>
+<br>
+
+<h2>Cookies</h2>
+<p>A <strong>cookie</strong> is a small piece of text that a website asks the browser to store, and that the browser sends back to the same site with each request. Servers set cookies with a <code>Set-Cookie</code> response header, and JavaScript can read and set them through <code>document.cookie</code>:</p>
+<pre><code class="language-javascript">document.cookie = "rlc_demo_theme=dark; Max-Age=300; Path=/; SameSite=Lax";</code></pre>
+<p>A cookie has a name and value, followed by <strong>attributes</strong> that control it:</p>
+<ul>
+    <li><code>Max-Age</code> or <code>Expires</code>: how long it lasts. Without either, it is a <strong>session cookie</strong>, deleted when the browser closes. Setting <code>Max-Age=0</code> deletes it.</li>
+    <li><code>Path</code> and <code>Domain</code>: which addresses it is sent to.</li>
+    <li><code>Secure</code>: only sent over HTTPS, so it can never travel in plain text.</li>
+    <li><code>HttpOnly</code>: cannot be read by JavaScript at all. It can only be set by the server.</li>
+    <li><code>SameSite</code>: whether it is sent with requests that come from other websites. You will see why this matters below.</li>
+</ul>
+<p>Reading cookies is less convenient: <code>document.cookie</code> gives all of the page's cookies as one string, such as <code>"rlc_demo_theme=dark; other=1"</code>, without their attributes, so it has to be split up.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Write three cookie functions below the comment in the JS tab:
+<pre><code class="language-javascript">function setCookie(name, value, maxAgeSeconds) {
+    document.cookie = `${name}=${encodeURIComponent(value)}; Max-Age=${maxAgeSeconds}; Path=/; SameSite=Lax; Secure`;
+}
+
+function getCookie(name) {
+    const pairs = document.cookie.split("; ");
+    const found = pairs.find((pair) =&gt; pair.startsWith(name + "="));
+    return found ? decodeURIComponent(found.slice(name.length + 1)) : null;
+}
+
+function deleteCookie(name) {
+    document.cookie = `${name}=; Max-Age=0; Path=/`;
+}</code></pre>
+    <code>encodeURIComponent</code> encodes characters, such as semicolons, that would otherwise break the cookie string, and <code>decodeURIComponent</code> reverses it.</li>
+    <li>Write a function called <code>showCookies()</code> that clears <code>#cookie-list</code> and adds a list item for each cookie whose name starts with <code>rlc_demo_</code>, showing its name and value. Call it once when the page loads, and add a call to the end of the <strong>Sign in</strong> and <strong>Sign out</strong> listeners, so the list stays up to date.</li>
+    <li>Make <strong>Set cookie</strong> call <code>setCookie</code> with the three inputs, then <code>showCookies()</code>.</li>
+    <li>Make <strong>Delete all demo cookies</strong> delete every cookie whose name starts with <code>rlc_demo_</code>, then call <code>showCookies()</code> and <code>showSignedIn()</code>.</li>
+    <li>Set a cookie with a <code>Max-Age</code> of 10. Wait ten seconds, change any line of code so that the preview reloads, and check it has gone.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> Each time the preview reloads, this lesson's pretend server restarts and forgets every session, although the cookies remain. After changing your code, sign in again.</div>
+<br>
+
+<h2>Predictable Session IDs</h2>
+<p>Click <strong>Sign in</strong> as Amara, then look at the cookie list. Her session ID is <code>session-1</code>. Sign out, and sign in as Tom: his is <code>session-2</code>. An attacker who signs in to their own account and sees <code>session-57</code> can simply try <code>session-56</code>, <code>session-55</code> and so on, taking over other people's sessions.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Sign in as Amara, then type <code>session-1</code> into the Attacker's Tools and click <strong>Use this session</strong>. The server accepts it.</li>
+</ol>
+<p>Session IDs must be long and completely unpredictable, generated by a cryptographically secure random number generator, never by a counter, a timestamp, or <code>Math.random()</code>, which is not designed to be unpredictable. The Web Crypto API provides <code>crypto.randomUUID()</code>, which generates a random ID such as <code>3b241101-e2bb-4255-8caf-4136c566a962</code>, with 122 random bits: far too many possibilities to guess.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>In the server's <code>createSession</code> function, replace the counter with <code>const id = crypto.randomUUID();</code>, and delete the <code>nextSessionNumber</code> lines.</li>
+    <li>Sign in again, and check the attacker can no longer guess a session ID.</li>
+</ol>
+<br>
+
+<h2>Sessions Must End</h2>
+<p>Now try this: sign in as Amara, copy her session ID from the cookie list into the Attacker's Tools, then sign out. Use the copied ID: the server <strong>still</strong> accepts it. Signing out only deleted the cookie in Amara's browser; the session itself lives on, on the server, for ever. Anyone who copied the ID, for example from a shared computer, can still use it.</p>
+<p>A secure session system:</p>
+<ul>
+    <li><strong>Ends the session on the server</strong> when the user signs out.</li>
+    <li><strong>Expires sessions</strong> after a period of inactivity, and after a maximum time, even if the user never signs out.</li>
+    <li><strong>Creates a new session ID when the user signs in</strong>, and whenever their privileges change. Otherwise, an attacker who plants a known session ID in a victim's browser before they sign in can use it afterwards, known as <strong>session fixation</strong>.</li>
+</ul>
+
+<h3>Try It</h3>
+<ol>
+    <li>In the server section, store an expiry time with each session, 30 minutes from now:
+<pre><code class="language-javascript">sessions[id] = { email: email, expires: Date.now() + 30 * 60 * 1000 };</code></pre>
+    </li>
+    <li>Change <code>getSessionUser</code> so that it deletes an expired session and returns <code>null</code>:
+<pre><code class="language-javascript">function getSessionUser(id) {
+    const session = sessions[id];
+    if (!session) {
+        return null;
+    }
+    if (Date.now() &gt; session.expires) {
+        delete sessions[id];
+        return null;
+    }
+    return session.email;
+}</code></pre>
+    </li>
+    <li>Add a server function called <code>endSession(id)</code> that deletes the session, and call it from the <strong>Sign out</strong> listener, before deleting the cookie.</li>
+    <li>Change the sign-in and sign-out listeners to use your <code>setCookie</code> and <code>deleteCookie</code> functions, with a <code>Max-Age</code> of 1800 seconds, to match the server's 30 minutes. Before creating the new session, end any session the browser already has.</li>
+    <li>Repeat the test: copy Amara's session ID, sign out, and check the attacker can no longer use it.</li>
+</ol>
+<br>
+
+<h2>Protecting the Cookie: HttpOnly and Secure</h2>
+<p>Cross-site scripting (XSS), which you met in Advanced Front-End Technologies, lets an attacker run their own JavaScript on a page. If the session cookie can be read with <code>document.cookie</code>, as it can here, a single line of injected script can send it to the attacker, who can then hijack the session. Two attributes stop the cookie being stolen:</p>
+<ul>
+    <li><code>HttpOnly</code> hides the cookie from JavaScript completely. The browser still sends it to the server with every request, so the session still works, but injected script cannot read it. <strong>Session cookies should always be <code>HttpOnly</code>.</strong></li>
+    <li><code>Secure</code> stops the cookie ever being sent over plain HTTP, where it could be read on the network.</li>
+</ul>
+<p>Because <code>HttpOnly</code> cookies are hidden from JavaScript, JavaScript cannot create them either. A real server sets the session cookie with a header like this:</p>
+<pre><code class="language-html">Set-Cookie: session=3b241101-e2bb-4255-8caf-4136c566a962; Max-Age=1800; Path=/; Secure; HttpOnly; SameSite=Lax</code></pre>
+
+<h3>Try It</h3>
+<ol>
+    <li>In the Cookie Workbench, try to set a cookie with <code>HttpOnly</code> from JavaScript, by temporarily adding <code>; HttpOnly</code> to the string in <code>setCookie</code>. Check the cookie list: the browser ignores the whole cookie, because JavaScript is not allowed to create one. Remove <code>; HttpOnly</code> again.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> This lesson's session cookie is readable by JavaScript only because there is no real server to set it. That is exactly why the Attacker's Tools can show it to you. On a real site, the session cookie would be <code>HttpOnly</code>, and invisible to this page's code.</div>
+<br>
+
+<h2>Cross-Site Request Forgery and SameSite</h2>
+<p>Browsers send a site's cookies with every request to that site, even when the request is started by a different website. That allows an attack called <strong>cross-site request forgery</strong> (CSRF):</p>
+<ol>
+    <li>Amara signs in to the leisure centre, so her browser holds its session cookie.</li>
+    <li>Later, she visits an attacker's page, which contains a hidden form that automatically submits to <code>riverside-leisure.example/cancel-membership</code>.</li>
+    <li>Her browser sends the request <strong>with her session cookie</strong>, so the leisure centre's server believes Amara asked to cancel her membership.</li>
+</ol>
+<p>Two defences work together:</p>
+<ul>
+    <li><strong><code>SameSite</code></strong> tells the browser whether to send the cookie with requests started by other sites. <code>Strict</code> never sends it with them. <code>Lax</code>, the default in modern browsers, sends it only when the user follows an ordinary link, not with forms, scripts or images from other sites, which blocks most CSRF while keeping links into the site working. <code>None</code> always sends it, and must be combined with <code>Secure</code>.</li>
+    <li><strong>CSRF tokens:</strong> the server puts a random, secret value in each of its own forms, and rejects any submission that does not include it. An attacker's page cannot know the token, so its forged requests fail. Web frameworks usually do this automatically.</li>
+</ul>
+<p>Actions that change data should also always use <code>POST</code>, never <code>GET</code>, as links and images can trigger <code>GET</code> requests easily.</p>
+<br>
+
+<h2>Cookies or Local Storage?</h2>
+<p>Some sites store a login token in <code>localStorage</code> instead of a cookie. Local storage is simpler for JavaScript to use and is never sent automatically, so it is not vulnerable to CSRF. But any script on the page can read it, so a single cross-site scripting flaw exposes the token. An <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code> cookie is generally the safer place for a session ID, combined with strong defences against cross-site scripting.</p>
+<br>
+
+<h2>Check Your Page</h2>
+<p>Your server functions should now be similar to this:</p>
+<pre><code class="language-javascript">function createSession(email) {
+    const id = crypto.randomUUID();
+    sessions[id] = { email: email, expires: Date.now() + 30 * 60 * 1000 };
+    return id;
+}
+
+function endSession(id) {
+    delete sessions[id];
+}</code></pre>
+<p>Then use the Attacker's Tools to check that:</p>
+<ul>
+    <li>Session IDs can no longer be guessed.</li>
+    <li>A copied session ID stops working as soon as the user signs out.</li>
+    <li>Signing in again gives a new session ID.</li>
+</ul>
+<p>Finally, click <strong>Delete all demo cookies</strong>, and check the cookie list is empty.</p>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>Why does a website need sessions, and what does a session ID do?</li>
+    <li>What do the <code>Max-Age</code>, <code>Secure</code>, <code>HttpOnly</code> and <code>SameSite</code> attributes each do?</li>
+    <li>Why must session IDs be random, and why is <code>Math.random()</code> not good enough?</li>
+    <li>Why must signing out end the session on the server, not just delete the cookie?</li>
+    <li>What is session fixation, and how is it prevented?</li>
+    <li>How does <code>HttpOnly</code> limit the damage of cross-site scripting?</li>
+    <li>How does a cross-site request forgery attack work, and what are the two main defences?</li>
+    <li>What are the security trade-offs between storing a token in a cookie and in local storage?</li>
+</ul>
+<p>In the next lesson, you will attack and then defend a real SQL database.</p>

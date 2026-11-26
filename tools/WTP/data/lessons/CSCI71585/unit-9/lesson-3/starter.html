@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Members' Area | Riverside Leisure Centre</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <p class="site-name">Riverside Leisure Centre</p>
+    </header>
+
+    <main>
+        <h1>Members' Area</h1>
+
+        <div class="forms">
+            <form class="card" id="register-form">
+                <h2>Create an Account</h2>
+                <label for="register-email">Email address</label>
+                <input type="email" id="register-email" autocomplete="email">
+                <label for="register-password">Password</label>
+                <p class="hint" id="password-hint">Use at least 12 characters. Three random words work well.</p>
+                <input type="password" id="register-password" autocomplete="new-password" aria-describedby="password-hint password-feedback">
+                <p class="feedback" id="password-feedback"></p>
+                <button type="submit" class="button">Create account</button>
+                <p class="message" id="register-message" role="status"></p>
+            </form>
+
+            <form class="card" id="sign-in-form">
+                <h2>Sign In</h2>
+                <label for="sign-in-email">Email address</label>
+                <input type="email" id="sign-in-email" autocomplete="email">
+                <label for="sign-in-password">Password</label>
+                <input type="password" id="sign-in-password" autocomplete="current-password">
+                <button type="submit" class="button">Sign in</button>
+                <p class="message" id="sign-in-message" role="status"></p>
+            </form>
+        </div>
+    </main>
+
+    <!-- Developer tool for this lesson: not part of the leisure centre's page -->
+    <section class="dev-tool" aria-labelledby="database-title">
+        <h2 id="database-title">The Server's Users Table</h2>
+        <p>This is what an attacker would see if they stole the database.</p>
+        <ul class="dev-tool-results" id="database"></ul>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

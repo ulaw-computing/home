@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Members | Riverside Leisure Centre</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <p class="site-name"><a href="index.html">Riverside Leisure Centre</a></p>
+    </header>
+
+    <main>
+        <h1>Members' Area</h1>
+        <p>Sign in to see your bookings and membership.</p>
+
+        <img src="http://images.riverside-leisure.example/pool-banner.jpg" alt="" class="banner-image" width="600" height="120">
+
+        <form class="sign-in" action="http://riverside-leisure.example/sign-in" method="post">
+            <label for="email">Email address</label>
+            <input type="email" id="email" autocomplete="email">
+            <label for="password">Password</label>
+            <input type="password" id="password" autocomplete="current-password">
+            <button type="submit" class="button">Sign in</button>
+        </form>
+
+        <p>New to Riverside? <a href="http://riverside-leisure.example/join">Join online</a>.</p>
+        <p>Read our <a href="https://riverside-leisure.example/privacy">privacy notice</a>.</p>
+
+        <iframe src="http://maps.riverside-leisure.example/embed" title="Map showing the centre" class="map"></iframe>
+    </main>
+
+    <!-- Developer tool for this lesson: not part of the leisure centre's page -->
+    <section class="dev-tool" aria-labelledby="scanner-title">
+        <h2 id="scanner-title">Insecure Resource Scanner</h2>
+        <button type="button" class="dev-tool-button" id="scan-button">Scan page</button>
+        <p class="dev-tool-summary" id="scan-summary" role="status"></p>
+        <ul class="dev-tool-results" id="scan-results"></ul>
+    </section>
+
+    <script src="http://cdn.riverside-leisure.example/widget.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

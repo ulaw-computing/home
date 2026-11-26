@@ -1,0 +1,131 @@
+<h1>Tutorial</h1> <!--Lesson 8: Dependencies and the Software Supply Chain-->
+<p>Almost no website is written entirely by its own developers. Most use libraries and frameworks written by other people, and those libraries use others in turn. Every one of them is code that runs with the same power as your own, so a flaw or a deliberate backdoor in any of them is a flaw in your site. Software supply chain failures are A03 in the OWASP Top 10:2025.</p>
+<p>In this lesson you will make the timetable page load its date library safely, then build two of the tools professional teams use to manage their dependencies: a dependency checker and a secret scanner. Whenever you see a <strong>Try It</strong> section, make that change in the editor before moving on.</p>
+<br>
+
+<h2>Dependencies</h2>
+<p>A <strong>dependency</strong> is any code your project relies on but did not write. Front-end sites often load libraries from a <strong>content delivery network</strong> (CDN), as this page does, or install them with <strong>npm</strong>, the Node.js package manager, which lists them in a file called <code>package.json</code>.</p>
+<p>Each library may have its own dependencies, called <strong>transitive dependencies</strong>. Installing one popular package can quietly add hundreds of others, written by people you have never heard of. A typical JavaScript project has far more code from other people than of its own.</p>
+<p>Some famous incidents show what can go wrong:</p>
+<ul>
+    <li><strong>event-stream (2018):</strong> the maintainer of a popular npm package, used millions of times a week, handed it over to a volunteer, who added a hidden dependency that tried to steal cryptocurrency wallets.</li>
+    <li><strong>British Airways (2018):</strong> attackers modified a third-party JavaScript library on BA's website so that it copied customers' payment card details as they typed. The Information Commissioner's Office fined BA £20 million.</li>
+    <li><strong>Log4Shell (2021):</strong> a flaw in Log4j, a logging library used in countless Java applications, let attackers run code on servers just by getting a particular piece of text logged.</li>
+    <li><strong>polyfill.io (2024):</strong> a script address used by over 100,000 websites was bought by a new owner, and the script began sending some visitors to malicious sites. The websites had changed nothing at all.</li>
+</ul>
+<br>
+
+<h2>Pinning Versions</h2>
+<p>Look at the HTML tab. The page loads Day.js, a small date library, from:</p>
+<pre><code class="language-html">&lt;script src="https://cdn.jsdelivr.net/npm/dayjs/dayjs.min.js"&gt;&lt;/script&gt;</code></pre>
+<p>That address has no version number, so it always gives whatever the <em>latest</em> version is. If a new version changes how the library works, the page could break without warning, and if an attacker ever published a malicious version, every visitor would receive it immediately. A dependency should always be <strong>pinned</strong> to an exact version, so that it only changes when you choose to update it and have tested the new version.</p>
+<p>npm uses <strong>semantic versioning</strong>: a version such as <code>1.11.10</code> means major version 1, minor version 11, patch 10. In <code>package.json</code>, <code>^1.11.10</code> allows any later 1.x.x version, and <code>~1.11.10</code> allows any later 1.11.x version. The file <code>package-lock.json</code> records the exact version of every dependency actually installed, including transitive ones, so that everyone working on the project gets the same code.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Replace the Day.js script with a pinned version from cdnjs:
+<pre><code class="language-html">&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.10/dayjs.min.js"&gt;&lt;/script&gt;</code></pre>
+    </li>
+    <li>Check that the timetable still shows formatted dates.</li>
+</ol>
+<br>
+
+<h2>Subresource Integrity</h2>
+<p>Pinning stops the version changing, but what if the CDN itself is attacked, and the file at that address is replaced? <strong>Subresource integrity</strong> (SRI) lets you give the browser a hash of the exact file you tested. You met hashes in Lesson 3: if even one character of the file changes, its hash is completely different. The browser hashes the file it downloads, and refuses to run it if the hash does not match.</p>
+<pre><code class="language-html">&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.10/dayjs.min.js"
+        integrity="sha384-…"
+        crossorigin="anonymous"&gt;&lt;/script&gt;</code></pre>
+<p>The <code>integrity</code> attribute holds the hash algorithm, a hyphen, and the hash in base64. The <code>crossorigin="anonymous"</code> attribute is required for files from other sites: it asks for the file without sending cookies, and lets the browser check its contents.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Write a function that downloads a file and calculates its SRI hash, using the Web Crypto API from Lesson 3:
+<pre><code class="language-javascript">async function makeSriHash(url) {
+    const response = await fetch(url);
+    const buffer = await response.arrayBuffer();
+    const digest = await crypto.subtle.digest("SHA-384", buffer);
+    let binary = "";
+    new Uint8Array(digest).forEach((byte) =&gt; {
+        binary += String.fromCharCode(byte);
+    });
+    return "sha384-" + btoa(binary);
+}</code></pre>
+    <code>btoa</code> converts text to base64. It needs each byte as a character, which is what the loop builds.</li>
+    <li>Make the <strong>Generate hash</strong> button call <code>makeSriHash</code> with the address in <code>#sri-url</code>, and show the result in <code>#sri-output</code>. Use <code>try</code> and <code>catch</code> to show <code>Could not download that file.</code> if it fails.</li>
+    <li>Generate the hash for the Day.js address, and add it, with <code>crossorigin="anonymous"</code>, to the script tag in the HTML tab. Check that the timetable still works.</li>
+    <li>Now change one character of the hash, and check that the browser refuses to run the library: the page says the date library did not load. Then put the correct hash back.</li>
+</ol>
+<div class="tip-box"><strong>💡 Tip:</strong> You do not usually need to calculate SRI hashes yourself. Sites such as cdnjs.com show a ready-made <code>integrity</code> value beside each file, and build tools can add them automatically. What matters is understanding what it protects against: a changed file can never run on your page. SRI only works for files that never change, which is why it could not be used with polyfill.io: that service sent different code to different browsers. Safer sites hosted their own copy of the code instead.</div>
+<br>
+
+<h2>Known Vulnerabilities</h2>
+<p>When a security flaw is found in a library, it is given an ID in the <strong>Common Vulnerabilities and Exposures</strong> (CVE) list, such as <code>CVE-2020-11022</code>, and published in vulnerability databases with the version that fixes it. Attackers read these databases too, and scan the web for sites still using the old versions, so updating quickly matters.</p>
+<p>Tools check a project's dependencies against these databases automatically. <code>npm audit</code> does this for npm projects, and GitHub's <strong>Dependabot</strong> checks repositories and can open pull requests that update vulnerable dependencies. Organisations also keep a <strong>software bill of materials</strong> (SBOM): a full list of every component in their software, so that when a flaw such as Log4Shell is announced, they can find every affected system in minutes, not weeks.</p>
+<p>At the bottom of the JS tab, <code>dependencies</code> lists the project's libraries and <code>advisories</code> lists known vulnerabilities, with the version that fixed each one. A dependency is vulnerable if its version is lower than the <code>fixedIn</code> version.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Versions cannot be compared as text: as text, <code>"4.17.9"</code> comes after <code>"4.17.15"</code>, because 9 comes after 1. Write a function that compares them one number at a time:
+<pre><code class="language-javascript">// Returns a negative number if a is older than b, 0 if they are the same, or a positive number if a is newer
+function compareVersions(a, b) {
+    const partsA = a.split(".").map(Number);
+    const partsB = b.split(".").map(Number);
+    for (let i = 0; i &lt; 3; i += 1) {
+        if (partsA[i] !== partsB[i]) {
+            return partsA[i] - partsB[i];
+        }
+    }
+    return 0;
+}</code></pre>
+    </li>
+    <li>Write a function called <code>checkDependencies()</code> that, for each dependency, finds every advisory with the same name where <code>compareVersions(dependency.version, advisory.fixedIn)</code> is negative. Add a list item to <code>#dependency-results</code> for each one, such as <code>lodash 4.17.15: CVE-2021-23337, Command injection in the template function. Update to 4.17.21 or later.</code></li>
+    <li>If nothing is vulnerable, show <code>No known vulnerabilities.</code> Make the <strong>Check dependencies</strong> button call your function.</li>
+    <li>You should find four vulnerabilities, in three libraries. Update the versions in <code>dependencies</code> to the newest <code>fixedIn</code> version for each library, and check again.</li>
+</ol>
+<br>
+
+<h2>Choosing and Maintaining Dependencies</h2>
+<p>Every dependency is a long-term commitment. Before adding one, check:</p>
+<ul>
+    <li><strong>Do you need it?</strong> A few lines of your own code may be safer than a library with dozens of dependencies. Many tasks that once needed jQuery are now built into JavaScript.</li>
+    <li><strong>Is it maintained?</strong> Look for recent releases, an active issue tracker, and a security policy.</li>
+    <li><strong>Is it the real package?</strong> Attackers publish packages with names one letter different from popular ones, such as <code>lodahs</code>, hoping for typing mistakes. This is called <strong>typosquatting</strong>.</li>
+    <li><strong>How many dependencies does it bring with it?</strong></li>
+</ul>
+<p>Once a dependency is in use, the team must watch for advisories, update regularly, test each update, and remove libraries that are no longer used.</p>
+<br>
+
+<h2>Secrets in Code</h2>
+<p>A different supply chain risk comes from your own repository. Developers sometimes put <strong>secrets</strong>, such as API keys, database passwords and access tokens, directly into their code. Anything in a public repository can be read by anyone, and automated bots scan public repositories for keys within minutes of them being pushed. Even in a private repository, a secret in the code is seen by everyone with access, and copied into every backup.</p>
+<p>Deleting the secret in a later commit does not help, because Git keeps every earlier version. A leaked secret must be <strong>revoked and replaced</strong> immediately, then removed from the code. The right way to provide secrets is through <strong>environment variables</strong> or a secrets manager on the server, with files such as <code>.env</code> listed in <code>.gitignore</code> so that Git never stores them. Front-end code can never hide a secret, because every visitor can read it.</p>
+<p>The <code>projectFiles</code> object at the bottom of the JS tab holds the project's files. The fictional payment provider, Riverpay, gives keys in the format <code>rp_live_</code> followed by 16 lowercase letters and digits.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Write a function called <code>scanForSecrets()</code> that checks the content of every file against these patterns:
+<pre><code class="language-javascript">const secretPatterns = [
+    { name: "Riverpay live key", pattern: /rp_live_[a-z0-9]{16}/ },
+    { name: "Password", pattern: /password\s*[=:]\s*\S+/i }
+];</code></pre>
+    <code>Object.entries(projectFiles)</code> gives an array of <code>[fileName, content]</code> pairs.</li>
+    <li>For each match, add a list item to <code>#secret-results</code>, such as <code>js/booking.js: Riverpay live key</code>. Make the <strong>Scan project files</strong> button call your function.</li>
+    <li>You should find two secrets. For each one, write in your notes what the team should do now.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> GitHub scans repositories for the key formats of hundreds of real services, and its <strong>push protection</strong> can block a push that contains one. That is why this lesson uses an invented key format.</div>
+<br>
+
+<h2>Check Your Page</h2>
+<p>Your Day.js script tag should now be pinned, with an <code>integrity</code> hash and <code>crossorigin="anonymous"</code>, and the timetable should show formatted dates. The dependency checker should find no vulnerabilities after your updates, and the secret scanner should find the Riverpay key in <code>js/booking.js</code> and the password in <code>.env</code>.</p>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>What is a transitive dependency, and why do they increase risk?</li>
+    <li>Why should a dependency be pinned to an exact version?</li>
+    <li>What do <code>^</code> and <code>~</code> mean in <code>package.json</code>, and what does <code>package-lock.json</code> do?</li>
+    <li>What does subresource integrity protect against, and how does the browser use the hash?</li>
+    <li>Why could SRI not protect sites using polyfill.io, and what should those sites have done instead?</li>
+    <li>What is a CVE, and how do tools such as <code>npm audit</code> and Dependabot use them?</li>
+    <li>What is a software bill of materials, and why is it useful when a new vulnerability is announced?</li>
+    <li>What is typosquatting?</li>
+    <li>Why is deleting a leaked secret from the code not enough, and what should be done instead?</li>
+</ul>
+<p>In the next lesson, you will look at how websites are deployed, hosted and administered.</p>

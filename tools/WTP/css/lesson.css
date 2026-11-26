@@ -2036,6 +2036,54 @@ textarea#jsEditor {
 }
 
 /* ===========================
+   Show / Hide Preview
+   =========================== */
+
+/* Collapsed: only the preview's label bar stays, and the editors fill the space */
+.preview-pane.preview-collapsed {
+    flex: 0 0 auto;
+}
+
+/* !important because the pop-out code sets the frame's display inline */
+.preview-pane.preview-collapsed .preview-frame,
+.preview-pane.preview-collapsed .popout-message {
+    display: none !important;
+}
+
+.preview-pane.preview-collapsed .preview-label {
+    border-bottom: none;
+}
+
+/* ===========================
+   Reading Lessons (instructions only)
+   =========================== */
+
+.reading-mode .workspace,
+.reading-mode .instruction-collapse-btn {
+    display: none;
+}
+
+.reading-mode .instruction-panel {
+    width: 100%;
+    max-width: none;
+    border-right: none;
+}
+
+.reading-mode .instruction-panel .instruction-header-bar {
+    cursor: default;
+}
+
+.reading-mode .instruction-header-bar:hover {
+    background: var(--bg-secondary);
+}
+
+/* Keep lines at a comfortable reading length on wide screens */
+.reading-mode .instruction-body {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+/* ===========================
    Sandbox Mode
    =========================== */
 

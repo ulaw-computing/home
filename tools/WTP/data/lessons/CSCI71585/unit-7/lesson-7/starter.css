@@ -1,0 +1,184 @@
+:root {
+    --colour-primary: #00579b;
+    --colour-primary-dark: #003c6c;
+    --colour-background: #f4f7fa;
+    --colour-surface: #ffffff;
+    --colour-text: #222222;
+    --colour-muted: #555555;
+    --space: 16px;
+    --radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Remove the browser's focus outline, because it looks untidy */
+*:focus {
+    outline: none;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--colour-text);
+    background-color: var(--colour-background);
+}
+
+/* Header: stays at the top of the screen while scrolling */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px var(--space);
+    min-height: 90px;
+    padding: var(--space);
+    background-color: var(--colour-primary-dark);
+}
+
+.site-name {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.site-header a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px var(--space);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: var(--space);
+}
+
+h1,
+h2 {
+    color: var(--colour-primary-dark);
+}
+
+/* Rotating notices */
+.notices {
+    padding: 12px var(--space);
+    background-color: #fff3cd;
+    border-left: 6px solid #8a6100;
+    border-radius: var(--radius);
+}
+
+.notice {
+    margin: 0;
+    font-weight: bold;
+}
+
+/* Day filter */
+.day-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: var(--space) 0;
+}
+
+.day-option {
+    padding: 8px var(--space);
+    font: inherit;
+    color: var(--colour-primary-dark);
+    background-color: var(--colour-surface);
+    border: 2px solid var(--colour-primary);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.day-option.selected,
+.day-option[aria-pressed="true"] {
+    color: #ffffff;
+    background-color: var(--colour-primary);
+}
+
+/* Timetable */
+.timetable {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.session {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space);
+    margin-bottom: 12px;
+    padding: 12px var(--space);
+    background-color: var(--colour-surface);
+    border-radius: var(--radius);
+}
+
+.session[hidden] {
+    display: none;
+}
+
+.session div {
+    flex: 1;
+}
+
+.session h2 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.session p {
+    margin: 0;
+    color: var(--colour-muted);
+}
+
+.favourite {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    font: inherit;
+    font-size: 1.5rem;
+    color: #8a6100;
+    background: none;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.button {
+    padding: 8px var(--space);
+    font-weight: bold;
+    color: #ffffff;
+    background-color: var(--colour-primary);
+    border-radius: var(--radius);
+    text-decoration: none;
+}
+
+.site-footer {
+    padding: var(--space);
+    color: #ffffff;
+    background-color: var(--colour-primary-dark);
+}
+
+.site-footer a {
+    color: #ffffff;
+}
+
+/* Write your CSS below */
+

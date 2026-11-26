@@ -49,7 +49,7 @@
       "description": "In this unit, we will explore the principles of user-focused design and accessibility. You'll learn how to create web experiences that are inclusive and meet the needs of all users, regardless of their abilities or disabilities.",
       "week": 7,
       "unlockDate": "2026-12-07",
-      "lessonCount": 5,
+      "lessonCount": 12,
       "technologies": ["HTML", "CSS", "JavaScript"],
       "lessonsFile": "data/lessons/CSCI71585/unit-7/lessons.json"
     },
@@ -59,7 +59,7 @@
       "description": "In this unit, we will explore the principles of web application security, administration, and management. You'll learn how to implement security measures, manage web applications, and ensure the integrity and availability of your web applications.",
       "week": 9,
       "unlockDate": "2027-01-11",
-      "lessonCount": 6,
+      "lessonCount": 12,
       "technologies": ["HTML", "CSS", "JavaScript"],
       "lessonsFile": "data/lessons/CSCI71585/unit-9/lessons.json"
     }

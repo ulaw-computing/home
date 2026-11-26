@@ -1,0 +1,281 @@
+{
+    "unitId": 6,
+    "unitTitle": "Web Application Security, Administration, and Management",
+    "lessons": [
+        {
+            "id": 1,
+            "title": "The Threat Landscape",
+            "description": "What security protects, the language of security, attack surfaces, threat modelling with STRIDE, security principles, the OWASP Top 10 and the law.",
+            "language": "web",
+            "layout": "instructions",
+            "activePanels": [],
+            "instructionFile": "data/lessons/CSCI71585/unit-9/lesson-1/instruction.html",
+            "hints": [
+                "CIA: confidentiality, integrity and availability.",
+                "Authentication checks who someone is; authorisation checks what they are allowed to do.",
+                "STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.",
+                "The most important trust boundary on any website is between the browser and the server.",
+                "Only ever test the security of systems you own or have written permission to test."
+            ]
+        },
+        {
+            "id": 2,
+            "title": "HTTPS and TLS",
+            "description": "How HTTPS protects data in transit, certificates and certificate authorities, mixed content, and building a scanner for insecure resources.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css",
+                "js"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-9/lesson-2/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-9/lesson-2/starter.html",
+                "css": "data/lessons/CSCI71585/unit-9/lesson-2/starter.css",
+                "js": "data/lessons/CSCI71585/unit-9/lesson-2/starter.js"
+            },
+            "hints": [
+                "HTTPS gives confidentiality, integrity and authentication of the server.",
+                "Look for addresses starting http:// in src, href and action attributes.",
+                "document.querySelectorAll(`${tag}[${attribute}]`) finds every element of that tag with that attribute.",
+                "getAttribute returns the address exactly as written in the HTML.",
+                "Scripts and iframes loaded over HTTP are the most dangerous, because they can change the whole page."
+            ]
+        },
+        {
+            "id": 3,
+            "title": "Authentication and Passwords",
+            "description": "Storing passwords safely with salted, slow hashes, password rules that help users, rate limiting, multi-factor authentication and passkeys.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css",
+                "js"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-9/lesson-3/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-9/lesson-3/starter.html",
+                "css": "data/lessons/CSCI71585/unit-9/lesson-3/starter.css",
+                "js": "data/lessons/CSCI71585/unit-9/lesson-3/starter.js"
+            },
+            "hints": [
+                "Never store passwords: store a salted, slow hash of each one.",
+                "crypto.subtle.digest(\"SHA-256\", data) returns a promise, so use await.",
+                "A salt is random, different for every user, and stored alongside the hash.",
+                "PBKDF2 with 600,000 iterations makes each guess slow for attackers.",
+                "NCSC advice: long passphrases, no forced complexity rules, block common passwords and allow pasting.",
+                "Lock or slow down sign-in after several failed attempts."
+            ]
+        },
+        {
+            "id": 4,
+            "title": "Sessions and Cookies",
+            "description": "How sessions keep users signed in, cookie attributes, random session IDs, expiry and sign-out, session fixation, HttpOnly, SameSite and CSRF.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css",
+                "js"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-9/lesson-4/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-9/lesson-4/starter.html",
+                "css": "data/lessons/CSCI71585/unit-9/lesson-4/starter.css",
+                "js": "data/lessons/CSCI71585/unit-9/lesson-4/starter.js"
+            },
+            "hints": [
+                "document.cookie returns every cookie as one string, separated by \"; \".",
+                "Use encodeURIComponent when setting a cookie value, and decodeURIComponent when reading it.",
+                "Max-Age=0 deletes a cookie.",
+                "crypto.randomUUID() gives an unpredictable session ID.",
+                "Signing out must delete the session on the server, not just the cookie.",
+                "JavaScript cannot create HttpOnly cookies: only the server can.",
+                "Delete all demo cookies before you leave the lesson."
+            ]
+        },
+        {
+            "id": 5,
+            "title": "Injection in Depth",
+            "description": "Attacking a real SQL database with injection and UNION queries, then defending it with parameterised queries, generic errors and least privilege.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css",
+                "js"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-9/lesson-5/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-9/lesson-5/starter.html",
+                "css": "data/lessons/CSCI71585/unit-9/lesson-5/starter.css",
+                "js": "data/lessons/CSCI71585/unit-9/lesson-5/starter.js"
+            },
+            "hints": [
+                "Wait for the header to say Database ready before testing.",
+                "A quote mark in the input ends the SQL string early, and -- turns the rest into a comment.",
+                "Write queries with ? placeholders, then call statement.bind([values]).",
+                "statement.step() moves to the next row, and statement.getAsObject() returns it.",
+                "Always call statement.free() when you have finished with a statement.",
+                "For LIKE searches, put the % signs in the bound value, not the SQL.",
+                "If the database breaks, change any line of code to reload the preview."
+            ]
+        },
+        {
+            "id": 6,
+            "title": "Access Control",
+            "description": "Finding and fixing insecure direct object references, client-side-only protection and mass assignment, with deny-by-default permissions.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css",
+                "js"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-9/lesson-6/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-9/lesson-6/starter.html",
+                "css": "data/lessons/CSCI71585/unit-9/lesson-6/starter.css",
+                "js": "data/lessons/CSCI71585/unit-9/lesson-6/starter.js"
+            },
+            "hints": [
+                "The server must check every request, whatever the page shows or hides.",
+                "Check ownership: booking.memberId must match user.id, unless the user is staff.",
+                "Deny by default: refuse any action that is not in the permissions list.",
+                "allowedRoles.includes(user.role) checks whether a role is allowed.",
+                "Only copy fields on an allow-list, such as name and email, from a request.",
+                "Change any line of code to reload the preview and restore the data."
+            ]
+        },
+        {
+            "id": 7,
+            "title": "Security Headers and Configuration",
+            "description": "Security misconfiguration, Content Security Policy, HSTS, clickjacking protection and other security headers, CORS, hardening, and the limits of static hosting.",
+            "language": "web",
+            "layout": "instructions",
+            "activePanels": [],
+            "instructionFile": "data/lessons/CSCI71585/unit-9/lesson-7/instruction.html",
+            "hints": [
+                "A Content Security Policy lists where each type of resource may load from.",
+                "default-src applies to any resource type without its own directive.",
+                "CSPs block inline scripts and onclick attributes: use addEventListener in a JavaScript file.",
+                "frame-ancestors 'none' stops other sites framing your page, preventing clickjacking.",
+                "The MDN HTTP Observatory only reads the headers a site sends to everyone."
+            ]
+        },
+        {
+            "id": 8,
+            "title": "Dependencies and the Software Supply Chain",
+            "description": "Pinning versions, subresource integrity, checking dependencies for known vulnerabilities, and scanning code for secrets.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css",
+                "js"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-9/lesson-8/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-9/lesson-8/starter.html",
+                "css": "data/lessons/CSCI71585/unit-9/lesson-8/starter.css",
+                "js": "data/lessons/CSCI71585/unit-9/lesson-8/starter.js"
+            },
+            "hints": [
+                "A pinned address includes an exact version number, such as 1.11.10.",
+                "SRI needs both the integrity attribute and crossorigin=\"anonymous\".",
+                "crypto.subtle.digest(\"SHA-384\", buffer) hashes a file, and btoa converts it to base64.",
+                "Compare versions number by number, not as text.",
+                "A dependency is vulnerable if its version is lower than the advisory's fixedIn version.",
+                "Object.entries(projectFiles) gives [fileName, content] pairs.",
+                "pattern.test(content) checks whether a regular expression matches."
+            ]
+        },
+        {
+            "id": 9,
+            "title": "Deploying and Administering a Website",
+            "description": "Types of hosting, domain names and DNS, environments, Git workflows and commit messages, deployment, documentation and securing administrative accounts.",
+            "language": "web",
+            "layout": "instructions",
+            "activePanels": [],
+            "instructionFile": "data/lessons/CSCI71585/unit-9/lesson-9/instruction.html",
+            "hints": [
+                "Static hosting has the smallest attack surface, but cannot run server-side code.",
+                "A CNAME record makes one domain name an alias for another.",
+                "Never make changes directly on the live site: test them in another environment first.",
+                "A good commit message summarises what changed and why, in the imperative.",
+                "Every administrative account needs multi-factor authentication."
+            ]
+        },
+        {
+            "id": 10,
+            "title": "Performance and Availability",
+            "description": "Measuring loading with the Performance API, Core Web Vitals, optimising images, lazy loading, caching, CDNs and staying available under heavy traffic and attack.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css",
+                "js"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-9/lesson-10/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-9/lesson-10/starter.html",
+                "css": "data/lessons/CSCI71585/unit-9/lesson-10/starter.css",
+                "js": "data/lessons/CSCI71585/unit-9/lesson-10/starter.js"
+            },
+            "hints": [
+                "performance.getEntriesByType(\"resource\") lists every file the page has loaded.",
+                "Filter entries by initiatorType === \"img\" to find images.",
+                "Use a PerformanceObserver with buffered: true to catch entries from before your code ran.",
+                "Ignore layout shifts where hadRecentInput is true.",
+                "Give every image width and height attributes to stop layout shifts.",
+                "Lazy load images below the fold, but never the main image at the top."
+            ]
+        },
+        {
+            "id": 11,
+            "title": "Monitoring, Backups and the Law",
+            "description": "Logging without secrets, backups, incident response, UK GDPR, breach reporting, PECR, and building a cookie consent banner that follows UK rules.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css",
+                "js"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-9/lesson-11/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-9/lesson-11/starter.html",
+                "css": "data/lessons/CSCI71585/unit-9/lesson-11/starter.css",
+                "js": "data/lessons/CSCI71585/unit-9/lesson-11/starter.js"
+            },
+            "hints": [
+                "Logs need a time, a level, what happened and who was involved, but never passwords or tokens.",
+                "{ ...details } makes a copy of an object, so redacting does not change the original.",
+                "Non-essential scripts must not start until the visitor agrees.",
+                "Rejecting must be as easy as accepting, and checkboxes must start unticked.",
+                "Store the choice with JSON.stringify, and read it back with JSON.parse inside try and catch.",
+                "Cookie settings must let visitors change their choice at any time."
+            ]
+        },
+        {
+            "id": 12,
+            "title": "Security and Maintenance Review",
+            "description": "Auditing a complete application with STRIDE, finding and prioritising its flaws, fixing them, and writing a maintenance plan.",
+            "language": "web",
+            "activePanels": [
+                "html",
+                "css",
+                "js"
+            ],
+            "instructionFile": "data/lessons/CSCI71585/unit-9/lesson-12/instruction.html",
+            "starterCode": {
+                "html": "data/lessons/CSCI71585/unit-9/lesson-12/starter.html",
+                "css": "data/lessons/CSCI71585/unit-9/lesson-12/starter.css",
+                "js": "data/lessons/CSCI71585/unit-9/lesson-12/starter.js"
+            },
+            "hints": [
+                "Wait until the header shows who is signed in before testing.",
+                "Work through the unit's topics in order: HTTPS, passwords, sessions, injection, access control, configuration, dependencies, logging and privacy.",
+                "Several flaws share one root cause: the page, not the server, decides who is signed in.",
+                "The server should find the user from a random session ID, and take their role from the database.",
+                "Use textContent, never innerHTML, for anything a user has written.",
+                "Fix the highest risks first, and test each fix before moving on."
+            ]
+        }
+    ]
+}

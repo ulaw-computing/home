@@ -1,0 +1,144 @@
+<h1>Tutorial</h1> <!--Lesson 7: Security Headers and Configuration-->
+<p>So far, you have fixed flaws in a site's own code. But a site with perfect code can still be insecure if its server is set up badly. Security misconfiguration is A02 in the OWASP Top 10:2025: default passwords left unchanged, debugging switched on, files that should be private left public, or protections that were simply never turned on.</p>
+<p>Many of those protections are <strong>HTTP response headers</strong>: instructions the server sends with every page, telling the browser how to protect it. This lesson explains the most important ones and how to write a Content Security Policy. It is mostly reading, so there is no code editor. Write your answers to the <strong>Try It</strong> activities in your notes.</p>
+<br>
+
+<h2>What Response Headers Are</h2>
+<p>Every HTTP response starts with headers, before the page itself. You have already met two security headers in this unit: <code>Strict-Transport-Security</code> in Lesson 2 and <code>Set-Cookie</code> in Lesson 4. A response might begin like this:</p>
+<pre><code class="language-html">HTTP/2 200
+content-type: text/html; charset=utf-8
+strict-transport-security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin</code></pre>
+<p>Security headers are set in the web server's configuration, or by the application's code. Each one switches on a protection that browsers already have built in, so they are one of the cheapest security improvements there is.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>If your browser has developer tools, open them on this page and go to the <strong>Network</strong> tab. Reload the page, select the first request, and find its <strong>Response Headers</strong>. Note which of the headers in this lesson you can see.</li>
+</ol>
+<br>
+
+<h2>Content Security Policy</h2>
+<p>A <strong>Content Security Policy</strong> (CSP) tells the browser exactly where a page is allowed to load scripts, styles, images and other resources from, and the browser blocks everything else. It is the strongest defence against cross-site scripting after escaping output: even if an attacker manages to inject a <code>&lt;script&gt;</code> tag, the browser refuses to run it.</p>
+<p>A policy is a list of <strong>directives</strong>, separated by semicolons. Each directive names a type of resource and the sources allowed for it:</p>
+<pre><code class="language-html">Content-Security-Policy: default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'</code></pre>
+<p>Reading that policy one directive at a time:</p>
+<ul>
+    <li><code>default-src 'self'</code>: unless another directive says otherwise, only load resources from this site's own origin.</li>
+    <li><code>script-src 'self' https://cdnjs.cloudflare.com</code>: scripts may come from this site and from the cdnjs content delivery network only.</li>
+    <li><code>img-src 'self' data:</code>: images from this site, and images written directly into the page as <code>data:</code> addresses.</li>
+    <li><code>object-src 'none'</code>: no plugins, such as old Flash content, at all.</li>
+    <li><code>base-uri 'self'</code> and <code>form-action 'self'</code>: stop injected code changing the page's base address, or sending forms to another site.</li>
+    <li><code>frame-ancestors 'none'</code>: no other site may show this page inside a frame. You will see why below.</li>
+</ul>
+<p>Other common directives include <code>style-src</code>, <code>font-src</code>, <code>connect-src</code> (which addresses scripts may contact with <code>fetch</code>), <code>frame-src</code> (which sites this page may show in frames) and <code>upgrade-insecure-requests</code> (load any <code>http://</code> resources over HTTPS instead).</p>
+
+<h3>Inline Code</h3>
+<p>By default, a CSP blocks <strong>all</strong> inline JavaScript: <code>&lt;script&gt;</code> elements with code inside them, and attributes such as <code>onclick</code>. That is deliberate, because injected scripts are almost always inline. It is also another reason to keep JavaScript in separate files and use <code>addEventListener</code>, as you have throughout this module.</p>
+<p>The source <code>'unsafe-inline'</code> allows inline code again, but it removes most of the policy's protection, as its name warns. If a page really needs an inline script, a <strong>nonce</strong> is far safer: the server generates a new random value for each response, includes it in the policy, as <code>script-src 'nonce-4f9a2c71b8'</code>, and adds it to the trusted script, as <code>&lt;script nonce="4f9a2c71b8"&gt;</code>. An attacker's injected script cannot know the nonce, so it is blocked.</p>
+
+<h3>Introducing a Policy Safely</h3>
+<p>A policy that is too strict breaks the site. The header <code>Content-Security-Policy-Report-Only</code> applies the same rules without blocking anything: the browser only reports what <em>would</em> have been blocked. Teams usually run a report-only policy for a while, fix whatever it reports, and then switch to the real header.</p>
+<div class="info-box"><strong>ℹ️ Info:</strong> A CSP can also be set in the page itself, with <code>&lt;meta http-equiv="Content-Security-Policy" content="default-src 'self'"&gt;</code> in the <code>&lt;head&gt;</code>. This is useful on hosts that do not let you set headers, but some directives, including <code>frame-ancestors</code>, are ignored in a meta tag, and report-only mode is not available.</div>
+
+<h3>Try It</h3>
+<ol>
+    <li>The leisure centre's timetable page loads its own CSS, JavaScript and images, the sql.js library from <code>https://cdnjs.cloudflare.com</code>, and fonts from <code>https://fonts.gstatic.com</code>, with their stylesheet from <code>https://fonts.googleapis.com</code>. Its JavaScript uses <code>fetch</code> to read <code>https://api.riverside-leisure.example</code>. It must not be shown in frames on other sites. Write a CSP for it.</li>
+    <li>A developer adds <code>&lt;button onclick="book()"&gt;</code> to the page. What happens under your policy, and how should they fix it?</li>
+</ol>
+<details>
+    <summary>Reveal an example answer</summary>
+    <pre><code class="language-html">Content-Security-Policy: default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.riverside-leisure.example; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'</code></pre>
+    <p>Did you spot the catch? sql.js also downloads a WebAssembly file from cdnjs with <code>fetch</code>, so cdnjs is needed in <code>connect-src</code> too, and running WebAssembly needs <code>'wasm-unsafe-eval'</code> in <code>script-src</code>. Details like this are easy to miss, which is exactly what a report-only policy reveals before anything breaks.</p>
+    <p>The <code>onclick</code> attribute is inline JavaScript, so the browser blocks it and the button does nothing. The fix is to remove the attribute and add the listener in the JavaScript file with <code>addEventListener</code>, not to add <code>'unsafe-inline'</code>.</p>
+</details>
+<br>
+
+<h2>Other Important Headers</h2>
+
+<h3>Strict-Transport-Security</h3>
+<p>You met HSTS in Lesson 2: once a browser has seen this header, it uses HTTPS for the site automatically for as long as <code>max-age</code> says, in seconds, closing the gap before an HTTP to HTTPS redirect:</p>
+<pre><code class="language-html">Strict-Transport-Security: max-age=31536000; includeSubDomains</code></pre>
+<p>HSTS is hard to undo: browsers that have seen it will refuse plain HTTP until <code>max-age</code> runs out. So a site must be sure that it, and with <code>includeSubDomains</code> every one of its subdomains, works over HTTPS before using it. Many sites start with a short <code>max-age</code>, such as a day, and increase it once they are confident.</p>
+
+<h3>Stopping Clickjacking</h3>
+<p>In <strong>clickjacking</strong>, an attacker's page shows the real site in an invisible frame, positioned over a harmless-looking button. The user thinks they are clicking "Play video", but actually click the real site's "Delete my account" button, while signed in. The CSP directive <code>frame-ancestors 'none'</code> prevents this, or <code>frame-ancestors 'self'</code> to allow only the site's own pages. Older sites use the header <code>X-Frame-Options: DENY</code>, which does the same job.</p>
+
+<h3>X-Content-Type-Options</h3>
+<p>Some browsers used to guess a file's type from its contents, called <strong>MIME sniffing</strong>, so a file uploaded as an image could be run as a script. <code>X-Content-Type-Options: nosniff</code> tells the browser to trust the <code>Content-Type</code> header instead.</p>
+
+<h3>Referrer-Policy</h3>
+<p>When a user follows a link, the browser normally tells the next site which page they came from. If addresses contain private information, such as <code>/reset-password?token=…</code> or a search for a medical service, that leaks to other sites. <code>Referrer-Policy: strict-origin-when-cross-origin</code>, the default in modern browsers, sends only the site's name to other sites, and <code>no-referrer</code> sends nothing at all.</p>
+
+<h3>Permissions-Policy</h3>
+<p><code>Permissions-Policy</code> switches off browser features a site does not use, so that injected code or embedded content cannot use them either:</p>
+<pre><code class="language-html">Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()</code></pre>
+
+<h3>Headers to Remove</h3>
+<p>Headers such as <code>Server: Apache/2.4.29 (Ubuntu)</code> or <code>X-Powered-By: PHP/7.2.24</code> tell attackers exactly which software and version a site uses, so they can look up its known vulnerabilities. Servers should be configured not to send version details.</p>
+<div class="warning-box"><strong>⚠️ Warning:</strong> Some older guides recommend <code>X-XSS-Protection</code>. Modern browsers have removed the feature it controlled, which itself caused security problems, so do not add it. Use a Content Security Policy instead.</div>
+
+<h3>Try It</h3>
+<ol>
+    <li>Visit the <a href="https://developer.mozilla.org/en-US/observatory" target="_blank" rel="noopener">MDN HTTP Observatory</a>, which checks a site's security headers and grades them. Scan <code>www.gov.uk</code>, and note its grade and which headers it sends.</li>
+    <li>Scan one other well-known UK website of your choice, such as a bank, a news site or a retailer. Compare the results with GOV.UK. Which headers is it missing, and what risk does each missing header leave?</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> The Observatory only reads the headers a site sends to every visitor, in the same way a browser does, so it is fine to use on any public site. It does not attack or test the site in any other way.</div>
+<br>
+
+<h2>Cross-Origin Resource Sharing</h2>
+<p>Browsers follow the <strong>same-origin policy</strong>: a page's JavaScript can send requests to other sites, but cannot read their responses, unless the other site allows it. That stops a malicious page reading your email or bank balance from another tab. <strong>Cross-origin resource sharing</strong> (CORS) is how an API gives that permission, with headers such as:</p>
+<pre><code class="language-html">Access-Control-Allow-Origin: https://www.riverside-leisure.example</code></pre>
+<p>CORS is a common source of misconfiguration. A server that allows <code>*</code>, meaning any site, is fine for public data, such as a timetable. But a server that copies whatever origin the request came from into this header, while also allowing cookies, lets any website read its users' private data.</p>
+<br>
+
+<h2>Other Misconfigurations</h2>
+<p>Headers are only part of a server's configuration. Common misconfigurations found in real breaches include:</p>
+<ul>
+    <li><strong>Default accounts and passwords</strong> left on admin panels, databases and routers.</li>
+    <li><strong>Debug mode</strong> left on in production, showing detailed errors and sometimes letting visitors run code.</li>
+    <li><strong>Directory listing</strong> switched on, so visiting a folder's address lists every file in it.</li>
+    <li><strong>Sensitive files published</strong> by mistake, such as backups, <code>.env</code> files containing passwords, or a whole <code>.git</code> folder containing the site's history.</li>
+    <li><strong>Cloud storage</strong>, such as file buckets, set to public when it should be private.</li>
+    <li><strong>Unneeded features</strong>, sample pages and services left running, each adding to the attack surface.</li>
+</ul>
+<p>The defence is <strong>hardening</strong>: starting from a minimal, secure configuration, switching on only what is needed, and using the same automated configuration for development, testing and production, so that settings are checked rather than remembered.</p>
+<br>
+
+<h2>Headers on GitHub Pages</h2>
+<p>Static hosts such as GitHub Pages serve files for you, so you cannot change their server configuration or add your own headers. GitHub Pages handles HTTPS for you, but for other protections a site there is limited to what the page itself can do:</p>
+<ul>
+    <li>A CSP in a <code>&lt;meta&gt;</code> tag, without <code>frame-ancestors</code> or reporting.</li>
+    <li>A referrer policy, with <code>&lt;meta name="referrer" content="strict-origin-when-cross-origin"&gt;</code>, or a <code>referrerpolicy</code> attribute on individual links.</li>
+    <li>Careful code: no inline scripts, pinned libraries (Lesson 8), and no secrets in any file, as every file in the repository is public.</li>
+</ul>
+<p>Sites that need full control put a content delivery network in front of the host, which can add headers, or use hosting that allows a configuration file. You will compare hosting options in Lesson 9.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Write a <code>&lt;meta&gt;</code> Content Security Policy for a GitHub Pages portfolio that loads only its own files, plus scripts from <code>https://cdnjs.cloudflare.com</code>. Which protections from this lesson would the portfolio still be missing?</li>
+</ol>
+<details>
+    <summary>Reveal an example answer</summary>
+    <pre><code class="language-html">&lt;meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'"&gt;</code></pre>
+    <p>It would still be missing clickjacking protection, as <code>frame-ancestors</code> does not work in a meta tag, along with <code>X-Content-Type-Options</code>, <code>Permissions-Policy</code> and CSP reporting, which all need real headers.</p>
+</details>
+<br>
+
+<h2>Check Your Understanding</h2>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>What is security misconfiguration? Give three examples.</li>
+    <li>How does a Content Security Policy limit the damage of cross-site scripting?</li>
+    <li>What do <code>default-src</code>, <code>script-src</code> and <code>frame-ancestors</code> each control?</li>
+    <li>Why does a CSP block inline scripts, and why are nonces safer than <code>'unsafe-inline'</code>?</li>
+    <li>How can a team introduce a CSP without breaking their site?</li>
+    <li>What problem does HSTS solve that an HTTP to HTTPS redirect cannot?</li>
+    <li>What is clickjacking, and which header prevents it?</li>
+    <li>What do <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code> and <code>Permissions-Policy</code> each do?</li>
+    <li>Why should servers not reveal their software versions?</li>
+    <li>What is the same-origin policy, and how can a CORS misconfiguration undermine it?</li>
+    <li>What can, and cannot, be done about security headers on GitHub Pages?</li>
+</ul>
+<p>In the next lesson, you will look at the risks of using other people's code, and how to manage them.</p>

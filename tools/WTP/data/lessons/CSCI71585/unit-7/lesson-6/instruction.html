@@ -1,0 +1,242 @@
+<h1>Tutorial</h1> <!--Lesson 6: Perceivable-->
+<p>In the last lesson, you met the four WCAG principles. This lesson covers the first: content must be <strong>perceivable</strong>. Users must be able to sense everything on the page, whether they see it, hear it, or have it read aloud or shown in braille. That means text alternatives for images, captions for video, structure that does not depend on the visual layout, and colours and layouts that everyone can read.</p>
+<p>The starter code contains the leisure centre's Facilities page, which has perceivability problems throughout. Below it is a <strong>contrast checker</strong>, a small developer tool that you will program in JavaScript. Whenever you see a <strong>Try It</strong> section, make that change in the editor before moving on.</p>
+<br>
+
+<h2>Text Alternatives</h2>
+<p>WCAG's first success criterion, <strong>1.1.1 Non-text Content</strong> (level A), says that anything that is not text, such as an image, icon or chart, must have a text alternative that serves the same purpose. A screen reader cannot describe a picture, so it reads the text alternative instead. Text alternatives are also shown if an image fails to load, and they help search engines.</p>
+<p>The right alternative depends on what the image is for. Ask: <em>if I replaced this image with text, what would I write?</em></p>
+<br>
+
+<h3>Informative Images</h3>
+<p>An image that adds information needs <code>alt</code> text that gives the same information, briefly:</p>
+<ul>
+    <li>Describe what matters in this context, not every detail. A photo of the pool on a Facilities page might be <em>"The main pool, with six lanes marked out"</em>.</li>
+    <li>Do not start with "Image of" or "Picture of". Screen readers already say it is an image.</li>
+    <li>Never use a file name, such as <em>IMG_2041.jpg</em>. It tells the user nothing.</li>
+    <li>Keep it short, usually a sentence at most. If it needs more, it is a complex image (see below).</li>
+</ul>
+<p>If the <code>alt</code> attribute is <strong>missing</strong> altogether, many screen readers read out the file name, or say "unlabelled image". Every <code>&lt;img&gt;</code> must have an <code>alt</code> attribute.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Change the pool image's alt text from the file name to a short, useful description.</li>
+    <li>The gym image has no <code>alt</code> attribute at all. Add one that describes the fitness suite.</li>
+</ol>
+<br>
+
+<h3>Decorative Images</h3>
+<p>Some images add nothing but decoration, such as the blue wave dividers. Their alt text should be <strong>empty</strong>: <code>alt=""</code>. An empty <code>alt</code> tells screen readers to skip the image completely. The current text, <em>"Decorative blue wave divider image"</em>, makes screen reader users listen to something useless, twice.</p>
+<p>Decorative images can also be added with CSS, as a <code>background-image</code>, which keeps them out of the HTML entirely.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Give both wave dividers an empty <code>alt</code> attribute.</li>
+</ol>
+<br>
+
+<h3>Functional Images and Icons</h3>
+<p>When an image or icon is the only content of a link or button, its text alternative must describe what the link or button <strong>does</strong>, because that becomes its accessible name. The header has two such controls: a phone emoji link, which a screen reader might announce as <em>"link, telephone receiver"</em>, and a search button containing only an SVG icon, which has no name at all.</p>
+<p>There are two common fixes:</p>
+<ul>
+    <li><strong>Visually hidden text:</strong> text inside the control, hidden on screen with CSS but still read by screen readers. This is the most reliable method.</li>
+    <li><strong><code>aria-label</code></strong>: an attribute that gives the element a name directly.</li>
+</ul>
+<p>In both cases, hide the icon itself from assistive technology with <code>aria-hidden="true"</code>, so that it is not announced as well. This <code>.visually-hidden</code> class is a well-known pattern: it shrinks the text to a single pixel and clips it, rather than using <code>display: none</code>, which would hide it from screen readers too:</p>
+<pre><code class="language-css">.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}</code></pre>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add the <code>.visually-hidden</code> rule to the CSS tab, below the comment.</li>
+    <li>Change the phone link so that the emoji is hidden from assistive technology, and the link has a visually hidden name:
+<pre><code class="language-html">&lt;a href="tel:01134960000" class="icon-link"&gt;
+    &lt;span aria-hidden="true"&gt;📞&lt;/span&gt;
+    &lt;span class="visually-hidden"&gt;Call us on 0113 496 0000&lt;/span&gt;
+&lt;/a&gt;</code></pre>
+    </li>
+    <li>Give the search button <code>aria-label="Search"</code>, and add <code>aria-hidden="true"</code> to its <code>&lt;svg&gt;</code>.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> Icon-only controls are a common source of confusion for sighted users too, as not everyone recognises every icon. A short visible label next to an icon, such as <em>Search</em>, is often the best design of all, and needs no hidden text.</div>
+<br>
+
+<h3>Complex Images</h3>
+<p>Charts, diagrams and maps contain too much information for a short <code>alt</code> attribute. They need two text alternatives: a short <code>alt</code> that says what the image is, and a full alternative nearby, on the page, that everyone can use. For a chart, the full alternative is usually a summary of what it shows, plus the data itself in a table.</p>
+<p>The <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code> elements group an image with its caption:</p>
+<pre><code class="language-html">&lt;figure&gt;
+    &lt;img src="images/unit-7/visits-chart.svg" alt="Bar chart of average pool visits by day. The data is in the table below." width="420" height="260"&gt;
+    &lt;figcaption&gt;Saturday is the busiest day, with about 265 visits, and Friday the quietest, with about 95.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+
+<h3>Try It</h3>
+<ol>
+    <li>Replace the chart image with the figure above.</li>
+    <li>Below the figure, add a table of the data, with a <code>&lt;caption&gt;</code> of <em>Average pool visits by day</em>, a header row, and one row per day: Monday 145, Tuesday 125, Wednesday 135, Thursday 115, Friday 95, Saturday 265, Sunday 215. Use <code>&lt;th scope="col"&gt;</code> for the headings, as you learned in HTML lesson 7.</li>
+</ol>
+<br>
+
+<h2>Video and Audio</h2>
+<p>Guideline 1.2 covers <strong>time-based media</strong>. The virtual tour is not ready yet, but when it is, it will need:</p>
+<ul>
+    <li><strong>Captions</strong> (1.2.2, level A): the dialogue and important sounds as text, timed to the video, for deaf and hard of hearing users. Automatically generated captions are a starting point, but they make mistakes and must be checked.</li>
+    <li><strong>Audio description</strong> (1.2.5, level AA): a narration of important things that are only shown, not said, for blind users. If Sam points at the pool hoist without naming it, a blind user misses it.</li>
+    <li>A <strong>transcript</strong>: all the speech and visual information as text. It helps deaf-blind users, who may read it in braille, and anyone who prefers reading to watching.</li>
+</ul>
+<p>HTML adds captions to a video with a <code>&lt;track&gt;</code> element, pointing to a WebVTT caption file:</p>
+<pre><code class="language-html">&lt;video controls width="640"&gt;
+    &lt;source src="media/tour.mp4" type="video/mp4"&gt;
+    &lt;track kind="captions" src="media/tour.vtt" srclang="en" label="English" default&gt;
+&lt;/video&gt;
+&lt;p&gt;&lt;a href="tour-transcript.html"&gt;Read the transcript of the virtual tour&lt;/a&gt;&lt;/p&gt;</code></pre>
+<p>Video must also never autoplay with sound, and must have controls, so that users can pause it.</p>
+<br>
+
+<h2>Adaptable Content</h2>
+<p>Guideline 1.3 says that content must keep its meaning when it is presented differently, such as read aloud, or shown with a user's own styles. Much of this comes from the semantic HTML you have used throughout this module: real headings, lists, tables and labels. One criterion catches many sites out, though: <strong>1.3.3 Sensory Characteristics</strong> (level A). Instructions must not rely only on shape, position, size or sound.</p>
+<p>The note at the top of the page says <em>"use the round button at the top right"</em>. A screen reader user cannot see the shape or position, and on a phone the layout may put the button somewhere else.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Rewrite the note so that it names the button, for example: <em>To search the site, use the Search button at the top of the page.</em></li>
+</ol>
+<br>
+
+<h2>Colour</h2>
+<p><strong>1.4.1 Use of Colour</strong> (level A) says colour must not be the only way information is shown. Around one in twelve men and one in two hundred women have some form of colour vision deficiency, and screen readers do not announce colours at all. The open and closed status on the facilities is shown only by a green or red dot.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add text to each status, after the dot: <em>Open now</em> for the pool, and <em>Closed for maintenance until 2pm</em> for the fitness suite. The dots can stay, as a visual extra.</li>
+    <li>Add <code>aria-hidden="true"</code> to the dots, as the text now gives the same information.</li>
+</ol>
+<br>
+
+<h2>Contrast</h2>
+<p>Text must stand out clearly from its background. WCAG measures this as a <strong>contrast ratio</strong>, from 1:1 (no contrast, such as white on white) to 21:1 (black on white):</p>
+<ul>
+    <li><strong>1.4.3 Contrast (Minimum)</strong>, level AA: at least <strong>4.5:1</strong> for normal text, and <strong>3:1</strong> for large text, which is at least 24 pixels, or about 19 pixels if bold.</li>
+    <li><strong>1.4.11 Non-text Contrast</strong>, level AA: at least <strong>3:1</strong> for the parts of controls that users need to see, such as input borders and focus outlines, and for graphics that carry meaning, such as icons and chart bars.</li>
+    <li><strong>1.4.6 Contrast (Enhanced)</strong>, level AAA: 7:1 for normal text, and 4.5:1 for large text.</li>
+</ul>
+<br>
+
+<h3>Calculating the Ratio</h3>
+<p>The ratio compares the <strong>relative luminance</strong> of the two colours: how bright each looks to the human eye, from 0 for black to 1 for white. Calculating it takes three steps:</p>
+<ol>
+    <li>Split the colour into red, green and blue values from 0 to 255, and divide each by 255, giving a number from 0 to 1.</li>
+    <li>Convert each to a linear value. Screens store colours on a curve, so a value of 0.5 is not half as bright as 1. The WCAG formula undoes the curve: if the value is 0.04045 or less, divide it by 12.92; otherwise, add 0.055, divide by 1.055, and raise the result to the power of 2.4.</li>
+    <li>Combine the three, weighted by how sensitive the eye is to each colour. The eye is far more sensitive to green than blue: <code>0.2126 × red + 0.7152 × green + 0.0722 × blue</code>.</li>
+</ol>
+<p>The contrast ratio is then <code>(lighter + 0.05) / (darker + 0.05)</code>, where <em>lighter</em> and <em>darker</em> are the two luminances. In JavaScript:</p>
+<pre><code class="language-javascript">// "#00579b" → [0, 87, 155]
+function hexToRgb(hex) {
+    const value = hex.replace("#", "");
+    return [
+        parseInt(value.slice(0, 2), 16),
+        parseInt(value.slice(2, 4), 16),
+        parseInt(value.slice(4, 6), 16)
+    ];
+}
+
+// Converts one channel, from 0 to 255, to a linear value from 0 to 1
+function linear(channel) {
+    const value = channel / 255;
+    return value &lt;= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+}
+
+function luminance(hex) {
+    const [red, green, blue] = hexToRgb(hex);
+    return 0.2126 * linear(red) + 0.7152 * linear(green) + 0.0722 * linear(blue);
+}
+
+function contrastRatio(hexA, hexB) {
+    const lighter = Math.max(luminance(hexA), luminance(hexB));
+    const darker = Math.min(luminance(hexA), luminance(hexB));
+    return (lighter + 0.05) / (darker + 0.05);
+}</code></pre>
+<p><code>parseInt(text, 16)</code> reads a number written in <strong>hexadecimal</strong>, base 16, which is how colours are written in CSS: <code>"9b"</code> is 155. <code>**</code> is the power operator, and <code>const [red, green, blue] = ...</code> unpacks the three items of the array into three variables.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>In the JS tab, add the four functions above.</li>
+    <li>Write a function called <code>checkContrast()</code> that reads the two inputs, sets the sample paragraph's <code>color</code> and <code>background-color</code> to them, calculates the ratio, and displays it in the result, rounded to two decimal places with <code>toFixed(2)</code>, along with whether it passes for normal text (4.5) and for large text (3). For example: <em>Contrast ratio 2.32:1. Normal text: fails. Large text: fails.</em></li>
+    <li>Only check the colours if both are complete six-digit hex colours, so that the tool does not show nonsense while you type. This regular expression matches one: <code>/^#[0-9a-f]{6}$/i</code>. Otherwise, show <em>Enter two colours, such as #00579b.</em></li>
+    <li>Call <code>checkContrast()</code> whenever either input changes, using the <code>input</code> event, and once when the page loads.</li>
+    <li>The starting colours are those of the grey notes on the page, <code>#aaaaaa</code> on white. Check that the tool reports <strong>2.32:1</strong>, which fails.</li>
+    <li>Use the tool to find a darker grey that passes, and change the <code>.note</code> colour in the CSS. <code>#555555</code>, the muted grey from earlier lessons, gives 7.46:1.</li>
+    <li>Check two more pairs from the page: the white header text on the dark blue, and the green dot, <code>#2e7d32</code>, against white, which as a meaningful graphic needs at least 3:1.</li>
+</ol>
+<div class="tip-box"><strong>💡 Tip:</strong> Online tools such as WebAIM's Contrast Checker do the same calculation. Writing it yourself shows that there is nothing mysterious about contrast: it is a formula that any design can be checked against before it is built.</div>
+<br>
+
+<h2>Resizing and Reflow</h2>
+<p>Two more criteria in guideline 1.4 protect users who enlarge content:</p>
+<ul>
+    <li><strong>1.4.4 Resize Text</strong> (level AA): text can be enlarged to 200% without losing content or functions.</li>
+    <li><strong>1.4.10 Reflow</strong> (level AA): content works at a width of 320 pixels, which is what a typical laptop screen becomes when zoomed to 400%, without scrolling in two directions.</li>
+</ul>
+<p>The opening times banner breaks reflow. It has a fixed width of 900 pixels, and <code>white-space: nowrap</code> stops its text from wrapping, so on a narrow screen most of it is off the side.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Pop out the preview, and make the window as narrow as it will go. Scroll sideways to see the banner disappear off the edge.</li>
+    <li>Fix the banner: remove the fixed width and <code>white-space: nowrap</code>, so it fits its container and its text wraps.</li>
+    <li>Check again at a narrow width, and that nothing on the page now needs sideways scrolling.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> <strong>1.4.5 Images of Text</strong> (level AA) is closely related: use real text, not pictures of text, as images of text cannot be resized, recoloured or read by screen readers without an alternative. A logo is the main exception.</div>
+<br>
+
+<h2>Check Your Page</h2>
+<p>Your <code>checkContrast</code> function should be similar to this:</p>
+<pre><code class="language-javascript">const hexPattern = /^#[0-9a-f]{6}$/i;
+
+function checkContrast() {
+    const textColour = textColourInput.value.trim();
+    const backgroundColour = backgroundColourInput.value.trim();
+
+    if (!hexPattern.test(textColour) || !hexPattern.test(backgroundColour)) {
+        result.textContent = "Enter two colours, such as #00579b.";
+        return;
+    }
+
+    sample.style.color = textColour;
+    sample.style.backgroundColor = backgroundColour;
+
+    const ratio = contrastRatio(textColour, backgroundColour);
+    const normal = ratio &gt;= 4.5 ? "passes" : "fails";
+    const large = ratio &gt;= 3 ? "passes" : "fails";
+    result.textContent = `Contrast ratio ${ratio.toFixed(2)}:1. Normal text: ${normal}. Large text: ${large}.`;
+}
+
+textColourInput.addEventListener("input", checkContrast);
+backgroundColourInput.addEventListener("input", checkContrast);
+checkContrast();</code></pre>
+<p>Also check that:</p>
+<ul>
+    <li>Every image has a suitable <code>alt</code>: descriptive for the photos, empty for the dividers, and short with a full alternative for the chart.</li>
+    <li>Both header controls have accessible names, and their icons are hidden from assistive technology.</li>
+    <li>The facility status is given in words, not only by colour.</li>
+    <li>The note text passes the contrast check, and names the Search button rather than describing its shape.</li>
+    <li>Nothing scrolls sideways in a narrow preview.</li>
+</ul>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>What is the difference between alt text for an informative, a decorative and a functional image?</li>
+    <li>What happens when an image has no <code>alt</code> attribute at all?</li>
+    <li>How should a complex image, such as a chart, be made accessible?</li>
+    <li>Why does the <code>.visually-hidden</code> class not use <code>display: none</code>?</li>
+    <li>What is the difference between captions, audio description and a transcript?</li>
+    <li>Why can instructions not refer only to a control's shape or position?</li>
+    <li>What contrast ratios does WCAG require for normal text, large text and controls?</li>
+    <li>What does 1.4.10 Reflow require, and how did the opening times banner break it?</li>
+</ul>
+<p>In the next lesson, you will look at the second principle, Operable, and make sure everything on a page works from the keyboard.</p>

@@ -1,0 +1,182 @@
+:root {
+    --colour-primary: #00579b;
+    --colour-primary-dark: #003c6c;
+    --colour-background: #f4f7fa;
+    --colour-surface: #ffffff;
+    --colour-text: #222222;
+    --space: 16px;
+    --radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--colour-text);
+    background-color: var(--colour-background);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #ffb300;
+    outline-offset: 2px;
+}
+
+/* Header */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space);
+    background-color: var(--colour-primary-dark);
+}
+
+.site-name {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.site-name a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-link,
+.icon-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    font-size: 1.25rem;
+    color: #ffffff;
+    background-color: var(--colour-primary);
+    border: none;
+    border-radius: 50%;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: var(--space);
+}
+
+h1,
+h2 {
+    color: var(--colour-primary-dark);
+}
+
+.note {
+    color: #aaaaaa;
+}
+
+/* Facilities */
+.facility {
+    margin-bottom: var(--space);
+    padding: var(--space) calc(var(--space) * 1.5);
+    background-color: var(--colour-surface);
+    border-radius: var(--radius);
+}
+
+.facility img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+}
+
+.divider {
+    display: block;
+    width: 100%;
+    height: 24px;
+    margin: var(--space) 0;
+}
+
+/* Open or closed: a coloured dot */
+.dot {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+.dot-open {
+    background-color: #2e7d32;
+}
+
+.dot-closed {
+    background-color: #c62828;
+}
+
+/* Opening times banner */
+.opening-banner {
+    width: 900px;
+    padding: var(--space);
+    color: #ffffff;
+    background-color: var(--colour-primary);
+    border-radius: var(--radius);
+    white-space: nowrap;
+}
+
+.opening-banner p {
+    margin: 0;
+}
+
+/* Developer tool: not part of the leisure centre's page */
+.dev-tool {
+    max-width: 760px;
+    margin: calc(var(--space) * 2) auto;
+    padding: var(--space);
+    background-color: #263238;
+    color: #ffffff;
+    border-radius: var(--radius);
+}
+
+.dev-tool h2 {
+    margin-top: 0;
+    color: #ffffff;
+}
+
+.dev-tool-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space);
+}
+
+.dev-tool label {
+    display: block;
+    font-weight: bold;
+}
+
+.dev-tool input {
+    padding: 6px;
+    font: inherit;
+    font-family: "Courier New", monospace;
+}
+
+.dev-tool-sample {
+    padding: var(--space);
+    font-size: 1.25rem;
+    border-radius: var(--radius);
+}
+
+.dev-tool-result {
+    font-weight: bold;
+}
+
+/* Write your CSS below */
+

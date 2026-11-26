@@ -1,0 +1,131 @@
+<h1>Tutorial</h1> <!--Lesson 6: Access Control-->
+<p>Broken access control is A01 in the OWASP Top 10:2025: the most common serious flaw found in web applications. <strong>Authentication</strong>, which you worked on in Lessons 3 and 4, checks <em>who</em> a user is. <strong>Authorisation</strong>, or access control, checks <em>what they are allowed to do</em>. A site can have perfect passwords and sessions, and still let any member read everyone else's details.</p>
+<p>In this lesson, the leisure centre's members' area has three access control flaws. You will exploit each one with the <strong>Request Sender</strong>, then fix it on the server. Whenever you see a <strong>Try It</strong> section, make that change in the editor before moving on.</p>
+<br>
+
+<h2>Why the Server Must Decide</h2>
+<p>The page and the server are separate. The page decides what to <em>show</em>: which buttons, links and panels appear. The server decides what is actually <em>allowed</em>. Anyone can send their own requests straight to the server, using the browser's developer tools or a tool such as curl, so hiding a button prevents nothing. Every request must be checked by the server, every time.</p>
+<p>In this lesson, the server is the top section of the JS tab. Every request goes through <code>handleRequest(action, data)</code>, which finds the signed-in user and runs the matching function in the <code>actions</code> object.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Use <strong>Signed in as</strong> to switch between Amara, Tom and Priya. Notice that only Priya, who is staff, sees the <strong>Staff: Members</strong> panel.</li>
+    <li>As Amara, view booking 101 and then 103. Both are hers.</li>
+</ol>
+<br>
+
+<h2>Flaw 1: Viewing Other People's Data</h2>
+<p>Booking numbers are simply counted upwards. As Amara, view booking <code>102</code>. It is Tom's, including his emergency contact's phone number, and the server returns it without question.</p>
+<p>This is called an <strong>insecure direct object reference</strong> (IDOR): the server uses an ID from the request, without checking that the user is allowed to access that object. Attackers simply change the number in an address, such as <code>/bookings/102</code>, or in a request. It is a form of <strong>horizontal privilege escalation</strong>: gaining access to another user at the same level. Real IDOR flaws have exposed millions of records, because a script can try every number in a few minutes.</p>
+<p>Making IDs random and hard to guess helps, but does not fix the flaw: IDs leak, in shared links, emails and logs. The server must check ownership.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Change <code>viewBooking</code> so that it only returns a booking that belongs to the user, or to anyone if the user is staff:
+<pre><code class="language-javascript">viewBooking(user, data) {
+    const booking = bookings.find((item) =&gt; item.id === Number(data.bookingId));
+    if (!booking || (booking.memberId !== user.id &amp;&amp; user.role !== "staff")) {
+        return { error: "Booking not found" };
+    }
+    return booking;
+},</code></pre>
+    </li>
+    <li>As Amara, check that booking 102 is now refused, but 101 still works. As Priya, check that staff can view any booking.</li>
+</ol>
+<div class="tip-box"><strong>💡 Tip:</strong> The fix returns the same message whether the booking does not exist or belongs to someone else. A message such as "You cannot view this booking" would confirm to an attacker that booking 102 exists.</div>
+<br>
+
+<h2>Flaw 2: Hidden Is Not Protected</h2>
+<p>Only staff see the delete buttons. But the server's <code>deleteMember</code> function never checks the user's role: the only protection is that the page does not show the buttons to members.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Sign in as Tom. In the Request Sender, set the action to <code>listMembers</code> and the data to <code>{}</code>, and send it. Tom receives every member's details.</li>
+    <li>Now set the action to <code>deleteMember</code>, with the data <code>{ "memberId": 1 }</code>. Tom, an ordinary member, has deleted Amara's account.</li>
+    <li>Change any line of your code so that the preview reloads, which restores the data.</li>
+</ol>
+<p>Gaining abilities that belong to a more powerful role is called <strong>vertical privilege escalation</strong>. Adding a role check to each staff action would fix this, but it is easy to forget one when a new action is added. A safer design is <strong>deny by default</strong>: list exactly which roles may use each action, and refuse anything not on the list, including any action someone forgets to list.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add a permissions list to the server section, above <code>handleRequest</code>:
+<pre><code class="language-javascript">// Which roles may use each action. Anything not listed is refused.
+const permissions = {
+    listMyBookings: ["member", "staff"],
+    viewBooking: ["member", "staff"],
+    updateProfile: ["member", "staff"],
+    listMembers: ["staff"],
+    deleteMember: ["staff"]
+};</code></pre>
+    </li>
+    <li>In <code>handleRequest</code>, after checking the user is signed in, refuse the request unless the action is in <code>permissions</code> and its list includes the user's role:
+<pre><code class="language-javascript">const allowedRoles = permissions[action];
+if (!allowedRoles || !allowedRoles.includes(user.role)) {
+    return { error: "You do not have permission to do that." };
+}</code></pre>
+    </li>
+    <li>Repeat both of Tom's requests, and check they are refused. Then check that Priya can still list and delete members.</li>
+</ol>
+<br>
+
+<h2>Flaw 3: Mass Assignment</h2>
+<p>The profile form only sends the user's name. But <code>updateProfile</code> copies <em>every</em> property in the request onto the user, with <code>Object.assign</code>, and an attacker can send properties the form never had.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Sign in as Amara. In the Request Sender, set the action to <code>updateProfile</code> and send:
+<pre><code class="language-javascript">{ "name": "Amara Okafor", "role": "staff" }</code></pre>
+    The header now says Amara is staff, the staff panel appears, and your new permissions list lets her through, because it trusts the role.</li>
+    <li>Change any line of your code so that the preview reloads, which restores the data.</li>
+</ol>
+<p>This is called <strong>mass assignment</strong>. Frameworks that automatically copy request data into database records have caused real breaches this way, including a 2012 flaw on GitHub that let a security researcher add a commit to the Ruby on Rails project without permission. The fix is an <strong>allow-list</strong> of the fields users may change.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Rewrite <code>updateProfile</code> so that it only copies the <code>name</code> and <code>email</code> fields, and only when they are strings:
+<pre><code class="language-javascript">updateProfile(user, data) {
+    const editableFields = ["name", "email"];
+    editableFields.forEach((field) =&gt; {
+        if (typeof data[field] === "string") {
+            user[field] = data[field];
+        }
+    });
+    return { message: "Profile updated", user: user };
+},</code></pre>
+    </li>
+    <li>Repeat the attack, and check that Amara's role stays <code>member</code>, while changing her name still works.</li>
+</ol>
+<br>
+
+<h2>Access Control Principles</h2>
+<ul>
+    <li><strong>Enforce on the server, for every request.</strong> The page's buttons and menus are only for convenience.</li>
+    <li><strong>Deny by default.</strong> Access is refused unless a rule specifically allows it.</li>
+    <li><strong>Least privilege.</strong> Give each user, and each staff role, only the access they need. Not every member of staff needs to delete accounts.</li>
+    <li><strong>Check ownership</strong> as well as role, whenever a request names a specific record.</li>
+    <li><strong>Never trust values from the request</strong> for things the server should decide, such as roles, prices or user IDs. Take the user from the session, not from the request.</li>
+    <li><strong>Keep the rules in one place</strong>, as your permissions list does, so they are easy to review and test.</li>
+    <li><strong>Log refused requests</strong>. Many refusals from one account can show that someone is probing for weaknesses. You will add logging in Lesson 11.</li>
+</ul>
+<p>Giving permissions to roles, rather than to individual users, is called <strong>role-based access control</strong> (RBAC), and is how most websites and organisations manage access.</p>
+<br>
+
+<h2>Check Your Page</h2>
+<p>Test every combination of user and action. In particular, check that:</p>
+<ul>
+    <li>Members can only view their own bookings, but staff can view any booking.</li>
+    <li>Members cannot list or delete members, even with the Request Sender.</li>
+    <li>Nobody can change their own role, but everyone can change their name.</li>
+    <li>An action that is not in the permissions list, such as <code>deleteEverything</code> typed into the Request Sender, is refused.</li>
+</ul>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>What is the difference between authentication and authorisation?</li>
+    <li>Why is hiding a button or link not a form of access control?</li>
+    <li>What is an insecure direct object reference, and why do random IDs not fix it?</li>
+    <li>What is the difference between horizontal and vertical privilege escalation?</li>
+    <li>What does deny by default mean, and why is it safer than adding checks to each action?</li>
+    <li>What is mass assignment, and how does an allow-list prevent it?</li>
+    <li>Why should the server never trust a role or user ID sent in a request?</li>
+</ul>
+<p>In the next lesson, you will look at the HTTP headers that tell browsers how to protect a site.</p>

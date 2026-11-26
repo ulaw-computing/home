@@ -1,0 +1,205 @@
+<h1>Tutorial</h1> <!--Lesson 1: User-Centred Design-->
+<p>In the units so far, you have learned how to build web pages: HTML for structure, CSS for presentation, and JavaScript for behaviour. This unit is about who those pages are <strong>for</strong>. You will learn how to design around the people who use a website, how to turn a wireframe into a finished design, how to make pages easy to use, and how to make them accessible to everyone, including disabled people.</p>
+<p>This first lesson introduces <strong>user-centred design</strong>: finding out who your users are and what they need, and using that to decide what goes on a page and in what order. The starter code contains the home page of a leisure centre. It is built correctly, but it was designed around what the centre wanted to say, rather than what its visitors came to do. You will meet two of its users, and redesign the page around them. Whenever you see a <strong>Try It</strong> section, make that change in the editor before moving on.</p>
+<br>
+
+<h2>What Is User-Centred Design?</h2>
+<p><strong>User-centred design</strong> (UCD) is an approach to design that starts with the people who will use a product, and keeps them involved throughout. Rather than deciding what a website should contain and then hoping it suits its visitors, you find out what its visitors need first, and design to meet those needs.</p>
+<p>The international standard for this approach, ISO 9241-210, describes it as a cycle of four activities:</p>
+<ol>
+    <li><strong>Understand the context of use:</strong> who the users are, what they are trying to do, and where and how they will use the site, such as on a phone on a busy bus.</li>
+    <li><strong>Specify the user requirements:</strong> what the site must let those users do.</li>
+    <li><strong>Produce design solutions:</strong> sketches, wireframes, designs and working pages that meet those requirements.</li>
+    <li><strong>Evaluate the designs:</strong> test them with real users, to check that they really do meet their needs.</li>
+</ol>
+<p>Evaluation almost always reveals something to improve, so the cycle repeats: you learn more about the users, refine the requirements, and improve the design. This is called <strong>iterative</strong> design.</p>
+<p>The cycle is worth following because problems are far cheaper to fix early. Changing a sketch takes minutes. Changing a finished site that real users have already found confusing takes days, and loses those users in the meantime.</p>
+<br>
+
+<h3>You Are Not Your User</h3>
+<p>The biggest risk in design is assuming that users think like you. As the developer of a site, you know where everything is, you know what every word means, and you probably use a large screen, a fast connection and a mouse. Many of your users will have none of these. They may be in a hurry, on a small phone, new to the subject, using a screen reader, or simply not interested in the things you find interesting.</p>
+<p>User-centred design replaces assumptions with evidence about real users. When you catch yourself thinking "users will obviously…", that is a sign to check.</p>
+<br>
+
+<h2>Finding Out About Users</h2>
+<p>There are many ways to learn about users, and real projects usually combine several:</p>
+<ul>
+    <li><strong>Interviews:</strong> talking to a few users in depth about their goals, habits and frustrations.</li>
+    <li><strong>Surveys:</strong> asking many users a few questions, to see how common a need or problem is.</li>
+    <li><strong>Observation:</strong> watching people do the task the site is meant to support, in their own setting.</li>
+    <li><strong>Analytics:</strong> data from an existing site, such as which pages are visited most, what people search for, and where they give up.</li>
+    <li><strong>Support enquiries:</strong> the questions people phone or email to ask are often things the site should answer.</li>
+</ul>
+<p>Research produces a lot of information, so designers summarise it in forms that are easy to share and refer back to: personas, scenarios, user stories and journeys. In some projects, including client briefs, you may be given personas rather than doing the research yourself. Treat them as the evidence, and refer back to them for every decision.</p>
+<br>
+
+<h2>Personas</h2>
+<p>A <strong>persona</strong> is a description of a fictional person who represents a group of real users with similar goals and needs. It gives the group a name and a face, so that a design team can ask "would this work for Priya?" rather than arguing about an abstract "user". A useful persona usually includes:</p>
+<ul>
+    <li><strong>A name and short background</strong>, so the team can picture them.</li>
+    <li><strong>Goals:</strong> what they come to the site to do. These are the most important part.</li>
+    <li><strong>Frustrations:</strong> what gets in their way, on this site or others.</li>
+    <li><strong>Context:</strong> the device they use, where they use it, and how much time they have.</li>
+    <li><strong>Confidence and access needs:</strong> how comfortable they are with technology, and anything that affects how they use the web, such as needing larger text.</li>
+</ul>
+<p>Here are two personas for the leisure centre's website, based on the centre's research.</p>
+
+<h3>Priya Sharma</h3>
+<ul>
+    <li><strong>Background:</strong> 34, works full time in an office in the city centre, and has two children, aged 6 and 9.</li>
+    <li><strong>Goals:</strong> book swimming lessons for her younger child, and check whether the pool is open after work.</li>
+    <li><strong>Frustrations:</strong> scrolling through news and background information to find the one thing she needs; links that do not say where they go.</li>
+    <li><strong>Context:</strong> uses her phone, usually on the bus or in a short break, so she has only a few minutes.</li>
+    <li><strong>Confidence:</strong> very comfortable with technology and online booking.</li>
+</ul>
+
+<h3>Harold Bennett</h3>
+<ul>
+    <li><strong>Background:</strong> 71 and retired. After a hip operation, his physiotherapist has recommended swimming.</li>
+    <li><strong>Goals:</strong> find out whether he can get into the building and the pool easily, how to get there by bus, and speak to someone before his first visit.</li>
+    <li><strong>Frustrations:</strong> small text, jargon, and having to hunt for a phone number.</li>
+    <li><strong>Context:</strong> uses a tablet at home, with the text size turned up. He is in no hurry, but loses confidence if he cannot find something.</li>
+    <li><strong>Confidence:</strong> uses email and video calls with his family, but rarely books things online.</li>
+</ul>
+<div class="warning-box"><strong>⚠️ Warning:</strong> A persona is not a stereotype. Details such as age are only useful when they affect how someone uses the site. Harold's large text matters because the design must work with it; his age alone tells you very little, as many people in their seventies are confident web users. Always ask whether a detail would change a design decision.</div>
+
+<h3>Try It</h3>
+<ol>
+    <li>Read through the starter page in the preview, first as Priya and then as Harold. For each of them, notice how far you have to scroll before you find what they came for.</li>
+    <li>In the HTML tab, add a comment just after the opening <code>&lt;main&gt;</code> tag, listing each persona's <strong>top tasks</strong>: the two or three things they most need to do on this page. For example:
+<pre><code class="language-html">&lt;!--
+    Top tasks
+    Priya: book swimming lessons; check opening times
+    Harold: ...
+--&gt;</code></pre>
+    </li>
+</ol>
+<br>
+
+<h2>Scenarios and User Stories</h2>
+<p>A persona describes a person. A <strong>scenario</strong> describes that person in a particular situation, as a short story:</p>
+<p><em>It is Tuesday lunchtime and Priya has ten minutes before her next meeting. Her son has been asking to learn to swim, and she wants to book him onto a Saturday lesson before they fill up. She opens the leisure centre's website on her phone.</em></p>
+<p>Scenarios are useful because they include the context: Priya is short of time and on a small screen, so the page must get her to the booking quickly.</p>
+<p>Development teams often write requirements as <strong>user stories</strong>: one sentence each, in a fixed format that says who needs something, what they need, and why:</p>
+<pre><code class="language-html">As a [type of user], I want [something], so that [benefit].</code></pre>
+<p>For example:</p>
+<ul>
+    <li>As a busy parent, I want to reach the booking page from the home page in one step, so that I can book a lesson in a short break.</li>
+    <li>As a visitor, I want to see today's opening times without searching, so that I can decide whether to go after work.</li>
+</ul>
+<p>The "so that" part matters most. It explains the reason behind the requirement, which helps you find the best way to meet it.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>In your comment, add two user stories for Harold, using the format above.</li>
+</ol>
+<br>
+
+<h2>User Journeys</h2>
+<p>A <strong>user journey</strong> maps, step by step, how a persona tries to complete a task. For each step, it records what they do, what they think or feel, and any <strong>pain points</strong>: moments where they are slowed down, confused or tempted to give up. Here is Priya's journey on the starter page:</p>
+<ol>
+    <li><strong>Opens the home page on her phone.</strong> Pain point: the first thing she sees is a long paragraph about 1978. Nothing tells her she can book here.</li>
+    <li><strong>Scrolls past the news, history and facilities.</strong> Pain point: several screens of content she does not need. She wonders whether she is on the right site.</li>
+    <li><strong>Finds the swimming lessons in the Classes section.</strong> Pain point: the details are buried in the middle of a paragraph.</li>
+    <li><strong>Looks for how to book.</strong> Pain point: the link just says "click here", so she has to read the whole sentence to know where it goes.</li>
+</ol>
+<p>Each pain point is a design problem to solve. A journey map makes them visible, and shows which ones cause the most trouble.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>In your comment, map Harold's journey to find out whether he can get into the pool, and how to get to the centre. Note the step and the pain point at each stage. Look carefully at where the access information and the bus information are, and at how the phone number is presented.</li>
+</ol>
+<br>
+
+<h2>Designing Around Top Tasks</h2>
+<p>Your journeys show that the starter page is organised around what the centre wants to say: its history, its news, and its facilities. Its visitors mostly come to do a few specific things. A user-centred page puts those <strong>top tasks</strong> first, and makes each one quick to complete. A few techniques help:</p>
+<ul>
+    <li><strong>Say what the site is for, straight away.</strong> The first few lines should tell visitors where they are and what they can do, in plain words.</li>
+    <li><strong>Put the top tasks where people look first.</strong> On a phone, the first screen is very small. Large, clear links to the top tasks belong there.</li>
+    <li><strong>Order the content by importance.</strong> This is sometimes called the <strong>inverted pyramid</strong>: the most important information first, and the background details last.</li>
+    <li><strong>Make links describe where they go.</strong> "Book a class" can be understood on its own; "click here" cannot. Screen reader users often move from link to link, hearing only the link text, so this matters for accessibility as well as speed.</li>
+    <li><strong>Keep related information together.</strong> Harold needs the address, the buses and the access details at the same time, not in three different places.</li>
+</ul>
+
+<h3>Try It</h3>
+<ol>
+    <li>Replace the long history paragraph in the hero section with one short sentence that tells visitors what the centre offers, such as <em>Swimming, fitness, classes and sports in the heart of Leeds, open seven days a week.</em></li>
+    <li>Give the Classes section the id <code>booking</code>, and the Opening Times section the id <code>opening-times</code>.</li>
+    <li>Under the sentence in the hero, add a list of quick links to the top tasks, using the <code>quick-links</code> class, which is already styled in the CSS tab:
+<pre><code class="language-html">&lt;ul class="quick-links"&gt;
+    &lt;li&gt;&lt;a href="#booking"&gt;Book a class or swimming lesson&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#opening-times"&gt;Opening times&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#getting-here"&gt;Getting here and access&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="tel:01134960000"&gt;Call us: 0113 496 0000&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+    A link starting with <code>#</code> jumps to the element with that id on the same page. A <code>tel:</code> link lets phone and tablet users call the number with one tap.</li>
+    <li>In the Classes section, change the heading to <em>Classes and Booking</em>, and replace the "click here" link with a link whose text describes where it goes: <em>Book a class or swimming lesson</em>. Move the swimming lesson details into their own sentence, so they are easy to spot.</li>
+</ol>
+<br>
+
+<h3>Reordering the Page</h3>
+<p>Now move the sections into an order that matches the top tasks. Content that only a few visitors need, such as the centre's history, can go last, or move to an <em>About us</em> page of its own. You will look at organising content across several pages in the next lesson.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Reorder the sections in <code>&lt;main&gt;</code> so that they appear in this order: the hero, Classes and Booking, Opening Times, Getting Here and Access (which you will add next), Facilities, Latest News, and Our History.</li>
+    <li>Add the new <em>Getting Here and Access</em> section with the id <code>getting-here</code>. Bring together everything Harold needs: the address, the buses that stop outside, the blue badge parking, the step-free entrance, the lift, the pool hoist and the accessible changing rooms, and the phone number as a <code>tel:</code> link, with a sentence inviting visitors to call with any questions before they visit.</li>
+    <li>In the Facilities list, shorten the Access item to a link to the new section: <code>&lt;a href="#getting-here"&gt;Full access information&lt;/a&gt;</code>.</li>
+    <li>In the footer, make the telephone number a <code>tel:</code> link too.</li>
+    <li>Click each quick link in the preview, and check that it jumps to the right section.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> Nothing has been deleted that visitors might want: the news, facilities and history are all still there. User-centred design is not about removing content, but about putting what most people need where they will find it first.</div>
+<br>
+
+<h2>Evaluating the Design</h2>
+<p>The last activity in the design cycle is evaluation. With real users, you would watch them try their top tasks on the new page. You will learn how to run tests like this in lesson 11. For now, you can do a quick check yourself by walking through each journey again.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Use the <strong>Pop Out</strong> button to open the preview in a new tab, and make the window narrow, about the width of a phone.</li>
+    <li>Walk through Priya's journey again. How many steps does it now take her to reach the booking information? Can she see the opening times without scrolling far?</li>
+    <li>Walk through Harold's journey again. Is everything he needs in one place, and is the phone number easy to find and use?</li>
+    <li>Update the journey notes in your comment with what has changed.</li>
+</ol>
+<br>
+
+<h2>Check Your Page</h2>
+<p>The outline of your <code>&lt;main&gt;</code> element should now be similar to this, with the content of each section filled in:</p>
+<pre><code class="language-html">&lt;main&gt;
+    &lt;!-- Top tasks, user stories and journey notes --&gt;
+
+    &lt;section class="hero"&gt;
+        &lt;h1&gt;Welcome to Riverside Leisure Centre&lt;/h1&gt;
+        &lt;p&gt;Swimming, fitness, classes and sports in the heart of Leeds, open seven days a week.&lt;/p&gt;
+        &lt;ul class="quick-links"&gt;...&lt;/ul&gt;
+    &lt;/section&gt;
+
+    &lt;section class="section" id="booking"&gt;
+        &lt;h2&gt;Classes and Booking&lt;/h2&gt;
+        ...
+    &lt;/section&gt;
+
+    &lt;section class="section" id="opening-times"&gt;...&lt;/section&gt;
+    &lt;section class="section" id="getting-here"&gt;...&lt;/section&gt;
+    &lt;section class="section"&gt;&lt;h2&gt;Facilities&lt;/h2&gt;...&lt;/section&gt;
+    &lt;section class="section"&gt;&lt;h2&gt;Latest News&lt;/h2&gt;...&lt;/section&gt;
+    &lt;section class="section"&gt;&lt;h2&gt;Our History&lt;/h2&gt;...&lt;/section&gt;
+&lt;/main&gt;</code></pre>
+<p>Also check that:</p>
+<ul>
+    <li>Every quick link jumps to the right place.</li>
+    <li>No link on the page says "click here".</li>
+    <li>Both phone numbers are <code>tel:</code> links.</li>
+    <li>Harold's information is all in the Getting Here and Access section.</li>
+</ul>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>What are the four activities in the user-centred design cycle, and why does the cycle repeat?</li>
+    <li>What does "you are not your user" mean?</li>
+    <li>What should a useful persona include, and how do you avoid turning it into a stereotype?</li>
+    <li>What is the difference between a persona, a scenario and a user story?</li>
+    <li>What is a pain point, and how does a user journey help you find them?</li>
+    <li>What are top tasks, and how did they change the order of the page?</li>
+    <li>Why is "click here" a poor choice of link text?</li>
+</ul>
+<p>In the next lesson, you will organise content across a whole website, and build navigation that helps users find their way around it.</p>

@@ -1,0 +1,32 @@
+/* The HTML is complete. In this lesson, you will design the page in CSS,
+   following the wireframe and the brand guidelines in the instructions. */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Breadcrumb separators, as in the last lesson */
+.breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.breadcrumbs li + li::before {
+    content: "›";
+    content: "›" / "";
+    margin-right: 4px;
+}
+
+/* Write your CSS below */
+

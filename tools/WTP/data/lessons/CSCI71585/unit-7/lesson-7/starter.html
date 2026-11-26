@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Class Timetable | Riverside Leisure Centre</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <p class="site-name"><a href="index.html">Riverside Leisure Centre</a></p>
+        <nav aria-label="Main">
+            <ul class="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="swimming.html">Swimming</a></li>
+                <li><a href="gym-and-classes.html" aria-current="true">Gym and Classes</a></li>
+                <li><a href="prices.html">Prices and Membership</a></li>
+                <li><a href="visit-us.html">Visit Us</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="sign-in.html" tabindex="1">Sign in</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <h1>Class Timetable</h1>
+
+        <section class="notices" aria-label="Notices">
+            <p class="notice" id="notice">Yoga Flow moves to the sports hall this week.</p>
+        </section>
+
+        <div class="day-filter">
+            <div class="day-option selected" data-day="all">All days</div>
+            <div class="day-option" data-day="Monday">Monday</div>
+            <div class="day-option" data-day="Tuesday">Tuesday</div>
+            <div class="day-option" data-day="Wednesday">Wednesday</div>
+        </div>
+
+        <ul class="timetable" id="timetable">
+            <li class="session" data-day="Monday">
+                <div>
+                    <h2>Spin</h2>
+                    <p>Monday, 6:30pm · Studio</p>
+                </div>
+                <span class="favourite" title="Save to favourites">☆</span>
+                <a href="book.html?class=spin" class="button">Book Spin</a>
+            </li>
+            <li class="session" data-day="Monday">
+                <div>
+                    <h2>Body Pump</h2>
+                    <p>Monday, 7:30pm · Sports hall</p>
+                </div>
+                <span class="favourite" title="Save to favourites">☆</span>
+                <a href="book.html?class=pump" class="button">Book Body Pump</a>
+            </li>
+            <li class="session" data-day="Tuesday">
+                <div>
+                    <h2>Yoga Flow</h2>
+                    <p>Tuesday, 7:00pm · Sports hall</p>
+                </div>
+                <span class="favourite" title="Save to favourites">☆</span>
+                <a href="book.html?class=yoga" class="button">Book Yoga Flow</a>
+            </li>
+            <li class="session" data-day="Tuesday">
+                <div>
+                    <h2>Aqua Fit</h2>
+                    <p>Tuesday, 10:00am · Main pool</p>
+                </div>
+                <span class="favourite" title="Save to favourites">☆</span>
+                <a href="book.html?class=aqua-fit" class="button">Book Aqua Fit</a>
+            </li>
+            <li class="session" data-day="Wednesday">
+                <div>
+                    <h2>HIIT</h2>
+                    <p>Wednesday, 6:00pm · Sports hall</p>
+                </div>
+                <span class="favourite" title="Save to favourites">☆</span>
+                <a href="book.html?class=hiit" class="button">Book HIIT</a>
+            </li>
+            <li class="session" data-day="Wednesday">
+                <div>
+                    <h2>Pilates</h2>
+                    <p>Wednesday, 12:15pm · Studio</p>
+                </div>
+                <span class="favourite" title="Save to favourites">☆</span>
+                <a href="book.html?class=pilates" class="button">Book Pilates</a>
+            </li>
+        </ul>
+    </main>
+
+    <footer class="site-footer">
+        <p>Riverside Leisure Centre, 12 Mill Lane, Leeds LS2 7XY · <a href="tel:01134960000">0113 496 0000</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

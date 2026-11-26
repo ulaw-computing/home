@@ -1,0 +1,196 @@
+<h1>Tutorial</h1> <!--Lesson 4: Usability Principles-->
+<p>A page can be well organised and attractive, and still be frustrating to use. <strong>Usability</strong> is how easily people can use something to do what they came for: how quickly they learn it, how efficiently they use it, how few mistakes they make, and how satisfied they feel.</p>
+<p>In this lesson you will learn ten widely used principles for usable design, and use them to fix the leisure centre's membership form. The starter page breaks almost every one of them. Whenever you see a <strong>Try It</strong> section, make that change in the editor before moving on.</p>
+<br>
+
+<h2>Usability Heuristics</h2>
+<p>A <strong>heuristic</strong> is a rule of thumb: a general principle that usually leads to a good result. In 1994, the usability researcher Jakob Nielsen published ten heuristics for interface design, based on an analysis of hundreds of usability problems. They are still the most widely used checklist for usability, and reviewing a design against them is called a <strong>heuristic evaluation</strong>.</p>
+<ol>
+    <li><strong>Visibility of system status:</strong> always tell users what is happening, such as showing that a form has been sent.</li>
+    <li><strong>Match between the system and the real world:</strong> use the users' words and familiar ideas, not internal jargon or codes.</li>
+    <li><strong>User control and freedom:</strong> make it easy to undo, go back or leave, and hard to lose work by accident.</li>
+    <li><strong>Consistency and standards:</strong> things that do the same job should look and work the same, and follow the conventions users know from other sites.</li>
+    <li><strong>Error prevention:</strong> better than a good error message is a design that stops the error happening.</li>
+    <li><strong>Recognition rather than recall:</strong> show users what they need, rather than making them remember it from somewhere else.</li>
+    <li><strong>Flexibility and efficiency of use:</strong> provide shortcuts that make repeated tasks quicker, such as letting the browser fill in known details.</li>
+    <li><strong>Aesthetic and minimalist design:</strong> every extra piece of content competes with the important content, so leave out what users do not need.</li>
+    <li><strong>Help users recognise, diagnose and recover from errors:</strong> error messages should say, in plain words, what went wrong and how to fix it.</li>
+    <li><strong>Help and documentation:</strong> ideally a design needs no explanation, but where help is needed, provide it at the point where it is needed.</li>
+</ol>
+
+<h3>Try It</h3>
+<ol>
+    <li>Before reading on, carry out your own heuristic evaluation. Look at the starter page and try to fill in and submit the form. For each problem you find, note which heuristic it breaks, in a comment at the top of the HTML.</li>
+</ol>
+<br>
+
+<h2>Aesthetic and Minimalist Design</h2>
+<p>The purple banner at the top is the loudest thing on the page, but it has nothing to do with joining. It pulls attention away from the form, and pushes it further down the screen. Everything on a page should earn its place.</p>
+<p>The same thinking applies to the form itself. Every question adds effort, and asks users for personal information. Ask only for what you genuinely need. The date of birth is not needed to start a membership, so it can go.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Delete the promotional banner.</li>
+    <li>Delete the date of birth field.</li>
+    <li>Change the heading to <em>Join Riverside Leisure Centre</em>, which says what the page is for in the users' words.</li>
+</ol>
+<br>
+
+<h2>Match the Real World</h2>
+<p>The form uses the centre's internal words: <em>Member category code</em>, <em>Comms opt-in</em>, and a button labelled <em>Submit to CRM</em>, which refers to the centre's customer database. Users should never need to know how a system works inside. Labels should describe things in plain words, and buttons should say what will happen when they are pressed.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Change the labels to <em>Full name</em> and <em>Email address</em>.</li>
+    <li>Change the checkbox label to <em>Send me emails about classes and offers</em>.</li>
+    <li>Change the submit button's text to <em>Apply for membership</em>.</li>
+</ol>
+<br>
+
+<h2>Recognition Rather Than Recall, and Error Prevention</h2>
+<p>To choose a membership, users must leave the page to find the price list, remember a code such as <em>C1</em>, come back and type it. That is a lot to remember, and a mistyped code is an easy mistake. The fix for both problems is to show the choices on the page, so users recognise the right one rather than recalling it, and can only pick a valid option.</p>
+<p>Radio buttons in a <code>&lt;fieldset&gt;</code>, which you met in HTML lesson 10, are ideal for a small number of choices:</p>
+<pre><code class="language-html">&lt;fieldset class="field"&gt;
+    &lt;legend&gt;Membership type&lt;/legend&gt;
+    &lt;div class="radio"&gt;
+        &lt;input type="radio" id="adult" name="membership" value="Adult"&gt;
+        &lt;label for="adult"&gt;Adult: £32 a month&lt;/label&gt;
+    &lt;/div&gt;
+    ...
+&lt;/fieldset&gt;</code></pre>
+<p>The start date has the same problem. The label <em>dd/mm/yy?</em> admits that even the form's designer was not sure what to type. A date input, <code>type="date"</code>, shows a date picker and only accepts real dates, so the error cannot happen.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Replace the category code field with a fieldset of four radio buttons, all with <code>name="membership"</code>: <em>Adult: £32 a month</em>, <em>Adult off-peak (weekdays before 4pm): £24 a month</em>, <em>Concession: £18 a month</em> and <em>Family (2 adults and up to 3 children): £60 a month</em>.</li>
+    <li>Replace the start date field with <code>&lt;input type="date" id="start-date"&gt;</code>, labelled <em>Start date</em>.</li>
+    <li>In the CSS tab, below the comment, style the fieldset so it has no border or padding of its own, and make the legend bold, to match the other labels. Lay out each <code>.radio</code> as a flex row with a gap, like the checkbox.</li>
+</ol>
+<br>
+
+<h2>Help and Documentation</h2>
+<p>A user choosing the concession price needs to know whether they qualify, and the answer should be right where the question arises, not on a separate help page. The <code>&lt;details&gt;</code> element shows a short summary that users can expand for more information, keeping the form short for everyone else:</p>
+<pre><code class="language-html">&lt;details class="help"&gt;
+    &lt;summary&gt;Who can get a concession?&lt;/summary&gt;
+    &lt;p&gt;Concessions are for full-time students, people aged 65 or over, and people who receive certain benefits. Bring proof on your first visit.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add the details element above inside the fieldset, after the radio buttons.</li>
+    <li>Add a hint below the start date label, saying <em>Your membership can start on any day from today.</em>, using the <code>small-print</code> class, and link it to the input with <code>aria-describedby</code>.</li>
+</ol>
+<br>
+
+<h2>Consistency and Standards, and Target Size</h2>
+<p>The form has two buttons that look completely different: a large, rounded red one and a small, square blue one. The red <em>Clear form</em> button is the most prominent thing in the form, yet it is the action users want least. The links at the bottom are tiny, and squashed together.</p>
+<p>A consistent design gives every main action the same style, and makes the most likely action the most prominent. It also follows the conventions users know from other sites, such as underlined links.</p>
+<p>Size matters too. <strong>Fitts's law</strong> describes how the time to reach a target depends on its size and distance: small targets are slow to hit, and easy to miss. That is especially true on touch screens, and for people with tremors or limited dexterity. WCAG 2.2 requires interactive targets to be at least <strong>24 by 24 pixels</strong>, or spaced so that a 24-pixel circle on each does not overlap another target. Larger targets, such as 44 pixels, are better still.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Give the submit button a single, consistent primary style: the primary blue, bold white text, generous padding and rounded corners.</li>
+    <li>Make the checkbox 24 by 24 pixels, and align it with its label.</li>
+    <li>Change the small print to at least <code>0.9rem</code>, so it is readable.</li>
+    <li>Restyle the links at the bottom so they are at normal text size, with a gap of at least 16 pixels between them. A flex container with <code>gap</code> is the simplest way.</li>
+</ol>
+<br>
+
+<h2>User Control and Freedom</h2>
+<p>The <em>Clear form</em> button is a <code>type="reset"</code> button. One click wipes everything the user has typed, with no warning and no way to undo it. A user aiming for the submit button could easily hit it by mistake. Reset buttons are almost never useful, as users can simply change any answer, so the best fix is to remove it.</p>
+<p>Generally, users should always feel in control: they can go back, change their mind, and leave a process without losing what they have done.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Delete the <em>Clear form</em> button.</li>
+</ol>
+<br>
+
+<h2>Flexibility and Efficiency</h2>
+<p>Browsers can fill in a user's name, email address and other details for them, saving time and typing mistakes. They do this reliably when inputs have the right <code>type</code> and an <code>autocomplete</code> attribute saying what they are for:</p>
+<pre><code class="language-html">&lt;input type="text" id="full-name" autocomplete="name"&gt;
+&lt;input type="email" id="email" autocomplete="email"&gt;</code></pre>
+<p>Using <code>type="email"</code> also shows a keyboard with an <code>@</code> key on phones.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>Add <code>autocomplete="name"</code> to the name input, and change the email input to <code>type="email"</code> with <code>autocomplete="email"</code>.</li>
+</ol>
+<br>
+
+<h2>Errors and System Status</h2>
+<p>Try submitting the form without an email address. A message reading <em>Error 422: invalid input</em> appears at the top, in a computer-style font. It does not say which input is wrong, why, or how to fix it. Now enter an email address and submit: the form simply empties. Did it work? Was the application sent? Nothing tells the user.</p>
+<p>Two heuristics apply. Error messages should say what is wrong and how to fix it, next to the problem, as you learned in the last unit. And the page should always show the status of the system, so a successful application needs a clear confirmation.</p>
+
+<h3>Try It</h3>
+<ol>
+    <li>In the HTML, after the email input, add an error paragraph, <code>&lt;p class="error-message" id="email-error"&gt;&lt;/p&gt;</code>, and link it to the input with <code>aria-describedby</code>.</li>
+    <li>Replace the <code>form-error</code> paragraph above the form with a status message: <code>&lt;p class="form-status" id="form-status" role="status"&gt;&lt;/p&gt;</code>.</li>
+    <li>In the JS tab, replace all the starter code with this:
+<pre><code class="language-javascript">// Membership application form
+
+const joinForm = document.querySelector("#join-form");
+const nameInput = document.querySelector("#full-name");
+const emailInput = document.querySelector("#email");
+const emailError = document.querySelector("#email-error");
+const formStatus = document.querySelector("#form-status");
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+joinForm.addEventListener("submit", (event) =&gt; {
+    event.preventDefault();
+    formStatus.textContent = "";
+
+    // Help users recognise and recover from the error
+    if (!emailPattern.test(emailInput.value.trim())) {
+        emailError.textContent = "Enter your email address in the correct format, like name@example.com";
+        emailInput.setAttribute("aria-invalid", "true");
+        emailInput.focus();
+        return;
+    }
+
+    emailError.textContent = "";
+    emailInput.removeAttribute("aria-invalid");
+
+    // Show the status: what happened, and what happens next
+    const chosen = joinForm.querySelector('input[name="membership"]:checked');
+    const membership = chosen ? chosen.value : "your chosen";
+    formStatus.textContent = `Thank you, ${nameInput.value.trim()}. We have received your application for ${membership} membership, and will email you at ${emailInput.value.trim()} within one working day.`;
+
+    joinForm.reset();
+    formStatus.focus();
+});</code></pre>
+    </li>
+    <li>Give the status paragraph <code>tabindex="-1"</code>, so that <code>focus()</code> can move focus to it, and style <code>.error-message</code> and <code>.form-status</code> in the CSS so they stand out, for example with bold text and a coloured left border.</li>
+    <li>Submit the form with a missing email address, then with a valid one, and check each message is clear.</li>
+</ol>
+<div class="info-box"><strong>ℹ️ Info:</strong> A real form would check every required field, as you did in the last unit. This lesson checks only the email address, to keep the focus on the usability of the messages.</div>
+<br>
+
+<h2>Check Your Page</h2>
+<p>Your form should now be similar to this outline:</p>
+<pre><code class="language-html">&lt;h1&gt;Join Riverside Leisure Centre&lt;/h1&gt;
+&lt;p class="form-status" id="form-status" role="status" tabindex="-1"&gt;&lt;/p&gt;
+
+&lt;form id="join-form"&gt;
+    Full name (autocomplete="name")
+    Email address (type="email", autocomplete="email", error message)
+    Membership type (four radio buttons with prices, and a details element)
+    Start date (type="date", with a hint)
+    Send me emails about classes and offers (24px checkbox)
+    &lt;button type="submit"&gt;Apply for membership&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;p class="tiny-links"&gt;Terms, Privacy, Price list and Help links, well spaced&lt;/p&gt;</code></pre>
+<p>Also check that the page no longer breaks any of the problems you noted at the start, and that you can complete the whole form with the keyboard alone.</p>
+<p>Before moving on, make sure you can answer these questions:</p>
+<ul>
+    <li>What is a heuristic evaluation?</li>
+    <li>Which heuristics did the <em>Member category code</em> field break, and how did radio buttons fix them?</li>
+    <li>Why is a reset button usually a bad idea?</li>
+    <li>What does Fitts's law say, and what is the minimum target size in WCAG 2.2?</li>
+    <li>What makes a good error message?</li>
+    <li>Why did the successful submission need a status message?</li>
+    <li>Why should a form only ask for information it genuinely needs?</li>
+</ul>
+<p>In the next lesson, you will learn what accessibility means, who it affects, and the laws and guidelines that cover it.</p>
