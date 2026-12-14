@@ -1,0 +1,904 @@
+station_id,name,area,area_type,x_m,y_m,capacity,opened,closed,status
+NW0001,Exchange Square,Exchange Quarter,centre,1250,-380,58,2016-03-01,,active
+NW0002,Market Cross,Central,centre,-370,-200,57,2016-03-01,,active
+NW0003,Cathedral Square,Central,centre,-40,490,52,2016-03-01,,active
+NW0004,Dock Way,Central,centre,-650,410,31,2016-09-01,,active
+NW0005,Albion Place,Central,centre,-650,1070,35,2016-06-01,,active
+NW0006,Park Gardens,Central,centre,-950,400,27,2016-09-01,,active
+NW0007,Pear Terrace,Central,centre,1420,-870,34,2016-06-01,,active
+NW0008,Elm Yard,Central,centre,80,360,32,2016-09-01,,active
+NW0009,Grange Gardens,Central,centre,-190,-240,32,2016-10-01,,active
+NW0010,Market Walk,Central,centre,-140,270,35,2016-11-01,,active
+NW0011,Orchard Yard,Central,centre,960,-150,22,2016-04-01,,active
+NW0012,York Court,Central,centre,-660,420,43,2016-08-01,,active
+NW0013,Albion Court,Central,centre,40,-1020,30,2016-06-01,,active
+NW0014,Forge Terrace,Central,centre,790,-270,30,2016-04-01,,active
+NW0015,Cedar Walk,Central,centre,120,-360,36,2016-11-01,,active
+NW0016,King Lane,Central,centre,-150,260,27,2016-08-01,,active
+NW0017,Spring Court,Central,centre,360,-510,32,2016-04-01,,active
+NW0018,Linden Terrace,Central,centre,980,60,23,2016-06-01,,active
+NW0019,Tanner Walk,Central,centre,330,1080,29,2016-06-01,,active
+NW0020,Moor Way,Central,centre,-100,280,29,2016-07-01,,active
+NW0021,Victoria Walk,Central,centre,440,540,32,2016-08-01,,active
+NW0022,Mint Terrace,Central,centre,1310,390,29,2016-11-01,,active
+NW0023,King Row,Central,centre,660,-340,26,2016-07-01,,active
+NW0024,Tanner Court,Central,centre,60,-200,30,2016-04-01,,active
+NW0025,Cedar Row,Central,centre,560,-120,19,2016-03-01,,active
+NW0026,Queen Square,Central,centre,-180,-1330,30,2016-04-01,,active
+NW0027,Rowan Gardens,Central,centre,-270,-10,30,2016-09-01,,active
+NW0028,Linden Court,Central,centre,130,-190,34,2016-10-01,,active
+NW0029,King Way,Central,centre,-540,-180,19,2016-09-01,,active
+NW0030,Orchard Street,Central,centre,220,-320,32,2016-09-01,,active
+NW0031,Lime Yard,Central,centre,1120,330,31,2016-05-01,,active
+NW0032,Willow Lane,Central,centre,100,-680,30,2016-11-01,,active
+NW0033,Poplar Gardens,Central,centre,-910,800,30,2016-11-01,,active
+NW0034,Pear Court,Central,centre,-90,-1040,25,2016-10-01,,active
+NW0035,Hill Terrace,Central,centre,-80,-420,34,2016-04-01,,active
+NW0036,Nelson Walk,Central,centre,-700,-210,29,2016-08-01,,active
+NW0037,King Road,Central,centre,-160,-600,38,2016-09-01,,active
+NW0038,North Road,Central,centre,-480,140,17,2016-10-01,,active
+NW0039,Brook Row,Central,centre,1550,460,24,2016-08-01,,active
+NW0040,Lock Square,Central,centre,840,-140,23,2016-05-01,,active
+NW0041,Willow Way,Central,centre,180,-100,13,2016-03-01,,active
+NW0042,Maple Court,Central,centre,50,-230,30,2016-10-01,,active
+NW0043,Elm Walk,Central,centre,-800,1270,31,2016-10-01,,active
+NW0044,Spring Lane,Central,centre,240,80,19,2016-11-01,,active
+NW0045,Dean Square,Central,centre,-100,-120,32,2016-05-01,,active
+NW0046,Rowan Yard,Central,centre,530,-610,24,2016-06-01,,active
+NW0047,Pear Row,Central,centre,140,-320,34,2016-06-01,,active
+NW0048,Corn Road,Central,centre,-820,-510,28,2016-08-01,,active
+NW0049,Bell Way,Central,centre,-1130,1440,28,2016-03-01,,active
+NW0050,Cedar Square,Central,centre,900,30,32,2016-07-01,,active
+NW0051,Market Way,Central,centre,330,-1790,29,2016-10-01,,active
+NW0052,Abbey Square,Central,centre,-120,-470,20,2016-07-01,,active
+NW0053,Clifton Lane,Central,centre,-80,-450,40,2016-03-01,,active
+NW0054,Dean Row,Central,centre,-1410,960,35,2016-11-01,,active
+NW0055,Birch Road,Central,centre,480,-280,31,2016-09-01,,active
+NW0056,Quarry Row,Central,centre,-190,210,23,2016-08-01,,active
+NW0057,Hazel Terrace,Central,centre,890,90,29,2016-10-01,,active
+NW0058,Holly Court,Central,centre,-1170,-510,31,2016-05-01,,active
+NW0059,Elm Place,Central,centre,590,130,26,2016-11-01,,active
+NW0060,Wharf Row,Central,centre,1060,-40,25,2016-07-01,,active
+NW0061,School Square,Central,centre,-550,-250,24,2016-05-01,,active
+NW0062,Forge Walk,Central,centre,180,-750,29,2016-08-01,,active
+NW0063,Spring Street,Central,centre,770,-600,40,2016-11-01,,active
+NW0064,Fox Way,Central,centre,-380,570,31,2016-07-01,,active
+NW0065,Chapel Court,Central,centre,370,-90,40,2016-03-01,,active
+NW0066,Beech Place,Central,centre,-240,140,32,2016-03-01,,active
+NW0067,Gate Way,Central,centre,-1460,140,35,2016-06-01,,active
+NW0068,Oak Terrace,Central,centre,270,-190,33,2016-06-01,,active
+NW0069,Quarry Road,Central,centre,-750,460,24,2016-04-01,,active
+NW0070,Garden Place,Central,centre,-500,-280,41,2016-06-01,,active
+NW0071,Lark Gardens,Exchange Quarter,centre,1500,-350,29,2016-03-01,,active
+NW0072,Garden Street,Exchange Quarter,centre,1460,-80,21,2016-11-01,,active
+NW0073,Bank Road,Exchange Quarter,centre,930,-200,27,2016-06-01,,active
+NW0074,Cross Lane,Exchange Quarter,centre,1350,-580,38,2016-08-01,,active
+NW0075,Lime Road,Exchange Quarter,centre,820,1200,25,2016-09-01,,active
+NW0076,Linden Street,Exchange Quarter,centre,330,350,22,2016-07-01,,active
+NW0077,Cross Square,Exchange Quarter,centre,1670,-730,31,2016-04-01,,active
+NW0078,Fleet Road,Exchange Quarter,centre,1760,-1330,37,2016-04-01,,active
+NW0079,Clifton Gardens,Exchange Quarter,centre,1200,-230,32,2016-03-01,,active
+NW0080,Stone Walk,Exchange Quarter,centre,1270,-310,35,2016-08-01,,active
+NW0081,Clifton Yard,Exchange Quarter,centre,2070,-310,35,2016-10-01,,active
+NW0082,York Road,Exchange Quarter,centre,1460,-540,32,2016-05-01,,active
+NW0083,Oak Street,Exchange Quarter,centre,1640,-20,17,2016-04-01,,active
+NW0084,Lock Row,Exchange Quarter,centre,700,460,29,2016-07-01,,active
+NW0085,Swan Yard,Exchange Quarter,centre,1270,-140,36,2016-07-01,,active
+NW0086,Lock Yard,Exchange Quarter,centre,1360,-770,21,2016-03-01,,active
+NW0087,Oak Lane,Exchange Quarter,centre,1840,-740,37,2016-09-01,,active
+NW0088,Victoria Place,Exchange Quarter,centre,1380,650,28,2016-06-01,,active
+NW0089,Dock Gardens,Exchange Quarter,centre,2250,-380,32,2016-04-01,,active
+NW0090,Rose Gardens,Exchange Quarter,centre,1520,-710,22,2016-04-01,,active
+NW0091,Garden Row,Exchange Quarter,centre,1920,-90,22,2016-10-01,,active
+NW0092,Nelson Place,Exchange Quarter,centre,1800,-210,28,2016-04-01,,active
+NW0093,West Road,Exchange Quarter,centre,1020,-610,24,2016-03-01,,active
+NW0094,York Square,Exchange Quarter,centre,2040,-120,26,2016-03-01,,active
+NW0095,Bridge Yard,Exchange Quarter,centre,2020,-410,32,2016-09-01,,active
+NW0096,Barley Yard,Exchange Quarter,centre,960,310,34,2016-10-01,,active
+NW0097,High Square,Exchange Quarter,centre,390,-410,27,2016-09-01,,active
+NW0098,Dean Walk,Exchange Quarter,centre,650,-770,39,2016-03-01,,active
+NW0099,Oak Road,Exchange Quarter,centre,1600,570,23,2016-09-01,,active
+NW0100,Cross Road,Exchange Quarter,centre,1000,70,42,2016-05-01,,active
+NW0101,Hazel Road,Exchange Quarter,centre,730,-430,34,2016-05-01,,active
+NW0102,Brook Road,Exchange Quarter,centre,850,-260,27,2016-09-01,,active
+NW0103,Cedar Court,Exchange Quarter,centre,1190,-510,26,2016-05-01,,active
+NW0104,Thorn Walk,Exchange Quarter,centre,1720,-610,37,2016-07-01,,active
+NW0105,Station Square,Exchange Quarter,centre,1760,-270,27,2016-10-01,,active
+NW0106,Brook Yard,Exchange Quarter,centre,1340,-320,25,2016-03-01,,active
+NW0107,Nelson Way,Exchange Quarter,centre,1720,-790,35,2016-11-01,,active
+NW0108,Stone Square,Exchange Quarter,centre,770,-630,38,2016-07-01,,active
+NW0109,Lime Court,Exchange Quarter,centre,1350,-120,46,2016-05-01,,active
+NW0110,Bank Lane,Exchange Quarter,centre,1090,-280,30,2016-07-01,,active
+NW0111,Castle Row,Exchange Quarter,centre,1310,-760,38,2016-07-01,,active
+NW0112,Lark Lane,Exchange Quarter,centre,1380,-1020,30,2016-08-01,,active
+NW0113,Dock Lane,Exchange Quarter,centre,1170,-80,29,2016-08-01,,active
+NW0114,School Place,Exchange Quarter,centre,770,-1130,24,2016-03-01,,active
+NW0115,Rope Way,Exchange Quarter,centre,1070,-1150,33,2016-10-01,,active
+NW0116,Tower Gardens,Exchange Quarter,centre,1120,-730,25,2016-06-01,,active
+NW0117,North Way,Exchange Quarter,centre,1250,-710,19,2016-06-01,,active
+NW0118,Well Row,Exchange Quarter,centre,1640,990,33,2016-03-01,,active
+NW0119,North Street,Exchange Quarter,centre,810,-620,23,2016-11-01,,active
+NW0120,North Square,Exchange Quarter,centre,1160,-410,26,2016-10-01,,active
+NW0121,West Gardens,Exchange Quarter,centre,670,240,23,2016-08-01,,active
+NW0122,Bank Row,Exchange Quarter,centre,1660,-390,32,2016-07-01,,active
+NW0123,Well Street,Exchange Quarter,centre,1940,-400,36,2016-03-01,,active
+NW0124,Well Lane,Exchange Quarter,centre,1270,-500,20,2016-03-01,,active
+NW0125,Water Way,Exchange Quarter,centre,1490,-40,23,2016-07-01,,active
+NW0126,Linden Lane,Exchange Quarter,centre,1620,-960,39,2016-11-01,,active
+NW0127,Forge Row,Exchange Quarter,centre,1220,340,31,2016-06-01,,active
+NW0128,Garden Lane,Exchange Quarter,centre,1910,190,20,2016-10-01,,active
+NW0129,Wren Row,Exchange Quarter,centre,1160,-540,24,2016-03-01,,active
+NW0130,Orchard Square,Exchange Quarter,centre,1990,760,27,2016-09-01,,active
+NW0131,Wexley Central Station (Main Entrance),Wexley Central station,rail,-830,-670,54,2016-03-01,,active
+NW0132,Wexley Central Station (East),Wexley Central station,rail,-520,-1220,55,2016-03-01,,active
+NW0133,Vale Square,Wexley Central station,rail,-740,-830,24,2016-08-01,,active
+NW0134,Silver Road,Wexley Central station,rail,-810,-770,34,2016-08-01,,active
+NW0135,Well Square,Wexley Central station,rail,-480,-730,29,2016-07-01,,active
+NW0136,Queen Lane,Wexley Central station,rail,-710,-770,31,2016-04-01,,active
+NW0137,Tanner Yard,Wexley Central station,rail,-1120,-1050,28,2016-06-01,,active
+NW0138,Hazel Way,Wexley Central station,rail,-350,-840,26,2016-05-01,,active
+NW0139,Willow Square,Wexley Central station,rail,-840,-840,28,2016-11-01,,active
+NW0140,Pear Yard,Wexley Central station,rail,-460,-990,30,2016-07-01,,active
+NW0141,Brook Gardens,Wexley Central station,rail,-210,-900,31,2016-11-01,,active
+NW0142,Bell Yard,Wexley Central station,rail,-430,-760,28,2016-09-01,,active
+NW0143,Vale Court,Wexley Central station,rail,-1260,-930,34,2016-10-01,,active
+NW0144,Lark Street,Wexley Central station,rail,-580,-990,27,2016-11-01,,active
+NW0145,Tanner Place,Wexley Central station,rail,-530,-540,27,2016-09-01,,active
+NW0146,Water Court,University Quarter,university,-450,1430,22,2016-05-01,,active
+NW0147,Elm Lane,University Quarter,university,-1610,580,24,2016-11-01,,active
+NW0148,Vale Way,University Quarter,university,-1200,520,17,2016-06-01,,active
+NW0149,Canal Place,University Quarter,university,-3280,1900,22,2016-04-01,,active
+NW0150,Hazel Place,University Quarter,university,-2030,350,19,2016-03-01,,active
+NW0151,Clifton Square,University Quarter,university,-2020,1330,32,2016-11-01,,active
+NW0152,Chapel Way,University Quarter,university,-1160,1100,27,2016-10-01,,active
+NW0153,Alder Row,University Quarter,university,-2010,-40,28,2016-04-01,,active
+NW0154,Bridge Walk,University Quarter,university,-1280,2220,12,2016-10-01,,active
+NW0155,Heath Gardens,University Quarter,university,-2080,1740,16,2016-07-01,,active
+NW0156,High Road,University Quarter,university,-2120,1020,21,2016-03-01,,active
+NW0157,Fox Court,University Quarter,university,-560,670,31,2016-10-01,,active
+NW0158,Albion Way,University Quarter,university,-2740,780,22,2016-04-01,,active
+NW0159,Church Walk,University Quarter,university,-1260,1010,27,2016-03-01,,active
+NW0160,Swan Way,University Quarter,university,-1090,770,21,2016-07-01,,active
+NW0161,Cooper Square,University Quarter,university,-2010,1270,12,2016-06-01,,active
+NW0162,Silver Gardens,University Quarter,university,-1800,240,23,2016-07-01,,active
+NW0163,Holly Road,University Quarter,university,-2060,1350,33,2016-11-01,,active
+NW0164,Field Walk,University Quarter,university,-1670,560,19,2016-11-01,,active
+NW0165,Gate Gardens,University Quarter,university,-1150,940,24,2016-04-01,,active
+NW0166,Swan Terrace,University Quarter,university,-1510,650,29,2016-03-01,,active
+NW0167,Market Street,University Quarter,university,-1320,790,20,2016-04-01,,active
+NW0168,Corn Court,University Quarter,university,-1210,1790,36,2016-03-01,,active
+NW0169,Dean Court,University Quarter,university,-1290,930,17,2016-08-01,,active
+NW0170,Mill Street,University Quarter,university,-1360,360,20,2016-08-01,,active
+NW0171,Poplar Court,University Quarter,university,-2470,1310,22,2016-11-01,,active
+NW0172,Birch Place,University Quarter,university,-2390,510,32,2016-04-01,,active
+NW0173,Ash Road,University Quarter,university,-1810,860,19,2016-04-01,,active
+NW0174,Wren Road,University Quarter,university,-1470,1370,20,2016-07-01,,active
+NW0175,Wharf Lane,University Quarter,university,-1610,1010,29,2016-10-01,,active
+NW0176,Salt Place,University Quarter,university,-2100,1500,14,2016-04-01,,active
+NW0177,Spring Walk,University Quarter,university,-1810,900,33,2016-10-01,,active
+NW0178,Pine Lane,University Quarter,university,-1030,1010,20,2016-09-01,,active
+NW0179,Dale Court,University Quarter,university,-1370,440,28,2016-10-01,,active
+NW0180,Chapel Walk,University Quarter,university,-2490,1330,20,2016-11-01,,active
+NW0181,Union Row,University Quarter,university,-1200,1300,23,2016-07-01,,active
+NW0182,Rowan Square,University Quarter,university,-2220,220,21,2016-08-01,,active
+NW0183,Poplar Road,University Quarter,university,-1140,550,14,2016-03-01,,active
+NW0184,Brook Square,University Quarter,university,-1840,480,28,2016-08-01,,active
+NW0185,Bank Yard,University Quarter,university,-1140,860,26,2016-09-01,,active
+NW0186,Church Lane,University Quarter,university,-740,-170,23,2016-09-01,,active
+NW0187,Vale Place,University Quarter,university,-1850,1110,19,2016-04-01,,active
+NW0188,School Way,University Quarter,university,-2040,1070,16,2016-10-01,,active
+NW0189,Grange Place,University Quarter,university,-380,1500,27,2016-10-01,,active
+NW0190,Mint Yard,University Quarter,university,-1910,2240,31,2016-03-01,,active
+NW0191,Stone Terrace,University Quarter,university,-1850,1270,23,2016-06-01,,active
+NW0192,Station Walk,University Quarter,university,-1830,1080,21,2016-10-01,,active
+NW0193,Well Road,University Quarter,university,-1680,1160,19,2016-11-01,,active
+NW0194,Chapel Place,University Quarter,university,-1920,680,21,2016-07-01,,active
+NW0195,Heath Street,University Quarter,university,-1120,50,20,2016-11-01,,active
+NW0196,Bell Lane,University Quarter,university,-760,2590,12,2016-08-01,,active
+NW0197,Rose Yard,University Quarter,university,-990,1420,27,2016-05-01,,active
+NW0198,North Place,University Quarter,university,-1470,1330,24,2016-11-01,,active
+NW0199,Lock Road,University Quarter,university,-1430,740,20,2016-03-01,,active
+NW0200,Cooper Place,University Quarter,university,-1510,660,22,2016-06-01,,active
+NW0201,Birch Lane,Riverside,park,350,1920,15,2016-07-01,,active
+NW0202,Field Gardens,Riverside,park,540,360,22,2016-06-01,,active
+NW0203,Park Terrace,Riverside,park,810,990,24,2016-07-01,,active
+NW0204,Church Way,Riverside,park,1800,1130,29,2016-05-01,,active
+NW0205,West Place,Riverside,park,400,370,25,2016-04-01,,active
+NW0206,Ferry Yard,Riverside,park,110,140,21,2016-09-01,,active
+NW0207,Holly Square,Riverside,park,430,610,32,2016-06-01,,active
+NW0208,Lark Road,Riverside,park,1620,2890,16,2016-04-01,,active
+NW0209,Well Place,Riverside,park,1510,1460,24,2016-08-01,,active
+NW0210,Oak Walk,Riverside,park,1000,260,20,2016-11-01,,active
+NW0211,Gate Square,Riverside,park,780,1840,27,2016-05-01,,active
+NW0212,Wharf Square,Riverside,park,2410,720,23,2016-07-01,,active
+NW0213,Rose Walk,Riverside,park,1660,-10,17,2016-05-01,,active
+NW0214,Lock Way,Riverside,park,2070,880,31,2016-10-01,,active
+NW0215,Bank Gardens,Riverside,park,880,330,39,2016-04-01,,active
+NW0216,West Street,Riverside,park,310,1770,16,2016-05-01,,active
+NW0217,Salt Way,Riverside,park,900,810,32,2016-10-01,,active
+NW0218,Market Square,Riverside,park,1000,850,37,2016-05-01,,active
+NW0219,Elm Terrace,Riverside,park,1220,480,26,2016-05-01,,active
+NW0220,York Place,Riverside,park,1550,1360,24,2016-06-01,,active
+NW0221,Holly Way,Riverside,park,2150,1180,27,2016-07-01,,active
+NW0222,Thorn Gardens,Riverside,park,970,1650,27,2016-11-01,,active
+NW0223,Moor Place,Riverside,park,1220,1410,23,2016-10-01,,active
+NW0224,Abbey Place,Riverside,park,1430,1990,31,2016-05-01,,active
+NW0225,Poplar Way,Riverside,park,670,560,30,2016-04-01,,active
+NW0226,Alder Square,Riverside,park,460,510,34,2016-04-01,,active
+NW0227,Clock Lane,Riverside,park,2180,1260,17,2016-06-01,,active
+NW0228,Forge Court,Riverside,park,460,1110,12,2016-06-01,,active
+NW0229,Pear Street,Riverside,park,680,400,29,2016-11-01,,active
+NW0230,Heath Lane,Riverside,park,270,1270,26,2016-03-01,,active
+NW0231,Hill Way,Hollins Park,park,-2360,-400,23,2016-05-01,,active
+NW0232,Well Gardens,Hollins Park,park,-2190,140,24,2016-11-01,,active
+NW0233,Vale Gardens,Hollins Park,park,-2220,-340,27,2016-07-01,,active
+NW0234,Park Road,Hollins Park,park,-2440,620,27,2016-04-01,,active
+NW0235,Wren Terrace,Hollins Park,park,-3330,-1130,33,2016-07-01,,active
+NW0236,Hazel Gardens,Hollins Park,park,-2580,-1090,29,2016-06-01,,active
+NW0237,Church Court,Hollins Park,park,-2250,130,29,2016-06-01,,active
+NW0238,Gate Street,Hollins Park,park,-3840,-290,13,2016-06-01,,active
+NW0239,Nelson Court,Hollins Park,park,-2900,-600,12,2016-08-01,,active
+NW0240,Wren Street,Hollins Park,park,-2510,-70,13,2016-09-01,,active
+NW0241,Castle Way,Hollins Park,park,-2300,-920,13,2016-09-01,,active
+NW0242,Holly Yard,Hollins Park,park,-2510,520,26,2016-09-01,,active
+NW0243,Holly Gardens,Hollins Park,park,-2610,-250,27,2016-05-01,,active
+NW0244,Fleet Square,Hollins Park,park,-1720,-210,15,2016-08-01,,active
+NW0245,Bridge Square,Hollins Park,park,-3030,-500,22,2016-06-01,,active
+NW0246,Stone Road,Hollins Park,park,-3260,-890,23,2016-03-01,,active
+NW0247,Station Road,Hollins Park,park,-1920,-770,17,2016-08-01,,active
+NW0248,West Way,Hollins Park,park,-1340,880,25,2016-04-01,,active
+NW0249,Wharf Road,Hollins Park,park,-2540,530,12,2016-10-01,,active
+NW0250,Lime Row,Hollins Park,park,-3040,250,24,2016-08-01,,active
+NW0251,Abbey Walk,Market Street,retail,190,-1770,31,2016-06-01,,active
+NW0252,Fox Square,Market Street,retail,340,-1150,24,2016-08-01,,active
+NW0253,York Row,Market Street,retail,590,-2120,21,2016-03-01,,active
+NW0254,Dock Place,Market Street,retail,860,-1540,20,2016-03-01,,active
+NW0255,Canal Square,Market Street,retail,510,-1020,17,2016-09-01,,active
+NW0256,Station Way,Market Street,retail,800,-1610,26,2016-03-01,,active
+NW0257,York Walk,Market Street,retail,510,-740,33,2016-04-01,,active
+NW0258,Thorn Square,Market Street,retail,560,-2090,31,2016-05-01,,active
+NW0259,Priory Walk,Market Street,retail,400,-1390,13,2016-10-01,,active
+NW0260,Alder Place,Market Street,retail,350,-560,12,2016-08-01,,active
+NW0261,Barley Terrace,Market Street,retail,170,-1100,19,2016-09-01,,active
+NW0262,Bank Walk,Market Street,retail,100,-1890,27,2016-03-01,,active
+NW0263,Pear Way,Market Street,retail,820,-1620,15,2016-03-01,,active
+NW0264,Pine Road,Market Street,retail,1020,-1450,23,2016-08-01,,active
+NW0265,Pear Walk,Market Street,retail,190,-1170,22,2016-03-01,,active
+NW0266,Barley Street,Market Street,retail,260,-810,23,2016-03-01,,active
+NW0267,Rope Street,Market Street,retail,250,-1130,21,2016-09-01,,active
+NW0268,Victoria Square,Market Street,retail,930,-1940,15,2016-03-01,,active
+NW0269,Rope Walk,Market Street,retail,550,-1540,17,2016-06-01,,active
+NW0270,Fox Place,Market Street,retail,-170,-1700,21,2016-08-01,,active
+NW0271,Birch Square,Market Street,retail,870,-1540,35,2016-04-01,,active
+NW0272,Brook Way,Market Street,retail,60,-1710,22,2016-09-01,,active
+NW0273,Lark Place,Market Street,retail,730,-1070,18,2016-05-01,,active
+NW0274,Corn Terrace,Market Street,retail,720,-1260,31,2016-04-01,,active
+NW0275,Maple Row,Market Street,retail,570,-2130,35,2016-06-01,,active
+NW0276,Bridge Row,Stadium,retail,2340,-2000,20,2016-09-01,,active
+NW0277,High Walk,Stadium,retail,2340,-1270,22,2016-03-01,,active
+NW0278,Wren Yard,Stadium,retail,2160,-1350,38,2016-06-01,,active
+NW0279,Silver Square,Stadium,retail,3120,-1960,24,2016-05-01,,active
+NW0280,Tower Row,Stadium,retail,2070,-2240,15,2016-05-01,,active
+NW0281,King Gardens,Stadium,retail,2600,-2010,32,2016-04-01,,active
+NW0282,Mint Row,Stadium,retail,2690,-1210,27,2016-08-01,,active
+NW0283,Tanner Road,Stadium,retail,2220,-1760,16,2016-09-01,,active
+NW0284,Lark Yard,Stadium,retail,2510,-1960,24,2016-08-01,,active
+NW0285,Ash Walk,Stadium,retail,2360,-1880,25,2016-08-01,,active
+NW0286,Barley Way,Ashcombe,residential,-4100,1060,15,2016-06-01,,active
+NW0287,Salt Yard,Ashcombe,residential,-3950,970,17,2016-11-01,,active
+NW0288,Gate Lane,Ashcombe,residential,-4560,770,30,2016-05-01,,active
+NW0289,York Yard,Ashcombe,residential,-4240,1650,12,2016-05-01,,active
+NW0290,Stone Street,Ashcombe,residential,-3450,1860,27,2016-03-01,,active
+NW0291,Union Place,Ashcombe,residential,-3620,900,28,2016-11-01,,active
+NW0292,Cross Row,Ashcombe,residential,-4030,2740,25,2016-10-01,,active
+NW0293,Maple Square,Ashcombe,residential,-4170,1410,16,2016-08-01,,active
+NW0294,Fleet Way,Ashcombe,residential,-2750,1890,34,2016-07-01,,active
+NW0295,Queen Road,Ashcombe,residential,-4340,2590,16,2016-07-01,,active
+NW0296,Pine Street,Ashcombe,residential,-4620,1860,25,2016-08-01,,active
+NW0297,Tower Walk,Ashcombe,residential,-3960,1740,14,2016-10-01,,active
+NW0298,Cedar Place,Ashcombe,residential,-3340,2060,29,2016-08-01,,active
+NW0299,Dock Yard,Ashcombe,residential,-3840,1920,20,2016-04-01,,active
+NW0300,Oak Row,Ashcombe,residential,-4070,2680,17,2016-10-01,,active
+NW0301,Willow Row,Ashcombe,residential,-3110,2140,28,2016-03-01,,active
+NW0302,Moor Lane,Ashcombe,residential,-2570,1750,26,2016-06-01,,active
+NW0303,Hill Square,Ashcombe,residential,-3760,1020,26,2016-08-01,,active
+NW0304,Dale Way,Ashcombe,residential,-4940,2550,23,2016-11-01,,active
+NW0305,Dale Street,Ashcombe,residential,-3910,320,24,2016-10-01,,active
+NW0306,Vale Row,Ashcombe,residential,-4080,1330,24,2016-08-01,,active
+NW0307,Bank Way,Ashcombe,residential,-4430,780,31,2016-05-01,,active
+NW0308,Ferry Row,Ashcombe,residential,-3520,1100,16,2016-06-01,,active
+NW0309,Cooper Terrace,Ashcombe,residential,-3470,1370,26,2016-03-01,,active
+NW0310,Lark Walk,Ashcombe,residential,-3340,1750,22,2016-10-01,,active
+NW0311,Castle Terrace,Ashcombe,residential,-4570,1230,19,2016-10-01,,active
+NW0312,Water Walk,Ashcombe,residential,-3110,490,24,2016-06-01,,active
+NW0313,Lock Lane,Ashcombe,residential,-4330,2020,20,2016-05-01,,active
+NW0314,Lark Square,Ashcombe,residential,-4680,2090,20,2016-06-01,,active
+NW0315,Albion Road,Ashcombe,residential,-3560,2780,31,2016-10-01,,active
+NW0316,Salt Square,Ashcombe,residential,-3590,2610,42,2016-11-01,,active
+NW0317,Water Lane,Ashcombe,residential,-3090,1070,22,2016-07-01,,active
+NW0318,College Place,Ashcombe,residential,-4540,2170,18,2016-04-01,,active
+NW0319,Poplar Yard,Ashcombe,residential,-3950,980,26,2016-09-01,,active
+NW0320,Elm Gardens,Ashcombe,residential,-5060,860,34,2016-05-01,,active
+NW0321,Swan Road,Ashcombe,residential,-3460,660,20,2016-10-01,,active
+NW0322,Elm Road,Ashcombe,residential,-5600,1650,22,2016-10-01,,active
+NW0323,Maple Terrace,Ashcombe,residential,-4220,2030,31,2016-06-01,,active
+NW0324,College Court,Ashcombe,residential,-2990,1760,24,2016-09-01,,active
+NW0325,Quarry Gardens,Ashcombe,residential,-4370,1710,23,2016-06-01,,active
+NW0326,Linden Walk,Ashcombe,residential,-3990,1410,19,2016-09-01,,active
+NW0327,Corn Row,Ashcombe,residential,-2870,520,20,2016-06-01,,active
+NW0328,Clifton Walk,Ashcombe,residential,-3940,2520,20,2016-10-01,,active
+NW0329,Thorn Court,Ashcombe,residential,-4180,1020,22,2016-03-01,,active
+NW0330,Rowan Walk,Ashcombe,residential,-4230,1400,23,2016-04-01,,active
+NW0331,Rowan Street,Ashcombe,residential,-4720,1690,17,2016-09-01,,active
+NW0332,Cooper Road,Ashcombe,residential,-4850,580,25,2016-06-01,,active
+NW0333,Tanner Row,Ashcombe,residential,-3920,690,21,2016-09-01,,active
+NW0334,Queen Terrace,Ashcombe,residential,-3490,530,24,2016-03-01,,active
+NW0335,Albion Row,Ashcombe,residential,-4420,1520,26,2016-04-01,,active
+NW0336,Spring Square,Ashcombe,residential,-2320,2360,25,2016-11-01,,active
+NW0337,Chapel Terrace,Ashcombe,residential,-4100,1300,19,2016-06-01,,active
+NW0338,Willow Court,Ashcombe,residential,-4460,1610,25,2016-10-01,,active
+NW0339,College Gardens,Ashcombe,residential,-4980,2400,21,2016-04-01,,active
+NW0340,Stone Row,Ashcombe,residential,-2650,440,22,2016-05-01,,active
+NW0341,Cooper Street,Brindley,residential,-4980,-1960,21,2016-04-01,,active
+NW0342,Canal Lane,Brindley,residential,-3700,-2110,21,2016-07-01,,active
+NW0343,North Terrace,Brindley,residential,-4770,-2620,29,2016-10-01,,active
+NW0344,Fox Road,Brindley,residential,-3210,-1670,23,2016-05-01,,active
+NW0345,Wren Way,Brindley,residential,-2950,-2510,13,2016-10-01,,active
+NW0346,Clock Place,Brindley,residential,-4260,-1930,22,2016-11-01,,active
+NW0347,Wren Court,Brindley,residential,-4240,-3560,15,2016-04-01,,active
+NW0348,Heath Court,Brindley,residential,-3120,-1940,28,2016-10-01,,active
+NW0349,Forge Square,Brindley,residential,-4010,-1140,21,2016-06-01,,active
+NW0350,Thorn Lane,Brindley,residential,-5920,-750,26,2016-09-01,,active
+NW0351,Corn Place,Brindley,residential,-4130,-2580,16,2016-08-01,,active
+NW0352,High Row,Brindley,residential,-3330,-1640,27,2016-03-01,,active
+NW0353,Rose Terrace,Brindley,residential,-5260,-1170,25,2016-06-01,,active
+NW0354,Heath Yard,Brindley,residential,-5140,-1010,16,2016-03-01,,active
+NW0355,Orchard Place,Brindley,residential,-4670,340,25,2016-04-01,,active
+NW0356,Cooper Gardens,Brindley,residential,-4650,-1440,27,2016-05-01,,active
+NW0357,King Square,Brindley,residential,-3220,-1970,32,2016-09-01,,active
+NW0358,Abbey Row,Brindley,residential,-4650,-1370,19,2016-09-01,,active
+NW0359,Spring Yard,Brindley,residential,-5330,-2510,23,2016-11-01,,active
+NW0360,Salt Lane,Brindley,residential,-4690,-2010,18,2016-10-01,,active
+NW0361,Canal Street,Brindley,residential,-3530,-520,14,2016-06-01,,active
+NW0362,Beech Yard,Brindley,residential,-3470,-910,33,2016-10-01,,active
+NW0363,Beech Court,Brindley,residential,-5710,-1300,24,2016-06-01,,active
+NW0364,School Court,Brindley,residential,-3930,-3460,23,2016-09-01,,active
+NW0365,Abbey Court,Brindley,residential,-4680,-1900,27,2016-03-01,,active
+NW0366,Clock Row,Brindley,residential,-3860,-2690,25,2016-03-01,,active
+NW0367,Pear Gardens,Brindley,residential,-5200,-1290,18,2016-03-01,,active
+NW0368,Bank Terrace,Brindley,residential,-4000,-2200,18,2016-05-01,,active
+NW0369,Dean Street,Brindley,residential,-4970,-520,18,2016-08-01,,active
+NW0370,North Walk,Brindley,residential,-3790,-1810,28,2016-08-01,,active
+NW0371,School Gardens,Brindley,residential,-5390,-3250,25,2016-03-01,,active
+NW0372,Willow Terrace,Brindley,residential,-4450,-1210,28,2016-09-01,,active
+NW0373,Moor Court,Brindley,residential,-3420,-1360,27,2016-03-01,,active
+NW0374,Quarry Walk,Brindley,residential,-4140,-1610,21,2016-07-01,,active
+NW0375,Fox Terrace,Brindley,residential,-3710,-2010,31,2016-11-01,,active
+NW0376,College Road,Brindley,residential,-4860,-2730,20,2016-06-01,,active
+NW0377,Moor Gardens,Brindley,residential,-4480,-1720,31,2016-11-01,,active
+NW0378,Rope Terrace,Brindley,residential,-4240,-1780,33,2016-05-01,,active
+NW0379,Stone Court,Brindley,residential,-3920,-2320,28,2016-09-01,,active
+NW0380,Orchard Way,Brindley,residential,-5350,-2510,23,2016-05-01,,active
+NW0381,Thorn Street,Brindley,residential,-2970,-40,24,2016-07-01,,active
+NW0382,Hazel Lane,Brindley,residential,-4050,-1670,28,2016-04-01,,active
+NW0383,Lime Gardens,Brindley,residential,-4040,-1780,23,2016-06-01,,active
+NW0384,Church Square,Brindley,residential,-4030,-1340,17,2016-06-01,,active
+NW0385,Union Gardens,Brindley,residential,-5760,-2740,26,2016-07-01,,active
+NW0386,West Walk,Brindley,residential,-4710,-1510,19,2016-06-01,,active
+NW0387,Victoria Lane,Brindley,residential,-3490,-3250,31,2016-09-01,,active
+NW0388,Fleet Lane,Brindley,residential,-5280,-1460,17,2016-10-01,,active
+NW0389,Ash Row,Brindley,residential,-5010,-1760,13,2016-08-01,,active
+NW0390,Bell Court,Brindley,residential,-5060,-2770,23,2016-10-01,,active
+NW0391,Abbey Terrace,Brindley,residential,-4240,-2370,13,2016-09-01,,active
+NW0392,Quarry Square,Brindley,residential,-4930,-2260,30,2016-11-01,,active
+NW0393,Queen Court,Brindley,residential,-3950,-770,15,2016-04-01,,active
+NW0394,Orchard Court,Brindley,residential,-4850,-1630,26,2016-03-01,,active
+NW0395,Pine Court,Brindley,residential,-3370,-2310,33,2016-07-01,,active
+NW0396,Salt Gardens,Carrow Green,residential,-1630,2960,20,2016-07-01,,active
+NW0397,Mill Square,Carrow Green,residential,-560,5220,24,2016-06-01,,active
+NW0398,Orchard Road,Carrow Green,residential,-800,3990,17,2016-11-01,,active
+NW0399,Clifton Street,Carrow Green,residential,-1170,3260,23,2016-08-01,,active
+NW0400,Castle Court,Carrow Green,residential,-1100,2760,25,2016-05-01,,active
+NW0401,Clock Gardens,Carrow Green,residential,-2560,3810,30,2016-06-01,,active
+NW0402,Priory Yard,Carrow Green,residential,-2400,3820,25,2016-04-01,,active
+NW0403,Wren Gardens,Carrow Green,residential,-1750,3450,22,2016-11-01,,active
+NW0404,Thorn Row,Carrow Green,residential,730,5010,17,2016-09-01,,active
+NW0405,Mill Court,Carrow Green,residential,-1250,4510,12,2016-05-01,,active
+NW0406,Dale Yard,Carrow Green,residential,-2390,4350,16,2016-11-01,,active
+NW0407,Field Yard,Carrow Green,residential,-1990,3730,26,2016-10-01,,active
+NW0408,Heath Terrace,Carrow Green,residential,-2240,3840,30,2016-09-01,,active
+NW0409,Ferry Court,Carrow Green,residential,-2120,4220,17,2016-03-01,,active
+NW0410,Quarry Place,Carrow Green,residential,-2340,4460,25,2016-04-01,,active
+NW0411,Queen Place,Carrow Green,residential,-20,4250,25,2016-11-01,,active
+NW0412,North Gardens,Carrow Green,residential,-1980,2160,27,2016-07-01,,active
+NW0413,Holly Place,Carrow Green,residential,-3120,3380,28,2016-10-01,,active
+NW0414,Quarry Way,Carrow Green,residential,-980,4150,27,2016-11-01,,active
+NW0415,Castle Road,Carrow Green,residential,-1540,3880,27,2016-03-01,,active
+NW0416,Hill Row,Carrow Green,residential,60,4890,31,2016-04-01,,active
+NW0417,Lock Court,Carrow Green,residential,-2620,3520,27,2016-07-01,,active
+NW0418,Tanner Street,Carrow Green,residential,-2630,3120,19,2016-10-01,,active
+NW0419,Hazel Yard,Carrow Green,residential,-1380,3110,27,2016-08-01,,active
+NW0420,Dale Terrace,Carrow Green,residential,-1430,3010,19,2016-04-01,,active
+NW0421,Barley Road,Carrow Green,residential,-1750,3100,16,2016-07-01,,active
+NW0422,Moor Terrace,Carrow Green,residential,-1830,3420,27,2016-07-01,,active
+NW0423,Mint Street,Carrow Green,residential,-1340,2220,26,2016-11-01,,active
+NW0424,York Way,Carrow Green,residential,-1750,5100,20,2016-11-01,,active
+NW0425,Gate Terrace,Carrow Green,residential,-1280,2010,19,2016-11-01,,active
+NW0426,Poplar Place,Carrow Green,residential,100,4750,24,2016-09-01,,active
+NW0427,Market Terrace,Carrow Green,residential,-1880,3190,28,2016-10-01,,active
+NW0428,Union Square,Carrow Green,residential,-530,3280,24,2016-08-01,,active
+NW0429,Castle Place,Carrow Green,residential,-870,4250,29,2016-07-01,,active
+NW0430,Heath Square,Carrow Green,residential,-20,3790,21,2016-07-01,,active
+NW0431,Mill Place,Carrow Green,residential,-570,4180,34,2016-04-01,,active
+NW0432,Fleet Place,Carrow Green,residential,-1880,3270,25,2016-07-01,,active
+NW0433,Tanner Way,Carrow Green,residential,-1850,4060,19,2016-10-01,,active
+NW0434,Union Walk,Carrow Green,residential,-1270,1980,27,2016-04-01,,active
+NW0435,Clock Terrace,Carrow Green,residential,-200,3160,23,2016-05-01,,active
+NW0436,Church Place,Carrow Green,residential,-580,3320,26,2016-10-01,,active
+NW0437,Nelson Terrace,Carrow Green,residential,-850,2550,24,2016-09-01,,active
+NW0438,Chapel Yard,Carrow Green,residential,-2260,3280,18,2016-07-01,,active
+NW0439,Maple Place,Carrow Green,residential,-1730,3450,29,2016-05-01,,active
+NW0440,Bell Terrace,Carrow Green,residential,-1500,3750,26,2016-03-01,,active
+NW0441,Hill Gardens,Carrow Green,residential,-1270,4740,31,2016-08-01,,active
+NW0442,Dock Terrace,Carrow Green,residential,-1460,3180,31,2016-08-01,,active
+NW0443,Fox Yard,Carrow Green,residential,-1320,1820,16,2016-11-01,,active
+NW0444,Field Row,Carrow Green,residential,-1630,2100,36,2016-07-01,,active
+NW0445,Rowan Road,Carrow Green,residential,150,3020,17,2016-07-01,,active
+NW0446,Stone Yard,Dunmere,residential,3050,3040,12,2016-05-01,,active
+NW0447,Wharf Yard,Dunmere,residential,2430,3350,19,2016-04-01,,active
+NW0448,Rope Gardens,Dunmere,residential,2990,3100,21,2016-06-01,,active
+NW0449,Alder Road,Dunmere,residential,3340,2940,25,2016-06-01,,active
+NW0450,Field Street,Dunmere,residential,2200,4170,15,2016-07-01,,active
+NW0451,Barley Lane,Dunmere,residential,4550,2800,28,2016-04-01,,active
+NW0452,Thorn Place,Dunmere,residential,3980,3660,29,2016-09-01,,active
+NW0453,Hill Walk,Dunmere,residential,1720,2500,19,2016-05-01,,active
+NW0454,Market Place,Dunmere,residential,1570,2220,29,2016-08-01,,active
+NW0455,Dale Place,Dunmere,residential,3020,1650,24,2016-09-01,,active
+NW0456,North Row,Dunmere,residential,780,2660,17,2016-07-01,,active
+NW0457,Market Row,Dunmere,residential,3170,3780,32,2016-08-01,,active
+NW0458,Rowan Way,Dunmere,residential,2270,2980,27,2016-04-01,,active
+NW0459,Chapel Square,Dunmere,residential,1980,3260,16,2016-04-01,,active
+NW0460,Chapel Street,Dunmere,residential,2830,1820,17,2016-11-01,,active
+NW0461,Field Square,Dunmere,residential,3160,3370,27,2016-08-01,,active
+NW0462,Fleet Yard,Dunmere,residential,3500,3960,17,2016-04-01,,active
+NW0463,Corn Street,Dunmere,residential,3340,5590,16,2016-08-01,,active
+NW0464,High Lane,Dunmere,residential,3360,2600,25,2016-04-01,,active
+NW0465,Ash Street,Dunmere,residential,1880,3700,18,2016-08-01,,active
+NW0466,Tower Road,Dunmere,residential,2240,4380,19,2016-04-01,,active
+NW0467,Hill Place,Dunmere,residential,3680,2370,15,2016-06-01,,active
+NW0468,Poplar Terrace,Dunmere,residential,1630,3280,19,2016-06-01,,active
+NW0469,Lime Street,Dunmere,residential,2670,3310,33,2016-07-01,,active
+NW0470,Station Court,Dunmere,residential,3140,3690,17,2016-08-01,,active
+NW0471,Forge Road,Dunmere,residential,2120,3880,17,2016-10-01,,active
+NW0472,Dean Way,Dunmere,residential,2730,2890,32,2016-07-01,,active
+NW0473,Forge Lane,Dunmere,residential,2760,3410,24,2016-03-01,,active
+NW0474,Alder Gardens,Dunmere,residential,2610,3480,17,2016-08-01,,active
+NW0475,Rose Place,Dunmere,residential,2200,3460,33,2016-05-01,,active
+NW0476,Pear Lane,Dunmere,residential,3120,1610,22,2016-05-01,,active
+NW0477,Pine Yard,Dunmere,residential,2010,1550,27,2016-05-01,,active
+NW0478,Water Street,Dunmere,residential,2630,3380,33,2016-05-01,,active
+NW0479,Salt Street,Dunmere,residential,3440,3000,25,2016-09-01,,active
+NW0480,School Terrace,Dunmere,residential,2840,3650,32,2016-09-01,,active
+NW0481,Oak Place,Dunmere,residential,1800,3700,18,2016-09-01,,active
+NW0482,Queen Row,Dunmere,residential,2760,3550,25,2016-06-01,,active
+NW0483,Queen Street,Dunmere,residential,2310,2490,23,2016-09-01,,active
+NW0484,Lime Place,Dunmere,residential,3320,2420,22,2016-04-01,,active
+NW0485,Priory Way,Dunmere,residential,2890,5020,29,2016-04-01,,active
+NW0486,Beech Row,Dunmere,residential,2860,4290,21,2016-10-01,,active
+NW0487,Canal Gardens,Dunmere,residential,3320,3630,21,2016-09-01,,active
+NW0488,Rope Square,Dunmere,residential,2250,3290,31,2016-11-01,,active
+NW0489,School Road,Dunmere,residential,2710,2670,20,2016-06-01,,active
+NW0490,Elm Way,Dunmere,residential,1700,3010,28,2016-11-01,,active
+NW0491,Victoria Yard,Dunmere,residential,1680,2640,26,2016-09-01,,active
+NW0492,Fox Street,Dunmere,residential,3270,4360,20,2016-10-01,,active
+NW0493,Birch Walk,Dunmere,residential,2360,4240,25,2016-10-01,,active
+NW0494,Holly Lane,Dunmere,residential,1400,2850,26,2016-08-01,,active
+NW0495,Beech Road,Dunmere,residential,2020,5070,13,2016-10-01,,active
+NW0496,Church Street,Elmstead,residential,4140,780,12,2016-05-01,,active
+NW0497,Park Square,Elmstead,residential,4070,1330,16,2016-11-01,,active
+NW0498,Cross Street,Elmstead,residential,4300,640,32,2016-11-01,,active
+NW0499,Ferry Square,Elmstead,residential,4630,180,19,2016-07-01,,active
+NW0500,Barley Place,Elmstead,residential,4630,-140,33,2016-04-01,,active
+NW0501,Ferry Gardens,Elmstead,residential,4180,1780,27,2016-04-01,,active
+NW0502,Corn Way,Elmstead,residential,4880,1280,26,2016-03-01,,active
+NW0503,Ferry Street,Elmstead,residential,4700,1480,17,2016-06-01,,active
+NW0504,Dale Gardens,Elmstead,residential,4310,1450,17,2016-10-01,,active
+NW0505,Fleet Row,Elmstead,residential,3200,1060,30,2016-03-01,,active
+NW0506,Linden Road,Elmstead,residential,4320,1490,26,2016-08-01,,active
+NW0507,Fox Gardens,Elmstead,residential,2990,800,20,2016-04-01,,active
+NW0508,Fleet Gardens,Elmstead,residential,4080,2850,30,2016-11-01,,active
+NW0509,Vale Road,Elmstead,residential,4160,1660,25,2016-11-01,,active
+NW0510,Pine Walk,Elmstead,residential,4970,1690,30,2016-03-01,,active
+NW0511,Church Row,Elmstead,residential,3610,840,29,2016-11-01,,active
+NW0512,Grange Square,Elmstead,residential,4680,-930,25,2016-07-01,,active
+NW0513,Thorn Yard,Elmstead,residential,4920,1820,28,2016-09-01,,active
+NW0514,Rose Lane,Elmstead,residential,5190,-90,21,2016-07-01,,active
+NW0515,Ferry Road,Elmstead,residential,2930,670,20,2016-06-01,,active
+NW0516,Moor Street,Elmstead,residential,4790,1890,26,2016-06-01,,active
+NW0517,Birch Court,Elmstead,residential,4370,850,24,2016-05-01,,active
+NW0518,Priory Street,Elmstead,residential,3560,2590,29,2016-04-01,,active
+NW0519,Orchard Lane,Elmstead,residential,5290,610,33,2016-07-01,,active
+NW0520,Spring Place,Elmstead,residential,3350,200,31,2016-09-01,,active
+NW0521,King Street,Elmstead,residential,4630,2240,21,2016-09-01,,active
+NW0522,Vale Terrace,Elmstead,residential,5630,510,23,2016-05-01,,active
+NW0523,Hill Yard,Elmstead,residential,3830,1870,26,2016-06-01,,active
+NW0524,Field Terrace,Elmstead,residential,3050,1310,23,2016-04-01,,active
+NW0525,Clifton Court,Elmstead,residential,3980,490,28,2016-06-01,,active
+NW0526,High Gardens,Elmstead,residential,4320,1130,18,2016-03-01,,active
+NW0527,Lime Terrace,Elmstead,residential,3160,1470,20,2016-10-01,,active
+NW0528,Clock Walk,Elmstead,residential,4430,730,28,2016-08-01,,active
+NW0529,Dock Walk,Elmstead,residential,3510,470,23,2016-05-01,,active
+NW0530,Clifton Place,Elmstead,residential,2960,1660,23,2016-04-01,,active
+NW0531,Mint Walk,Elmstead,residential,4700,1240,32,2016-03-01,,active
+NW0532,Salt Row,Elmstead,residential,5430,2060,26,2016-10-01,,active
+NW0533,Maple Road,Elmstead,residential,3750,2140,16,2016-07-01,,active
+NW0534,Poplar Walk,Elmstead,residential,4700,220,22,2016-10-01,,active
+NW0535,Canal Way,Elmstead,residential,4070,2320,27,2016-06-01,,active
+NW0536,Ferry Walk,Elmstead,residential,4410,1450,33,2016-08-01,,active
+NW0537,Linden Place,Elmstead,residential,4850,1230,27,2016-03-01,,active
+NW0538,Mill Yard,Elmstead,residential,4880,1320,16,2016-09-01,,active
+NW0539,Mill Gardens,Elmstead,residential,5010,220,30,2016-05-01,,active
+NW0540,Barley Walk,Elmstead,residential,3780,2500,22,2016-08-01,,active
+NW0541,West Square,Elmstead,residential,5150,1480,13,2016-09-01,,active
+NW0542,Castle Yard,Elmstead,residential,3100,-60,25,2016-11-01,,active
+NW0543,Castle Gardens,Elmstead,residential,4500,2490,22,2016-05-01,,active
+NW0544,Mill Row,Elmstead,residential,4930,2270,22,2016-07-01,,active
+NW0545,Priory Court,Elmstead,residential,4060,1850,18,2016-07-01,,active
+NW0546,Queen Yard,Elmstead,residential,4600,1520,18,2016-03-01,,active
+NW0547,Oak Square,Elmstead,residential,3620,-710,16,2016-10-01,,active
+NW0548,Lime Square,Elmstead,residential,5170,1000,19,2016-10-01,,active
+NW0549,Willow Place,Elmstead,residential,5430,2020,23,2016-08-01,,active
+NW0550,Abbey Road,Elmstead,residential,5790,-930,17,2016-08-01,,active
+NW0551,Mint Court,Fernhill,residential,2630,-3450,19,2016-05-01,,active
+NW0552,Clifton Row,Fernhill,residential,3440,-5190,18,2016-11-01,,active
+NW0553,North Lane,Fernhill,residential,5060,-1780,21,2016-08-01,,active
+NW0554,Holly Walk,Fernhill,residential,3630,-3680,27,2016-06-01,,active
+NW0555,Station Row,Fernhill,residential,3220,-3610,16,2016-07-01,,active
+NW0556,Lark Court,Fernhill,residential,3740,-3400,16,2016-08-01,,active
+NW0557,Mill Walk,Fernhill,residential,3560,-4400,19,2016-06-01,,active
+NW0558,Birch Row,Fernhill,residential,3900,-3600,31,2016-11-01,,active
+NW0559,Station Lane,Fernhill,residential,3810,-5300,27,2016-08-01,,active
+NW0560,Pine Way,Fernhill,residential,4120,-3890,28,2016-09-01,,active
+NW0561,Orchard Gardens,Fernhill,residential,4190,-2620,21,2016-09-01,,active
+NW0562,Silver Street,Fernhill,residential,2970,-3140,26,2016-04-01,,active
+NW0563,Rope Place,Fernhill,residential,3270,-4850,18,2016-05-01,,active
+NW0564,Tanner Terrace,Fernhill,residential,5070,-3920,18,2016-07-01,,active
+NW0565,Corn Gardens,Fernhill,residential,2280,-3390,15,2016-04-01,,active
+NW0566,Clock Way,Fernhill,residential,4470,-4280,26,2016-09-01,,active
+NW0567,Tanner Square,Fernhill,residential,2800,-2940,28,2016-03-01,,active
+NW0568,Clock Yard,Fernhill,residential,3270,-3590,31,2016-07-01,,active
+NW0569,Lock Street,Fernhill,residential,4500,-3710,21,2016-09-01,,active
+NW0570,Canal Court,Fernhill,residential,3990,-4110,33,2016-10-01,,active
+NW0571,Grange Lane,Fernhill,residential,3410,-4580,24,2016-04-01,,active
+NW0572,Rowan Court,Fernhill,residential,3560,-3730,26,2016-07-01,,active
+NW0573,Bridge Way,Fernhill,residential,4470,-4450,27,2016-07-01,,active
+NW0574,Alder Way,Fernhill,residential,4290,-4790,31,2016-05-01,,active
+NW0575,Chapel Row,Fernhill,residential,3110,-3790,40,2016-07-01,,active
+NW0576,Cross Terrace,Fernhill,residential,4060,-3570,17,2016-07-01,,active
+NW0577,Cooper Way,Fernhill,residential,4660,-2640,23,2016-03-01,,active
+NW0578,Nelson Gardens,Fernhill,residential,3570,-4450,12,2016-08-01,,active
+NW0579,Grange Road,Fernhill,residential,4020,-4120,27,2016-05-01,,active
+NW0580,Ash Gardens,Fernhill,residential,2280,-4130,16,2016-11-01,,active
+NW0581,Mint Way,Fernhill,residential,4520,-4230,23,2016-04-01,,active
+NW0582,Fox Row,Fernhill,residential,3530,-4030,34,2016-03-01,,active
+NW0583,Station Terrace,Fernhill,residential,4310,-1800,19,2016-06-01,,active
+NW0584,Clock Street,Fernhill,residential,3870,-4330,27,2016-06-01,,active
+NW0585,Elm Row,Fernhill,residential,3370,-3320,23,2016-04-01,,active
+NW0586,Union Yard,Fernhill,residential,3060,-1550,21,2016-05-01,,active
+NW0587,Swan Lane,Fernhill,residential,2720,-3160,22,2016-03-01,,active
+NW0588,Lime Walk,Fernhill,residential,3260,-3190,23,2016-03-01,,active
+NW0589,Brook Street,Fernhill,residential,2710,-4280,14,2016-09-01,,active
+NW0590,Grange Yard,Fernhill,residential,4070,-2220,20,2016-07-01,,active
+NW0591,Rowan Row,Fernhill,residential,3020,-3370,12,2016-11-01,,active
+NW0592,Rose Way,Fernhill,residential,4490,-4150,27,2016-07-01,,active
+NW0593,Swan Row,Fernhill,residential,3150,-3070,28,2016-08-01,,active
+NW0594,Oak Court,Fernhill,residential,2780,-3210,22,2016-05-01,,active
+NW0595,Rose Court,Fernhill,residential,4620,-3890,15,2016-09-01,,active
+NW0596,Hill Lane,Greyfriars,residential,10,-2910,17,2016-08-01,,active
+NW0597,Dale Walk,Greyfriars,residential,-860,-3710,22,2016-11-01,,active
+NW0598,Canal Road,Greyfriars,residential,330,-4380,28,2016-06-01,,active
+NW0599,York Lane,Greyfriars,residential,-610,-4200,34,2016-08-01,,active
+NW0600,Elm Square,Greyfriars,residential,-2420,-4450,14,2016-04-01,,active
+NW0601,Albion Yard,Greyfriars,residential,-910,-3580,21,2018-05-06,,active
+NW0602,Garden Terrace,Greyfriars,residential,-90,-4900,24,2023-12-15,,active
+NW0603,King Place,Greyfriars,residential,970,-4420,30,2021-08-24,,active
+NW0604,Swan Place,Greyfriars,residential,-2030,-3280,23,2023-09-22,,active
+NW0605,Bank Place,Greyfriars,residential,-450,-3690,28,2018-03-29,,active
+NW0606,Dean Gardens,Greyfriars,residential,-20,-2930,31,2020-12-21,,active
+NW0607,Clifton Terrace,Greyfriars,residential,-270,-3770,25,2023-07-12,,active
+NW0608,Park Walk,Greyfriars,residential,-380,-3660,26,2017-03-23,,active
+NW0609,Maple Walk,Greyfriars,residential,10,-4680,36,2022-12-28,,active
+NW0610,Market Gardens,Greyfriars,residential,-1110,-3500,22,2022-07-09,,active
+NW0611,School Lane,Greyfriars,residential,-1610,-4880,22,2022-04-10,,active
+NW0612,Gate Place,Greyfriars,residential,-830,-4560,31,2018-07-05,,active
+NW0613,Moor Square,Greyfriars,residential,860,-4000,19,2024-05-27,,active
+NW0614,Priory Terrace,Greyfriars,residential,-1000,-4810,33,2023-12-02,,active
+NW0615,School Row,Greyfriars,residential,-570,-2120,29,2018-11-13,,active
+NW0616,Birch Yard,Greyfriars,residential,-260,-5140,26,2022-10-13,,active
+NW0617,Canal Yard,Greyfriars,residential,-360,-4200,23,2017-04-12,,active
+NW0618,Brook Terrace,Greyfriars,residential,-1800,-3940,21,2019-01-16,,active
+NW0619,Victoria Court,Greyfriars,residential,370,-3200,20,2020-09-06,,active
+NW0620,North Yard,Greyfriars,residential,-690,-3450,28,2018-01-29,,active
+NW0621,College Square,Greyfriars,residential,-100,-3050,32,2021-05-01,,active
+NW0622,Salt Walk,Greyfriars,residential,-130,-4930,26,2020-04-04,,active
+NW0623,Nelson Square,Greyfriars,residential,-2290,-4500,29,2017-09-05,,active
+NW0624,Tower Square,Greyfriars,residential,-1060,-4310,24,2020-07-05,,active
+NW0625,Station Yard,Greyfriars,residential,-220,-4640,30,2019-10-24,,active
+NW0626,Wharf Place,Greyfriars,residential,-970,-4600,34,2024-10-31,,active
+NW0627,Clock Road,Greyfriars,residential,-510,-4290,24,2022-07-23,,active
+NW0628,Rowan Place,Greyfriars,residential,-50,-2820,30,2024-05-20,,active
+NW0629,Priory Place,Greyfriars,residential,610,-2570,13,2019-02-27,,active
+NW0630,Dock Row,Greyfriars,residential,-920,-2230,14,2020-04-06,,active
+NW0631,Victoria Road,Greyfriars,residential,-1250,-3700,29,2020-08-17,,active
+NW0632,Beech Square,Greyfriars,residential,-1020,-3200,22,2022-10-27,,active
+NW0633,Rope Road,Greyfriars,residential,-880,-3510,28,2019-05-01,,active
+NW0634,Dean Terrace,Greyfriars,residential,-1440,-2190,22,2018-12-19,,active
+NW0635,Tower Terrace,Greyfriars,residential,620,-5020,20,2019-11-23,,active
+NW0636,Fox Lane,Greyfriars,residential,-700,-3250,17,2019-08-31,,active
+NW0637,Vale Walk,Greyfriars,residential,100,-4860,23,2020-01-10,,active
+NW0638,Alder Yard,Greyfriars,residential,-390,-3650,20,2020-08-09,,active
+NW0639,Bridge Place,Greyfriars,residential,-1150,-2800,13,2019-03-11,,active
+NW0640,Lime Lane,Greyfriars,residential,-1340,-5460,19,2021-05-13,,active
+NW0641,Spring Terrace,Greyfriars,residential,-1250,-4340,31,2017-09-03,,active
+NW0642,Union Terrace,Greyfriars,residential,-530,-3530,17,2018-08-01,,active
+NW0643,Stone Lane,Greyfriars,residential,260,-2760,23,2020-06-14,,active
+NW0644,School Walk,Greyfriars,residential,290,-2000,14,2020-12-26,,active
+NW0645,Grange Terrace,Greyfriars,residential,-950,-3260,29,2017-06-15,,active
+NW0646,Albion Lane,Holloway Side,residential,-4580,-3620,25,2017-04-10,,active
+NW0647,Gate Yard,Holloway Side,residential,-3990,-2200,20,2018-09-28,,active
+NW0648,King Yard,Holloway Side,residential,-4130,-3520,29,2017-02-07,,active
+NW0649,Wren Walk,Holloway Side,residential,-2760,-4280,28,2023-12-17,,active
+NW0650,Heath Way,Holloway Side,residential,-4150,-3880,20,2024-08-14,,active
+NW0651,Cooper Walk,Holloway Side,residential,-5060,-5140,31,2017-07-27,,active
+NW0652,Union Court,Holloway Side,residential,-2370,-2240,15,2017-02-22,,active
+NW0653,Linden Square,Holloway Side,residential,-3890,-4310,24,2019-11-28,,active
+NW0654,Wharf Street,Holloway Side,residential,-4890,-4450,26,2020-03-14,,active
+NW0655,High Yard,Holloway Side,residential,-4280,-3830,17,2019-04-21,,active
+NW0656,Union Road,Holloway Side,residential,-5020,-4250,23,2024-01-28,,active
+NW0657,Canal Terrace,Holloway Side,residential,-4580,-2640,18,2022-05-17,,active
+NW0658,Barley Court,Holloway Side,residential,-2570,-4210,23,2022-10-08,,active
+NW0659,Mill Road,Holloway Side,residential,-3120,-4080,25,2021-07-26,,active
+NW0660,Tower Place,Holloway Side,residential,-4660,-3780,21,2018-02-09,,active
+NW0661,Castle Walk,Holloway Side,residential,-3650,-4520,19,2020-01-06,,active
+NW0662,Oak Way,Holloway Side,residential,-4410,-4090,22,2019-11-24,,active
+NW0663,Tower Yard,Holloway Side,residential,-3090,-3330,22,2019-11-20,,active
+NW0664,Clifton Way,Holloway Side,residential,-2370,-5400,31,2018-10-22,,active
+NW0665,Well Terrace,Holloway Side,residential,-4000,-4360,21,2019-03-22,,active
+NW0666,Beech Terrace,Holloway Side,residential,-4010,-3820,26,2017-01-01,,active
+NW0667,Spring Way,Holloway Side,residential,-5000,-2740,38,2022-11-24,,active
+NW0668,Ferry Way,Holloway Side,residential,-3860,-3480,27,2022-04-26,,active
+NW0669,Park Court,Holloway Side,residential,-3330,-4470,29,2018-07-17,,active
+NW0670,Albion Street,Holloway Side,residential,-3950,-3010,24,2018-01-09,,active
+NW0671,Garden Way,Holloway Side,residential,-4180,-4380,23,2023-09-08,,active
+NW0672,Corn Yard,Holloway Side,residential,-3450,-3270,27,2023-05-20,,active
+NW0673,Mint Lane,Holloway Side,residential,-3260,-3250,20,2022-07-31,,active
+NW0674,Fox Walk,Holloway Side,residential,-4190,-4780,32,2020-07-21,,active
+NW0675,Corn Square,Holloway Side,residential,-4230,-4050,17,2018-09-27,,active
+NW0676,High Terrace,Holloway Side,residential,-3040,-4070,22,2017-06-06,,active
+NW0677,Wharf Way,Holloway Side,residential,-3200,-4090,21,2021-03-04,,active
+NW0678,College Street,Holloway Side,residential,-3380,-3890,24,2024-07-05,,active
+NW0679,Stone Way,Holloway Side,residential,-4530,-3010,25,2020-07-13,,active
+NW0680,Cedar Terrace,Holloway Side,residential,-3580,-2780,24,2020-11-13,,active
+NW0681,Lock Place,Holloway Side,residential,-3840,-3130,40,2019-06-19,,active
+NW0682,Moor Walk,Holloway Side,residential,-4390,-4120,17,2022-08-19,,active
+NW0683,Wharf Terrace,Holloway Side,residential,-4570,-2780,32,2018-04-07,,active
+NW0684,Canal Row,Holloway Side,residential,-3460,-4440,22,2018-11-27,,active
+NW0685,Forge Gardens,Holloway Side,residential,-2860,-3130,25,2022-05-21,,active
+NW0686,Salt Road,Holloway Side,residential,-3730,-4020,27,2019-11-08,,active
+NW0687,Pear Square,Holloway Side,residential,-3850,-3150,15,2020-03-24,,active
+NW0688,Rowan Terrace,Holloway Side,residential,-4270,-4510,18,2022-12-10,,active
+NW0689,Field Road,Holloway Side,residential,-3640,-4030,23,2017-10-26,,active
+NW0690,Dean Lane,Holloway Side,residential,-4270,-2960,24,2023-04-16,,active
+NW0691,Water Square,Kingsmead,residential,6100,-1800,18,2019-12-28,,active
+NW0692,Poplar Square,Kingsmead,residential,5540,-2170,29,2021-04-28,,active
+NW0693,Castle Square,Kingsmead,residential,4630,-1430,29,2021-09-10,,active
+NW0694,Cedar Street,Kingsmead,residential,4990,-1730,33,2019-12-10,,active
+NW0695,Pine Gardens,Kingsmead,residential,5420,-2730,12,2024-01-05,,active
+NW0696,Linden Yard,Kingsmead,residential,3680,-1390,28,2017-07-04,,active
+NW0697,Priory Square,Kingsmead,residential,4450,-1120,30,2024-01-07,,active
+NW0698,Garden Yard,Kingsmead,residential,4860,-1030,32,2018-09-20,,active
+NW0699,Ferry Lane,Kingsmead,residential,5640,-1100,29,2021-11-13,,active
+NW0700,Heath Place,Kingsmead,residential,5480,-1810,12,2022-11-13,,active
+NW0701,Rope Court,Kingsmead,residential,4900,-1490,12,2024-08-22,,active
+NW0702,Stone Place,Kingsmead,residential,5600,-380,13,2019-09-16,,active
+NW0703,Pear Place,Kingsmead,residential,5600,-1650,28,2024-01-24,,active
+NW0704,Bell Gardens,Kingsmead,residential,4780,-490,21,2022-12-03,,active
+NW0705,Barley Square,Kingsmead,residential,5300,-1350,30,2024-12-29,,active
+NW0706,Abbey Gardens,Kingsmead,residential,5530,-2170,26,2018-09-01,,active
+NW0707,Cooper Lane,Kingsmead,residential,5610,-1460,34,2022-12-18,,active
+NW0708,Gate Walk,Kingsmead,residential,4620,-1500,17,2019-01-20,,active
+NW0709,Swan Court,Kingsmead,residential,5950,-1380,22,2023-05-17,,active
+NW0710,Hazel Row,Kingsmead,residential,4430,-2480,24,2017-01-30,,active
+NW0711,West Court,Kingsmead,residential,5240,-2240,16,2018-08-02,,active
+NW0712,Abbey Street,Kingsmead,residential,4250,-1880,24,2020-01-25,,active
+NW0713,Quarry Court,Kingsmead,residential,5340,-2610,12,2024-10-13,,active
+NW0714,Heath Row,Kingsmead,residential,6020,-3020,22,2022-01-05,,active
+NW0715,Ferry Terrace,Kingsmead,residential,6360,-1610,28,2017-08-17,,active
+NW0716,Cooper Court,Kingsmead,residential,5870,-1420,18,2019-07-07,,active
+NW0717,Rose Road,Kingsmead,residential,3920,-1670,25,2023-07-23,,active
+NW0718,Cross Walk,Kingsmead,residential,3840,-990,25,2018-07-16,,active
+NW0719,Union Street,Kingsmead,residential,5350,-1240,30,2024-04-30,,active
+NW0720,Elm Street,Kingsmead,residential,5990,-270,20,2024-08-20,,active
+NW0721,Silver Lane,Kingsmead,residential,4580,-1110,29,2018-11-25,,active
+NW0722,Gate Row,Kingsmead,residential,5440,-870,19,2022-09-01,,active
+NW0723,Ash Terrace,Kingsmead,residential,4320,-2070,20,2022-05-10,,active
+NW0724,Garden Court,Kingsmead,residential,4810,-1490,29,2019-11-13,,active
+NW0725,Albion Walk,Kingsmead,residential,5650,-920,21,2024-07-30,,active
+NW0726,Fleet Walk,Kingsmead,residential,5120,-2120,24,2022-11-21,,active
+NW0727,Queen Way,Kingsmead,residential,5390,-1410,27,2021-03-05,,active
+NW0728,King Walk,Kingsmead,residential,5420,-2110,30,2022-03-12,,active
+NW0729,Bank Street,Kingsmead,residential,6350,-2330,26,2022-12-25,,active
+NW0730,Field Place,Kingsmead,residential,5380,-1650,36,2021-03-23,,active
+NW0731,Salt Terrace,Kingsmead,residential,3900,-2020,35,2021-01-04,,active
+NW0732,Mint Road,Kingsmead,residential,5660,-2580,28,2022-08-31,,active
+NW0733,Cedar Gardens,Kingsmead,residential,4860,-280,21,2018-05-27,,active
+NW0734,Union Way,Kingsmead,residential,5000,-1530,32,2020-07-31,,active
+NW0735,Poplar Row,Kingsmead,residential,4520,-1380,20,2021-04-30,,active
+NW0736,Alder Court,Kingsmead,residential,4960,-1790,29,2017-01-17,,active
+NW0737,Alder Walk,Kingsmead,residential,5800,-2600,20,2018-10-13,,active
+NW0738,Grange Walk,Kingsmead,residential,4900,-2130,25,2019-12-21,,active
+NW0739,Priory Row,Kingsmead,residential,5940,-1930,32,2020-02-20,,active
+NW0740,Mint Square,Kingsmead,residential,4760,-2810,12,2021-03-02,,active
+NW0741,Cooper Row,Kingsmead,residential,5730,-790,34,2021-05-08,,active
+NW0742,Albion Square,Kingsmead,residential,4700,-1730,22,2020-09-18,,active
+NW0743,Dean Yard,Kingsmead,residential,4230,-170,28,2019-05-21,,active
+NW0744,Dock Road,Kingsmead,residential,5070,-2440,28,2021-05-11,,active
+NW0745,Moor Road,Kingsmead,residential,4560,-360,12,2023-07-02,,active
+NW0746,Forge Yard,Kingsmead,residential,4330,-840,39,2019-03-29,,active
+NW0747,Priory Road,Kingsmead,residential,5860,-1690,21,2019-04-10,,active
+NW0748,Swan Gardens,Kingsmead,residential,5210,-2790,33,2022-06-01,,active
+NW0749,Park Row,Kingsmead,residential,3720,-1630,29,2020-10-15,,active
+NW0750,Cedar Yard,Kingsmead,residential,5770,-1660,25,2023-09-15,,active
+NW0751,Hill Court,Ashcombe,residential,-5560,1740,34,,,planned
+NW0752,Swan Street,Ashcombe,residential,-4820,1460,21,,,planned
+NW0753,Stone Gardens,Ashcombe,residential,-3640,1480,19,,,planned
+NW0754,Orchard Terrace,Ashcombe,residential,-3460,1230,26,,,planned
+NW0755,Gate Court,Ashcombe,residential,-3090,1200,22,,,planned
+NW0756,Silver Row,Ashcombe,residential,-4870,850,26,,,planned
+NW0757,High Place,Ashcombe,residential,-1470,870,31,,,planned
+NW0758,Silver Walk,Ashcombe,residential,-3540,1570,29,,,planned
+NW0759,Pine Row,Ashcombe,residential,-3660,2770,22,,,planned
+NW0760,Victoria Street,Ashcombe,residential,-3300,2960,22,,,planned
+NW0761,Lock Gardens,Ashcombe,residential,-3750,1480,15,,,planned
+NW0762,Silver Place,Ashcombe,residential,-4340,640,15,,,planned
+NW0763,Corn Walk,Ashcombe,residential,-1120,1400,19,,,planned
+NW0764,College Yard,Ashcombe,residential,-4300,450,27,,,planned
+NW0765,Thorn Way,Ashcombe,residential,-3790,3400,23,,,planned
+NW0766,Bank Square,Ashcombe,residential,-3250,1790,28,,,planned
+NW0767,Birch Street,Ashcombe,residential,-2250,2250,19,,,planned
+NW0768,Lark Row,Ashcombe,residential,-3680,2980,14,,,planned
+NW0769,Priory Gardens,Ashcombe,residential,-3200,2780,23,,,planned
+NW0770,West Lane,Ashcombe,residential,-3750,1870,18,,,planned
+NW0771,Fleet Terrace,Dunmere,residential,1120,3470,32,,,planned
+NW0772,Lock Terrace,Dunmere,residential,3050,2220,17,,,planned
+NW0773,Swan Square,Dunmere,residential,1780,590,25,,,planned
+NW0774,Dean Place,Dunmere,residential,4620,1170,21,,,planned
+NW0775,Nelson Row,Dunmere,residential,960,3220,23,,,planned
+NW0776,College Walk,Dunmere,residential,1590,2320,19,,,planned
+NW0777,Bridge Gardens,Dunmere,residential,2110,3630,25,,,planned
+NW0778,Ash Court,Dunmere,residential,1820,920,23,,,planned
+NW0779,Dale Row,Dunmere,residential,2260,4130,21,,,planned
+NW0780,Tower Lane,Dunmere,residential,3430,3110,26,,,planned
+NW0781,Silver Way,Dunmere,residential,30,3160,29,,,planned
+NW0782,Church Yard,Dunmere,residential,4650,4440,27,,,planned
+NW0783,Dock Square,Dunmere,residential,3360,3040,30,,,planned
+NW0784,Alder Lane,Dunmere,residential,2460,2620,24,,,planned
+NW0785,York Street,Dunmere,residential,2540,3140,31,,,planned
+NW0786,Hazel Street,Dunmere,residential,410,3620,23,,,planned
+NW0787,Canal Walk,Dunmere,residential,2440,3570,32,,,planned
+NW0788,Church Terrace,Dunmere,residential,3290,3060,29,,,planned
+NW0789,Brook Place,Dunmere,residential,970,2110,26,,,planned
+NW0790,West Yard,Dunmere,residential,1330,1950,18,,,planned
+NW0791,Ash Yard,Kingsmead,residential,5290,-900,18,,,planned
+NW0792,Wren Place,Kingsmead,residential,7330,-1870,18,,,planned
+NW0793,Well Yard,Kingsmead,residential,4740,-1450,15,,,planned
+NW0794,Albion Gardens,Kingsmead,residential,4010,-220,17,,,planned
+NW0795,Birch Gardens,Kingsmead,residential,6180,-3340,21,,,planned
+NW0796,Beech Walk,Kingsmead,residential,5340,-820,23,,,planned
+NW0797,Gate Road,Kingsmead,residential,5470,-2030,22,,,planned
+NW0798,Dean Road,Kingsmead,residential,4510,-1130,30,,,planned
+NW0799,Ash Place,Kingsmead,residential,4990,-1810,33,,,planned
+NW0800,Willow Walk,Kingsmead,residential,5980,-2280,26,,,planned
+NW0801,Forge Way,Kingsmead,residential,5840,-1360,17,,,planned
+NW0802,Priory Lane,Kingsmead,residential,5190,-1160,14,,,planned
+NW0803,Tower Way,Kingsmead,residential,4840,-820,22,,,planned
+NW0804,Dock Court,Kingsmead,residential,7000,-480,24,,,planned
+NW0805,Cross Place,Kingsmead,residential,7170,-3170,27,,,planned
+NW0806,Orchard Row,Kingsmead,residential,6430,-3870,21,,,planned
+NW0807,Water Terrace,Kingsmead,residential,5960,-2270,20,,,planned
+NW0808,Bridge Road,Kingsmead,residential,6000,-3240,24,,,planned
+NW0809,Clock Square,Kingsmead,residential,2810,-1480,16,,,planned
+NW0810,Rope Lane,Kingsmead,residential,5550,480,17,,,planned
+NW0811,Mint Place,Northgate,residential,-930,5540,25,,,planned
+NW0812,High Way,Northgate,residential,2220,5890,24,,,planned
+NW0813,Water Yard,Northgate,residential,50,5160,22,,,planned
+NW0814,York Terrace,Northgate,residential,700,5890,24,,,planned
+NW0815,Vale Street,Northgate,residential,20,5780,26,,,planned
+NW0816,Thorn Road,Northgate,residential,970,5710,33,,,planned
+NW0817,Orchard Walk,Northgate,residential,1000,4440,28,,,planned
+NW0818,Moor Yard,Northgate,residential,1380,6630,18,,,planned
+NW0819,Vale Yard,Northgate,residential,-1170,5330,21,,,planned
+NW0820,College Way,Northgate,residential,1300,7050,16,,,planned
+NW0821,Tanner Lane,Northgate,residential,-340,6110,23,,,planned
+NW0822,Garden Gardens,Northgate,residential,2060,5900,22,,,planned
+NW0823,Nelson Yard,Northgate,residential,340,4460,12,,,planned
+NW0824,Cooper Yard,Northgate,residential,-140,3380,25,,,planned
+NW0825,Abbey Lane,Northgate,residential,410,5760,31,,,planned
+NW0826,Bell Place,Northgate,residential,-750,5300,29,,,planned
+NW0827,Station Street,Northgate,residential,920,4620,25,,,planned
+NW0828,Wharf Walk,Northgate,residential,-1240,5760,24,,,planned
+NW0829,Water Place,Northgate,residential,330,5920,25,,,planned
+NW0830,Hill Street,Northgate,residential,-570,5380,30,,,planned
+NW0831,Well Court,Northgate,residential,120,4660,33,,,planned
+NW0832,Rose Row,Northgate,residential,-20,5990,32,,,planned
+NW0833,Maple Way,Northgate,residential,-640,4510,29,,,planned
+NW0834,Chapel Gardens,Northgate,residential,750,7110,24,,,planned
+NW0835,Oak Gardens,Northgate,residential,-200,5490,28,,,planned
+NW0836,Bridge Terrace,Northgate,residential,1710,6390,24,,,planned
+NW0837,West Row,Northgate,residential,190,5420,28,,,planned
+NW0838,Park Way,Northgate,residential,-110,5170,29,,,planned
+NW0839,Quarry Terrace,Northgate,residential,810,5950,12,,,planned
+NW0840,Nelson Road,Northgate,residential,440,4390,17,,,planned
+NW0841,Willow Street,Northgate,residential,120,4820,21,,,planned
+NW0842,Ferry Place,Northgate,residential,-350,5640,24,,,planned
+NW0843,Mint Gardens,Northgate,residential,770,4800,28,,,planned
+NW0844,Bell Road,Northgate,residential,1870,6630,20,,,planned
+NW0845,Cross Court,Northgate,residential,1040,5890,24,,,planned
+NW0846,Barley Row,Northgate,residential,-200,5020,25,,,planned
+NW0847,Alder Street,Northgate,residential,2290,4580,25,,,planned
+NW0848,College Lane,Northgate,residential,960,7340,19,,,planned
+NW0849,Moor Row,Northgate,residential,1550,6140,26,,,planned
+NW0850,Garden Square,Northgate,residential,-70,6090,29,,,planned
+NW0851,Bridge Street,Northgate,residential,1200,5410,24,,,planned
+NW0852,Wren Lane,Northgate,residential,970,4390,27,,,planned
+NW0853,Beech Way,Northgate,residential,1500,5940,18,,,planned
+NW0854,Bell Street,Northgate,residential,-2040,4830,24,,,planned
+NW0855,Chapel Lane,Northgate,residential,180,6350,25,,,planned
+NW0856,Linden Row,Westbrook,residential,-7600,310,22,,,planned
+NW0857,Water Gardens,Westbrook,residential,-5310,750,26,,,planned
+NW0858,Clifton Road,Westbrook,residential,-6160,300,17,,,planned
+NW0859,Market Yard,Westbrook,residential,-6590,1390,30,,,planned
+NW0860,Barley Gardens,Westbrook,residential,-6090,-910,14,,,planned
+NW0861,Bell Walk,Westbrook,residential,-6040,210,35,,,planned
+NW0862,High Court,Westbrook,residential,-7260,1200,28,,,planned
+NW0863,Albion Terrace,Westbrook,residential,-6830,-350,20,,,planned
+NW0864,Field Lane,Westbrook,residential,-6490,1210,17,,,planned
+NW0865,Lime Way,Westbrook,residential,-5830,460,19,,,planned
+NW0866,Dock Street,Westbrook,residential,-5560,-650,23,,,planned
+NW0867,Corn Lane,Westbrook,residential,-7980,950,30,,,planned
+NW0868,Well Walk,Westbrook,residential,-4560,-1040,16,,,planned
+NW0869,College Row,Westbrook,residential,-6600,820,20,,,planned
+NW0870,Tower Street,Westbrook,residential,-7040,740,31,,,planned
+NW0871,Birch Terrace,Westbrook,residential,-5640,-450,25,,,planned
+NW0872,Water Row,Westbrook,residential,-6030,-1130,22,,,planned
+NW0873,Bell Square,Westbrook,residential,-3920,840,22,,,planned
+NW0874,Salt Court,Westbrook,residential,-5280,-180,25,,,planned
+NW0875,Maple Lane,Westbrook,residential,-6380,520,24,,,planned
+NW0876,Spring Road,Westbrook,residential,-5710,-720,23,,,planned
+NW0877,Ash Square,Westbrook,residential,-6660,320,23,,,planned
+NW0878,Castle Lane,Westbrook,residential,-6970,-1260,26,,,planned
+NW0879,Elm Court,Westbrook,residential,-8070,-540,30,,,planned
+NW0880,Rope Row,Westbrook,residential,-6780,720,18,,,planned
+NW0881,Nelson Street,Westbrook,residential,-5640,-850,17,,,planned
+NW0882,Heath Walk,Westbrook,residential,-4350,-1470,23,,,planned
+NW0883,Clock Court,Westbrook,residential,-6190,730,24,,,planned
+NW0884,Well Way,Westbrook,residential,-7390,600,19,,,planned
+NW0885,Union Lane,Westbrook,residential,-5690,-420,28,,,planned
+NW0886,Silver Terrace,Westbrook,residential,-4370,240,21,,,planned
+NW0887,Fleet Street,Westbrook,residential,-7690,650,22,,,planned
+NW0888,Park Place,Westbrook,residential,-7390,450,36,,,planned
+NW0889,Station Gardens,Westbrook,residential,-5970,240,21,,,planned
+NW0890,Dale Road,Westbrook,residential,-5240,660,25,,,planned
+NW0891,Park Street,Westbrook,residential,-6690,-250,26,,,planned
+NW0892,Silver Yard,Westbrook,residential,-6210,80,24,,,planned
+NW0893,Rope Yard,Westbrook,residential,-5810,-680,26,,,planned
+NW0894,King Terrace,Westbrook,residential,-6950,-480,22,,,planned
+NW0895,School Street,Westbrook,residential,-7060,90,23,,,planned
+NW0896,Garden Walk,Westbrook,residential,-7240,450,33,,,planned
+NW0897,Oak Yard,Westbrook,residential,-6230,1960,17,,,planned
+NW0898,Cedar Way,Westbrook,residential,-4600,1370,30,,,planned
+NW0899,Pine Terrace,Westbrook,residential,-6630,750,25,,,planned
+NW0900,Birch Way,Westbrook,residential,-7060,2500,23,,,planned
+NW0901,Market Lane,Market Street,retail,310,-920,19,2017-05-01,2021-08-31,closed
+NW0902,Bank Court,Riverside,park,750,1650,25,2017-05-01,2023-02-28,closed
+NW0903,Queen Walk,Brindley,residential,-2610,-1510,24,2017-05-01,2024-10-31,closed

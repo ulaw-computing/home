@@ -1,0 +1,62 @@
+{
+ "dataset": "Northway Bike Share (Wexley), one-week extract",
+ "period": "2026-03-09 to 2026-03-15 (UTC)",
+ "seed": 20260309,
+ "synthetic": true,
+ "licence": "CC BY 4.0",
+ "people": "The members in this data do not exist; any resemblance to real people is coincidental.",
+ "files": [
+  {
+   "path": "journeys.csv",
+   "bytes": 16837170
+  },
+  {
+   "path": "members.csv",
+   "bytes": 1054336
+  },
+  {
+   "path": "ready-made/demand_week.csv",
+   "bytes": 5822341
+  },
+  {
+   "path": "ready-made/journeys_parquet/date=2026-03-09/part-0.parquet",
+   "bytes": 805882
+  },
+  {
+   "path": "ready-made/journeys_parquet/date=2026-03-10/part-0.parquet",
+   "bytes": 808864
+  },
+  {
+   "path": "ready-made/journeys_parquet/date=2026-03-11/part-0.parquet",
+   "bytes": 699020
+  },
+  {
+   "path": "ready-made/journeys_parquet/date=2026-03-12/part-0.parquet",
+   "bytes": 795560
+  },
+  {
+   "path": "ready-made/journeys_parquet/date=2026-03-13/part-0.parquet",
+   "bytes": 795520
+  },
+  {
+   "path": "ready-made/journeys_parquet/date=2026-03-14/part-0.parquet",
+   "bytes": 624711
+  },
+  {
+   "path": "ready-made/journeys_parquet/date=2026-03-15/part-0.parquet",
+   "bytes": 711942
+  },
+  {
+   "path": "rebalancing.csv",
+   "bytes": 58188
+  },
+  {
+   "path": "stations.csv",
+   "bytes": 64611
+  },
+  {
+   "path": "weather.csv",
+   "bytes": 6656
+  }
+ ]
+}
