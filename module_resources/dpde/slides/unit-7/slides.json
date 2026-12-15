@@ -1,0 +1,110 @@
+{
+ "count": 21,
+ "slides": [
+  {
+   "n": 1,
+   "file": "slide-01.webp",
+   "text": "Unit 7: Containerisation Distributed Processing and Data Engineering"
+  },
+  {
+   "n": 2,
+   "file": "slide-02.webp",
+   "text": "Unit outcomes By the end of this unit, you will be able to: • Critically compare containers and virtual machines as solutions to the reproducibility problem. • Implement a Dockerfile that packages a data or machine learning application, and run it with ports, configuration and storage. • Evaluate a container image against good practice for size, security and versioning, and improve it with justification. • Justify when several containers should run together, and how tools such as Compose support this."
+  },
+  {
+   "n": 3,
+   "file": "slide-03.webp",
+   "text": "A program is more than its code • A program depends on much more than the code you your code write: the language and its version, the packages it imports and their versions, operating system libraries Settings: environment variables (MODEL_VERSION) underneath them, files it expects in particular folders, and settings such as environment variables (named values the operating system passes to a program Files and folders: the model file when it starts). • Together these are its environment. On the Packages: pandas 2.2, scikit-learn developer's machine the environment happens to be right, so the program works. Language: Python 3.12 • Software is reproducible when it behaves the same wherever it runs. That needs the same environment Operating system libraries everywhere, not just the same code. Everything under the code is its environment"
+  },
+  {
+   "n": 4,
+   "file": "slide-04.webp",
+   "text": "\"It works on my machine\" • Northway's analyst built a demand prediction service: give it a Analyst's laptop Server Why it breaks station and an hour, and it returns the number of journeys it expects to start. It works on the analyst's laptop but fails on Python 3.12 3.9 newer features missing the server. Each difference breaks it for a different reason: • The server has Python 3.9 and pandas 1.5, older than the pandas 2.2 1.5 functions the code calls missing laptop's 3.12 and 2.2, so features the code relies on do not exist there. Model folder C:/Users/ana/ does not file not found models exist • The code loads its model from C:/Users/ana/models, a folder that exists only on the analyst's Windows laptop. MODEL_VE set not set value missing RSION • It reads a setting from an environment variable that was only ever set on the laptop, so on the server the value is missing. • None of these is a bug in the code. The environment is The code: identical on both different."
+  },
+  {
+   "n": 5,
+   "file": "slide-05.webp",
+   "text": "Why instructions are not enough • The traditional fix is installation instructions: a README listing README: install Python, then pip install pandas scikit- learn ... what to install. But people skip steps, install a newer version because the old one is no longer offered, or already have Month 0 something different. Over time, machines set up from the same instructions drift apart. Server 1 Server 2 Server 3 pandas 2.2 pandas 2.2 pandas 2.2 • Pinning exact package versions (pandas==2.2.3 in a requirements file) helps, but does not cover the language Month 6 version, the operating system or the files around the program. • The reliable answer is to package the environment itself with Server 1 pandas 2.2 Server 2 pandas 2.3 Server 3 pandas 3.0; scikit- learn missing the code, so every machine runs exactly the same thing. Key concept: if the environment is not packaged with the program, the program is not reproducible. Package the environment with the code, and every server runs exactly the same thing"
+  },
+  {
+   "n": 6,
+   "file": "slide-06.webp",
+   "text": "Virtual machines: package a whole computer • A virtual machine (VM) is a complete computer simulated in software. A hypervisor divides one physical machine prediction service prediction service prediction service into several VMs, each with its own virtual hardware and its own full operating system. Python, pandas, model Python, pandas, model Python, pandas, model • A VM image captures that whole computer, so anything that runs in it runs the same Full operating system Full operating system Full operating system elsewhere. This is what IaaS providers rent (several GB) (several GB) (several GB) out (Unit 2). • The cost is size and speed: each VM carries Hypervisor a full operating system of several gigabytes, takes tens of seconds or minutes to start, Hardware and reserves memory for it. The same operating system, three times"
+  },
+  {
+   "n": 7,
+   "file": "slide-07.webp",
+   "text": "Containers: package just the application • A container packages an application with the libraries and files it needs, but not the operating system's kernel: the core part that manages the hardware and running programs. All prediction service prediction service prediction service containers on a machine share the host's kernel, which keeps each one separate, with its own files, processes and network. Python, pandas, model Python, pandas, model Python, pandas, model • So a container image is tens to hundreds of megabytes and starts in about a second. Docker made containers easy to Container engine build and run from 2013. • VMs give stronger separation and can run a different One operating system and kernel operating system; containers are smaller and faster. In the Hardware cloud, containers usually run inside VMs to get both. Key concept: a VM packages a computer; a container VM Container packages an application. Size several GB about 420 MB (Northway's service) Start-up about a minute about a second"
+  },
+  {
+   "n": 8,
+   "file": "slide-08.webp",
+   "text": "Images, containers and layers • An image is the packaged environment: a Image: read-only layers Two containers from it read-only template holding the application, writable layer 1 service code and model its dependencies and the command to run. A container is a running copy of an image; shared image layers one image can run as many containers. packages installed by pip (the largest) • A container adds a thin writable layer for changes made while it runs. Those changes writable layer 2 python:3.12-slim (base) are lost when the container is removed. • An image is built as a stack of layers, one shared image layers for each build step that changes files. Layers are shared: ten images built on the same base store that base only once. Each container adds only its own changes, which are lost when it is removed."
+  },
+  {
+   "n": 9,
+   "file": "slide-09.webp",
+   "text": "The build cache • When an image is rebuilt, Docker reuses Good order Bad order each layer whose step and inputs have FROM python:3.12-slim FROM python:3.12-slim reused reused not changed. Once one layer changes, every layer after it is rebuilt. COPY requirements.txt . COPY . . (app.py changed) • So the steps that change least go first, reused rebuilt and the code, which changes most, goes RUN pip install ... RUN pip install ... last. Installing packages before copying reused rebuilt the code means a code change rebuilds COPY . . (app.py changed) only the small last layers. rebuilt Key concept: put what changes least at the top. rebuild: about 1 second rebuild: about 95 seconds"
+  },
+  {
+   "n": 10,
+   "file": "slide-10.webp",
+   "text": "The Dockerfile is the recipe • A Dockerfile is a text file of the steps that build an start from FROM python:3.12-slim WORKDIR /app image, run from top to bottom. Unlike installation instructions, a machine follows it exactly, every time. what it needs COPY requirements.txt . RUN pip install --no-cache-dir -r requirements.txt • It answers four questions in order: what to start from (FROM a base image), what the application needs COPY . . ENV MODEL_PATH=models/model.joblib what it is (COPY the requirements, RUN the install), what the application is (COPY the code), and how to start it EXPOSE 8080 (CMD). Other steps set the working folder, default RUN useradd --create-home appuser USER appuser how to run it settings and the user it runs as. CMD [\"uvicorn\", \"app:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8080\"] • It belongs in version control with the code, so the image can be rebuilt exactly from any commit. Key concept: the Dockerfile is the recipe."
+  },
+  {
+   "n": 11,
+   "file": "slide-11.webp",
+   "text": "What goes in, and what stays out • requirements.txt lists the Python Build folder packages with exact versions (for app.py example pandas==2.2.3), so every build requirements.txt Image installs the same ones. Without versions, northway-predict:1.0.0 two builds a month apart can differ. models/model.joblib • Everything copied into an image can be Dockerfile read by anyone who has the image. data/ A .dockerignore file stops files reaching .dockerignore notebooks/ the build: version-control history, large stops these data files and, above all, secrets such as .env passwords or key files. .git/ .env: a password here would be readable by anyone with the image"
+  },
+  {
+   "n": 12,
+   "file": "slide-12.webp",
+   "text": "From image to running container • docker build reads the Dockerfile and the build folder, runs each step in order, saves each Dockerfile Image northway-predict Container + build folder running result as a layer, and names the finished image :1.0.0 with a tag, such as northway-predict:1.0.0. • docker run creates a container from an image: it docker build: docker run: adds a writable layer, starts runs each step, adds a writable layer, gives the container its saves layers CMD own separate files, processes and network, and starts the command in CMD. The service is now The running container: sealed off running, but sealed off from everything outside it. • What differs each time it runs (how to reach it, own files own processes own network its settings and where its data lives) is supplied when it starts, not built into the image. Reaching it, its settings and its data are supplied at start-up (next slides)"
+  },
+  {
+   "n": 13,
+   "file": "slide-13.webp",
+   "text": "Ports: reaching the service • The service listens on port 8080, but inside Host (your machine) the container's own network. Nothing Container outside can reach it until that port is published. Browser localhost:8080 • Publishing a port tells Docker to forward /predict?station_id =NW0329&hour=8 service listening on port 8080 requests from a port on the host to a port in the container. -p 8080:8080 forwards host -p 8080:8080 port 8080 to container port 8080; the host (host:container) port comes first. • The host port can be any free port, so Answer: predicted_starts 7.3 for Thorn Court at 08:00 (model 1.0.0) several containers listening on 8080 inside can run side by side on different host ports. -p 9000:8080 would run a second copy beside it: same port inside, different port outside."
+  },
+  {
+   "n": 14,
+   "file": "slide-14.webp",
+   "text": "Settings and storage from outside • The same image should run unchanged in Image northway-predict:1.0.0 testing and live use, with only its settings different. Settings are passed in as environment variables when the container starts (-e Testing Live MODEL_VERSION=1.0.0), and the application reads them. Secrets are supplied the same way -e MODEL_VERSION=1.0.0-test -e MODEL_VERSION=1.0.0 at run time, never built in. • A container's own files disappear when it is -v: test models folder -v: live models folder removed. Files that must outlive it, such as a database or a model updated separately from A volume outlives the container: the code, are kept in a volume: a folder outside models folder still on the the container mounted into it (-v container 1 removed host container 2 reads it $(pwd)/models:/app/models). Key concept: the same image, different settings."
+  },
+  {
+   "n": 15,
+   "file": "slide-15.webp",
+   "text": "Registries and tags • An image built on a laptop has to reach the Server 1 servers that will run it. A registry stores push images so any machine can pull them: Laptop Registry Server 2 northway-predict:1.0.0 Docker Hub, GitHub Container Registry, or a cloud provider's own (Amazon ECR, Server 3 Google Artifact Registry, Azure Container Registry). Two servers both running northway-predict:latest • A tag names a version of an image. Tags can be moved: pushing a new image with pulled on Monday pulled on Thursday the same tag replaces what it points to. The default tag, latest, moves with every push, so it cannot say what is running. Same tag, different images?"
+  },
+  {
+   "n": 16,
+   "file": "slide-16.webp",
+   "text": "Versions make rollback possible • A clear, unchanging version tag for each 1.0.0 northway-predict:1.0.0: the starter model release records exactly what is running and lets anyone return to a known image. Semantic versions 1.1.0 northway-predict:1.1.0: the station-hour model, which beats the baseline (MAJOR.MINOR.PATCH) also say what kind of change each release is. northway-predict:1.2.0: a new model that turns out worse once • If a new release misbehaves, the 1.2.0 running previous version can be run again, knowing it is identical to what ran before. rollback: run 1.1.0 again, identical to before Key concept: a clear version tag makes rollback possible. If every release had been tagged latest: which one was working?"
+  },
+  {
+   "n": 17,
+   "file": "slide-17.webp",
+   "text": "Several containers together • Each container should do one job, so a real application is services: predict: image: northway- often several: a web service and its database, for example. predict:1.0.0 ports: [\"8080:8080\"] predict port 8080 Starting each with a long docker run command, in the right environment: MODEL_VERSION: \"1.0.0\" order, on a shared network, is error-prone. DATABASE_URL: \"postgresql://app • Docker Compose describes the set in one file, compose.yaml @db:5432/northway\" depends_on: [db] db: reaches \"db\" by name (services, ports, settings, volumes and which depends on image: postgres:16 environment: which), and starts them together with one command. POSTGRES_PASSWORD_FILE: /run/secrets/db_password db postgres:16 Containers in the file reach each other by service name. volumes: [\"dbdata:/var/lib/...\"] • Compose runs containers on one machine. Running many containers across many machines, with restarts and scaling, volume: dbdata needs an orchestrator such as Kubernetes. Key concept: Compose for a few containers on one machine; an orchestrator for many across many. password from a secret file"
+  },
+  {
+   "n": 18,
+   "file": "slide-18.webp",
+   "text": "Smaller images • Every file in an image must be Northway's prediction service image downloaded, stored and started each time a new copy runs, so a large python:3.12 1.3 GB image makes a service slower to start and to scale. • A slim base image leaves out python:3.12-slim 0.42 GB compilers and tools the service never uses. A multi-stage build installs or compiles in a first stage with full tools, 0.0 GB 0.2 GB 0.4 GB 0.6 GB 0.8 GB 1.0 GB 1.2 GB 1.4 GB 1.6 GB then copies only the result into a Same packages (pandas, scikit-learn, the web framework) in both: the difference is clean, small final image. operating system tools the service never uses Session Guide"
+  },
+  {
+   "n": 19,
+   "file": "slide-19.webp",
+   "text": "Safer images • Every program in an image could have a slim base image FROM python:3.12-slim security flaw that needs patching, so fewer programs means less to trust and no pip cache --no-cache-dir less to patch. • Run as an ordinary user, not root, so a USER appuser non-root user compromised service can do less. Keep secrets out of the image. Scan images .dockerignore excludes .env with tools such as Docker Scout or Trivy, no secrets in the image which list packages with known security problems. fixed version tag northway-predict:1.1.0 Key concept: everything in the image must be trusted. Scan with Docker Scout or Trivy to list packages with known security problems."
+  },
+  {
+   "n": 20,
+   "file": "slide-20.webp",
+   "text": "Summary • A program depends on its whole environment; packaging that environment makes it reproducible. • A VM packages a whole computer; a container packages only the application and shares the host's kernel. • Images are built in layers; putting what changes least first keeps rebuilds quick. • The Dockerfile is the recipe, kept in version control; .dockerignore keeps secrets and clutter out. • The same image runs anywhere; ports, environment variables and volumes supply what differs. • Fixed version tags make rollback possible; Compose runs a few containers together; small, non-root images are faster and safer."
+  },
+  {
+   "n": 21,
+   "file": "slide-21.webp",
+   "text": "Next steps and questions Next: Unit 7 Engage - Lab. You will: • train the model and look at the service • write the Dockerfile • run the container and call it • make the image smaller, safer and versioned • add the service to your architecture diagram After the session: Unit 7 Consolidate Task - What Containers Leave Unsolved. Questions?"
+  }
+ ]
+}

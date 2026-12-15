@@ -1,0 +1,105 @@
+{
+ "count": 20,
+ "slides": [
+  {
+   "n": 1,
+   "file": "slide-01.webp",
+   "text": "Unit 6: Streaming Data Distributed Processing and Data Engineering"
+  },
+  {
+   "n": 2,
+   "file": "slide-02.webp",
+   "text": "Unit outcomes By the end of this unit, you will be able to: • Critically evaluate whether a requirement needs batch, micro-batch or stream processing, and justify the choice. • Analyse how a message broker such as Kafka stores and delivers events, and evaluate the trade-offs between delivery guarantees. • Apply windows and watermarks to event-time processing, and evaluate the trade- off between completeness and latency when data arrives late. • Design an architecture that combines batch and stream processing, justifying where scheduled batch jobs fit."
+  },
+  {
+   "n": 3,
+   "file": "slide-03.webp",
+   "text": "Batch processing and its limit • Batch processing collects data for a period, Batch: complete, but up to a day old such as a day, then processes it all in one processed at 02:00 run. It is simple, efficient and complete, because by the time it runs all the data for the period has arrived. • Its limit is time: an answer built from last 00:00 06:00 12:00 18:00 24:00 night's data is up to a day old. Stream: always fresh, always running • Stream processing handles data continuously as it arrives, so answers are minutes or seconds old. But a streaming job runs all the time, so it pays for machines all the time, and it must cope with data that 00:00 06:00 12:00 18:00 24:00 arrives late, twice or not at all. Each arrow: data processed as it arrives"
+  },
+  {
+   "n": 4,
+   "file": "slide-04.webp",
+   "text": "Stream only what cannot wait • The choice depends on the decision, not the Within a minute By tomorrow data: how soon does the answer stop being useful? • Some of Northway's decisions lose their value Rider app: bikes available Nightly demand table within minutes: sending a van to a station about to run empty, showing riders which stations have bikes, and alerting staff when a station Van dispatch Weekly model retrain goes silent. • Others work perfectly well on yesterday's data: the nightly demand table, retraining the model Silent station alert Monthly reports and reports for managers. Streaming them would add the always-on cost for no benefit. stream batch Key concept: stream only what the decision needs now. a few minutes"
+  },
+  {
+   "n": 5,
+   "file": "slide-05.webp",
+   "text": "Three ways to process arriving data • Latency is the time from an event happening to Batch: all five minutes processed at 02:00 next night its result being available. There are three ways to process arriving data, each with a different latency: answer: next morning • Batch: collect for a period, then process in one Micro-batch: processed at the end of each minute run. Latency of hours. • Micro-batch: every few seconds or minutes, process whatever has arrived as a small batch. Latency of seconds to minutes. answer: about a minute later • Stream (per event): process each event the Per event: each report processed as it arrives moment it arrives. Latency below a second. • Micro-batch gives most of the speed of streaming with much of the efficiency of batch. answer: immediately"
+  },
+  {
+   "n": 6,
+   "file": "slide-06.webp",
+   "text": "Structured Streaming, and the cost of speed • Spark Structured Streaming works in micro- A stream as a table that keeps growing batches. It treats a stream as a table that keeps reports, minute 1 growing: you write the same DataFrame code reports, minute 2 same query results as for a batch, and Spark runs it again on each each minute updated new micro-batch, remembering what it has reports, minute 3 already processed. • So streaming code looks familiar and can be reports, minute 4 tested on a batch first. Per-event engines such as Apache Flink are used where answers are Bikes available How fresh Runs needed in under a second. • The faster the answer, the more continuously Batch about a day old about 3 hours a night the system runs, and the more it costs. Micro-batch about a minute all day Key concept: latency and cost rise together. Per event under a second all day; most complex"
+  },
+  {
+   "n": 7,
+   "file": "slide-07.webp",
+   "text": "Events, and their two times • An event is a record that something happened One real report from Northway's feed (Tuesday 10 March) at a particular time: a payment, a sensor NW0329 (Thorn reading, a station reporting its bikes. A stream is station_id Court) a sequence of events that never ends. • Bike-share schemes publish station reports in a num_bikes_available 3 common layout, GBFS (the General Bikeshare num_docks_available 19 Feed Specification): bikes available, docks available, and when the report was made. last_reported 07:14:34 event time: when the station made the report • Every event has two times. Event time is when 07:21:19 it happened. Processing time is when the received_at processing time: when it arrived system receives it. A device that loses its signal sends its reports when it reconnects, so events nearly 7 minutes late can arrive minutes late and out of order."
+  },
+  {
+   "n": 8,
+   "file": "slide-08.webp",
+   "text": "Group by when it happened • A question such as \"how many bikes Grouped by arrival time were at this station at 07:45?\" is about 07:40 to 07:45: 3 rentals 07:45 to 07:50: 3 rentals event time. 07: • Grouping by processing time puts late 44 events in the wrong period, and a burst of late reports delivered together after an Grouped by event time outage looks like a burst of activity. • Grouping by event time puts every event 07:40 to 07:45: 4 rentals 07:45 to 07:50: 2 rentals where it belongs, but means deciding 07: 44 how long to wait for late ones. Key concept: group by when it happened. The late rental: made at 07:44, arrived at 07:52"
+  },
+  {
+   "n": 9,
+   "file": "slide-09.webp",
+   "text": "Why a message broker, and how Kafka stores events • Without something in the middle, every station would Producers Topic: station-reports have to send its reports to every system that uses partition 0 them, and a system that was down would miss NW0131 Wexley Central 0 1 2 3 4 5 new here everything sent meanwhile. • A message broker sits in between: producers send events to it, it stores them, and consumers read them. partition 1 Apache Kafka is the most widely used broker for data NW0001 new Exchange Square 0 1 2 3 4 5 streams. here • Kafka stores events in topics, named streams such as station-reports. Each topic is split into partitions, each partition 2 an ordered log where every record has a position NW0329 new Thorn Court 0 1 2 3 4 5 number, its offset. A record's key decides its partition, here so all reports from one station go to the same partition and stay in order. numbers: offsets, each record's position"
+  },
+  {
+   "n": 10,
+   "file": "slide-10.webp",
+   "text": "Offsets, consumer groups and replay • A consumer reads a partition in order and station-reports commits its offset, recording how far it has got, so after a restart it carries on from there. partition 0 partition 1 partition 2 • A consumer group shares a topic: each partition is read by one consumer in the group, so the Group \"availability\" work is divided. If a consumer fails, its partitions are given to the others. Consumer A ✕ Consumer B • Kafka does not delete a record when it is read. was reading partition 0, at offset 41 partitions 1 and 2, then 0 from offset 41 It keeps records for a retention period (seven days by default), so consumers can fail, catch rebalance: the partition is picked up where A left off up, or replay events to rebuild results. Group \"archive\" Key concept: Kafka keeps the events. Consumer C: reads all three partitions into object storage, at its own pace"
+  },
+  {
+   "n": 11,
+   "file": "slide-11.webp",
+   "text": "Commit before or after? • A consumer reads a record, processes it At most once: Thorn Court's 07:14 report and commits its offset. If it fails part-way, the commit process ✕ lost order of those steps decides what happens: • At most once: commit, then process. A failure loses the record. At least once: Thorn Court's 07:14 report • At least once: process, then commit. A failure means the record is processed process ✕ (no commit) process again counted twice again, so duplicates appear. • Exactly once: save the offset and the result Exactly once: Thorn Court's 07:14 report together. Each record counts once, but it is the most complex to set up. process + commit together counted once"
+  },
+  {
+   "n": 12,
+   "file": "slide-12.webp",
+   "text": "At least once, then remove duplicates • Duplicates also come from producers that station_id last_reported bikes resend after a timeout. So most systems NW0003 07:33:43 51 accept at least once delivery and make NW0003 07:33:43 51 dropDuplicates( station_id, processing safe to repeat. last_reported) NW0003 07:34:43 51 • Processing is idempotent when doing it NW0003 07:35:43 51 twice gives the same result as once: \"bikes at Thorn Court at 07:14 = 3\" is idempotent; \"add 1 to the count\" is not. \"Set bikes to 3\" \"Add 1 to the count\" • Records with a unique key can be de- twice → 3 twice → 2 duplicated. A Northway report is identified by its station and its report time. The first is idempotent: safe to repeat. Northway's replayed feed includes repeated Key concept: at least once, then remove reports, as a real feed does. duplicates."
+  },
+  {
+   "n": 13,
+   "file": "slide-13.webp",
+   "text": "A window turns a stream into answers • A stream never ends, so a question such as Tumbling: bikes available every five minutes \"how many bikes?\" needs a period to be answered over. A window groups events by event time into periods, and an answer is calculated for each. Sliding: trend over the last fifteen minutes • Tumbling windows are fixed and back to back, so each event is in exactly one. Sliding windows overlap, so each event is in several, which smooths out short bursts. Session: a burst of activity Session windows stay open while events keep coming and close after a gap, which suits activity that comes in bursts. Key concept: a window turns a stream into Grey marks: events over half an hour (illustration) answers."
+  },
+  {
+   "n": 14,
+   "file": "slide-14.webp",
+   "text": "Writing a windowed query • A windowed query is ordinary spark.readStream.schema(s).csv(\"feed\") watch the folder: each new file is new data DataFrame code with three additions. .withWatermark(\"last_reported\", \"5 minutes\") wait up to 5 minutes for late readStream reads a source as a reports stream, so each new file or record is .dropDuplicates([\"station_id\", \"last_reported\"]) remove repeated reports new data. window() groups by event .groupBy(F.window(\"last_reported\", \"5 minutes\"), one answer per station per five time into windows. withWatermark() minutes says how long to wait for late events. \"station_id\") by event time • Spark then runs the query on every .agg(F.max_by(\"num_bikes_available\", micro-batch, keeps the partial result \"last_reported\")) bikes in the latest report for each window still open, and writes a window's result when it closes. Spark runs this on every micro-batch, keeps the count for each window still open, and writes a window's result when it closes."
+  },
+  {
+   "n": 15,
+   "file": "slide-15.webp",
+   "text": "How long to wait? • When a window's period ends, late events for it may Late re ports dropped Answer ready after still be on their way. A streaming job cannot wait for 5,000 window ends ever, or it would never give an answer and would have 4,500 4,151 18 min 16 min to remember every window. 4,000 16 min • A watermark sets how long to wait. With a five-minute 3,500 14 min 12 min watermark, once a report stamped 07:55 has arrived, 3,000 10 min Spark assumes nothing before 07:50 is still coming, 2,500 2,198 2,000 8 min so the 07:45 to 07:50 window is finished. Anything that 6 min 1,500 6 min arrives later is dropped. 1,000 4 min • A short wait answers sooner but drops more late 500 263 2 min 2 min events; a long wait keeps them but answers later. 0 0 min 1 min 5 min 15 min 1 min 5 min 15 min Key concept: every watermark trades completeness for speed. Purple: a 5-minute watermark. Good enough for van dispatch? Measured on the replayed Tuesday morning: 90,807 reports (Session Guide and Lab)"
+  },
+  {
+   "n": 16,
+   "file": "slide-16.webp",
+   "text": "Late, repeated and missing reports • A real feed has late reports, repeated Thorn Court NW0329 reports and impossible values, and some late reports marked sources stop sending altogether. • A watermark only reacts to reports that arrive. A station that stops reporting Spring Square NW0336 07:37 alert: silent for 10 minutes sends nothing, so its windows never silent after 07:27 appear and no count reveals the problem. Pear Row • Detecting silence needs its own rule that NW0047 looks for missing reports, such as \"no reports 31 of 34 docks report from a station for ten minutes\". 07:10 07:30 07:50 Magenta: Thorn Court's reports made at 07:14, 07:35 and 07:45, each arriving 7 to 8 minutes late"
+  },
+  {
+   "n": 17,
+   "file": "slide-17.webp",
+   "text": "Two paths, or one? • Most organisations need both a fast view (from the Lambda: two paths, two versions of the logic stream) and a complete, correct history (from batch). Structured Streaming dashboard • The lambda architecture runs two paths side by side: Live feed → a fast streaming path for answers now, and a batch Kafka object path that later recomputes complete answers from all storage nightly Spark demand table the stored data. It is robust, but the same logic has to be written and kept in step twice. • The kappa architecture uses one streaming path for Kappa: one streaming path; replay the log to recompute everything, and replays the stored events through it Live feed → Kafka one streaming job dashboard and history when results must be recomputed. It needs only one version of the logic, but the events must be kept long enough to replay. replay from offset 0 Key concept: use the simplest design that meets both Kappa's cost: the log must be kept long enough to replay. needs."
+  },
+  {
+   "n": 18,
+   "file": "slide-18.webp",
+   "text": "Not everything needs to run all the time • Alongside a stream, most platforms run batch Stream all day: live feed and five-minute availability answers jobs on a timetable: load yesterday's data, rebuild summary tables, retrain a model weekly. 00:00 06:00 12:00 18:00 24:00 These jobs depend on each other, so the order matters. • A scheduler starts each job at the right time and 01:00 journey export in the right order, and decides what happens if one fails. cron runs commands at set times on 02:00 build the demand table Sundays: weekly retrain, after the demand table one machine. Workflow orchestrators such as Apache Airflow describe jobs and their 05:00 check yesterday's predictions dependencies as a graph, so a job starts only when the jobs it depends on have succeeded, and every run is recorded. Each job starts only if the one before it succeeded. Key concept: not everything needs to run all the time."
+  },
+  {
+   "n": 19,
+   "file": "slide-19.webp",
+   "text": "Summary • Batch is complete but late; stream only the decisions that lose their value within minutes. • Micro-batching gives answers in about a minute; the faster the answer, the more it costs to run. • Group events by when they happened, not when they arrived. • Kafka stores events in partitioned logs, so consumers can fail, catch up and replay. • Accept at least once delivery and make processing safe to repeat. • Windows turn a stream into answers; a watermark trades completeness for speed; silence needs its own rule. • Combine the stream with scheduled batch jobs in the simplest design that meets both needs."
+  },
+  {
+   "n": 20,
+   "file": "slide-20.webp",
+   "text": "Next steps and questions Next: Unit 6 Engage - Lab. You will: • meet the live feed and find its problems • send it through Kafka, and fail a consumer • calculate bikes available every five minutes • choose a watermark and measure what it drops • detect stations about to run empty or gone silent • add the stream to your architecture diagram After the session: Unit 6 Consolidate Task - How Late Is Too Late? Questions?"
+  }
+ ]
+}

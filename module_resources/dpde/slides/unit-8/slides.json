@@ -1,0 +1,100 @@
+{
+ "count": 19,
+ "slides": [
+  {
+   "n": 1,
+   "file": "slide-01.webp",
+   "text": "Unit 8: Orchestration with Kubernetes Distributed Processing and Data Engineering"
+  },
+  {
+   "n": 2,
+   "file": "slide-02.webp",
+   "text": "Unit outcomes By the end of this unit, you will be able to: • Analyse how Kubernetes maintains a desired state through reconciliation. • Deploy and scale an application using deployments and services, configuring resources, probes and secrets. • Critically evaluate self-healing, autoscaling and deployment strategies (rolling, blue-green, canary) for keeping a service available. • Design monitoring and alerting for a deployed service, justifying what is measured and when staff are alerted."
+  },
+  {
+   "n": 3,
+   "file": "slide-03.webp",
+   "text": "From \"run this\" to \"keep this running\" • Prediction requests a second, weekday morning docker run starts a container once, on one machine. If the container crashes, the machine fails, demand rises or a 30 new version is needed, a person has to notice and act. • A service that must always be available needs those 15 07:45 crash; noticed 08:30: responses to happen automatically. Orchestration means no predictions running containers across a cluster of machines and 0 06:00 07:00 07:45 08:30 09:00 automatically restarting, moving, scaling and replacing them. What goes wrong What an orchestrator does • Kubernetes, released by Google in 2014, is the standard orchestrator, and every major cloud provider offers it. The container crashes starts a replacement within seconds starts its containers on other Key concept: an orchestrator turns \"run this\" into \"keep A machine fails machines this running\". Demand peaks runs more copies replaces copies gradually, and can A new version is released undo it"
+  },
+  {
+   "n": 4,
+   "file": "slide-04.webp",
+   "text": "The parts of a cluster • To keep services running, Kubernetes kubectl Control plane Worker node 1 needs one part that decides what should run (laptop) API server pod where, and many machines that do the kubelet predict 1.1.0 running. The control plane manages the cluster; worker nodes run the applications. etcd (state) Worker node 2 • Control plane: the API server receives every request; etcd stores the desired and current kubelet pod state; the scheduler chooses a node for scheduler predict 1.1.0 each new pod; controllers act when what exists differs from what was asked for. Worker node 3 • Each node runs a kubelet, an agent that controllers starts the containers assigned to its node kubelet pod predict 1.1.0 and reports their health."
+  },
+  {
+   "n": 5,
+   "file": "slide-05.webp",
+   "text": "From kubectl apply to running pods • Every change follows the same path. 1 kubectl sends predict.yaml to the API server Running kubectl apply -f predict.yaml does not start anything itself: it sends the 2 the API server records \"3 pods of northway-predict:1.1.0\" in etcd manifest, a file describing what should exist, to the API server. • No part talks directly to another. Each 3 the Deployment controller sees no pods, and creates three records state through the API server and watches for changes that concern it: the 4 the scheduler assigns each to a node with free CPU and memory controller watches for deployments, the scheduler for pods with no node, the kubelet 5 each node's kubelet pulls the image and starts the container for pods assigned to its node. Key concept: kubectl records what is 6 the kubelets report \"running\" back to the API server wanted; the other parts make it happen."
+  },
+  {
+   "n": 6,
+   "file": "slide-06.webp",
+   "text": "Pods and deployments • Kubernetes does not run containers directly. apiVersion: apps/v1 kind: Deployment metadata: predict-7c9f-a1b2c app: predict It runs pods: the smallest unit it manages, name: predict spec: one or more containers placed together on replicas: 3 selector: predict-7c9f-d3e4f one node and sharing a network address. matchLabels: {app: predict} template: app: predict metadata: Most pods hold one container. labels: {app: predict} spec: • Pods are disposable: when one fails, it is containers: - name: predict predict-7c9f-g5h6i app: predict image: registry.northway.test/ not repaired but replaced by a new pod with team/northway-predict:1.1.0 ports: [{containerPort: 8080}] a new name and address. • A deployment describes a set of identical predict-7c9f-k8m2p app: predict pods: which image to run and how many copies (replicas). It keeps that many same image, new name and address running, and finds its pods by their labels, replicas: how many copies | labels: how its pods are found tags such as app: predict."
+  },
+  {
+   "n": 7,
+   "file": "slide-07.webp",
+   "text": "Services give pods one fixed address • Because pods are replaced with new pod app: predict addresses, nothing can rely on reaching Van planner a particular pod. Service pod app: predict • A service gives a set of pods one fixed predict:80 (fixed address) name and address, and spreads Staff dashboard pod app: predict requests across the pods that are ready. It finds them by label, so replacement new pod app: predict pods are included automatically. Users (joins once ready) and other systems talk to the service, never to individual pods. label does not match: pod app: report not part of the service Key concept: deployments keep pods running; services make them reachable."
+  },
+  {
+   "n": 8,
+   "file": "slide-08.webp",
+   "text": "Change what you want, not what runs • With docker run, you give commands, and Difference, and the fix each happens once. With Kubernetes, you declare a desired state, such as \"three pods observe what is running A pod crashes: 2 running, so create 1 of northway-predict:1.1.0\". • Controllers repeatedly compare the desired state with what is actually running, and act replicas changed to 5: 3 to close any difference. This is repeats all the time running, so create 2 reconciliation. • One loop explains the next three topics: a act: create or remove pods compare with the desired state (3 pods) crash, a change of replicas and a new image changed to 1.2.0: image are all differences the loop closes. replace pods gradually Key concept: change the desired state, not the pods. healing, scaling, releasing"
+  },
+  {
+   "n": 9,
+   "file": "slide-09.webp",
+   "text": "Running is not the same as healthy • Kubernetes restarts a container whose Pod Liveness Readiness Result process exits. But a process can be running Pod 1: running, healthy pass pass receiving requests and still useless: stuck, out of memory but not crashed, or still loading its model. Pod 2: starting, loading model pass fail no requests yet • A probe is a check Kubernetes runs regularly, here a request to the service's Pod 3: stuck fail - restarted /health address. • A liveness probe asks \"is it working?\"; if it livenessProbe: httpGet: {path: /health, port: 8080} fails, the container is restarted. A readiness periodSeconds: 10 readinessProbe: probe asks \"can it take requests?\"; if it fails, httpGet: {path: /health, port: 8080} initialDelaySeconds: 5 the service stops sending it requests until it recovers."
+  },
+  {
+   "n": 10,
+   "file": "slide-10.webp",
+   "text": "The 07:45 crash, with an orchestrator • With three pods, probes and a By hand (what happened): one container service, the same crash becomes a the service every request fails, 45 minutes short gap in one pod, not a 45-minute outage. The service stops sending the With Kubernetes: three pods behind a service failed pod requests at once, and the other two answer throughout. pod 1 replacement ready seconds later • Self-healing covers failures that a restart fixes. It cannot fix a bad pod 2 answers throughout configuration or a bad release, which pod 3 answers throughout fail the same way every time they start. 07:00 07:45 08:30 09:00"
+  },
+  {
+   "n": 11,
+   "file": "slide-11.webp",
+   "text": "Northway's load is not flat • Demand on most services changes through Requests a second (line) | pods (steps, right axis) 40 10 the day. Scaling means changing the 37 at 17:20 number of copies to match it: more copies 29 at 07:40 30 share the requests when busy, fewer save money when quiet. • A fixed number of pods is either too few at 20 5 the peaks, so responses slow, or too many overnight, so money is wasted. 10 • Manual scaling changes the replica count by hand (kubectl scale). A horizontal pod 0 0 00:00 06:00 12:00 18:00 23:59 autoscaler changes it automatically, using a measure such as CPU use. Dashed grey: fixed at 10 pods, mostly idle all night. Dashed red: fixed at 3 pods (about 36 requests a second at full CPU), short at 17:20. Tuesday's request rate from the Lab. Pods: the Lab's simulator (12 requests a second per pod at full CPU), autoscaler 2 to 10 at 60%"
+  },
+  {
+   "n": 12,
+   "file": "slide-12.webp",
+   "text": "Autoscaling, and its limits • Northway's autoscaler keeps between 2 kind: HorizontalPodAutoscaler spec: scaleTargetRef: Average CPU use of ready pods (%) 100 and 10 pods and aims for 60% average name: predict minReplicas: 2 maxReplicas: 10 CPU use: above that it adds pods, below metrics: - resource: it removes them. name: cpu target: 60 • averageUtilization: 60 Autoscaling reacts to load that has already arrived. New pods take time to start, pass their readiness probe and load the model, so a steep or sudden 0 06:40 07:00 07:20 07:40 08:00 rise can outrun them. Pods on the morning climb: 3 at 07:00, 4 at 07:21, Purple: autoscaler alone; red bands: above • A higher minimum, or scaling up ahead 5 at 07:42, each one added after the load has risen target while a new pod starts. Green: 5 pods from 06:45 on weekdays. of a known peak, covers that gap at the cost of pods that sit idle."
+  },
+  {
+   "n": 13,
+   "file": "slide-13.webp",
+   "text": "Three ways to release • Releasing a new version means replacing the Rolling running pods with pods of a new image. Two a few pods at a time; never stops things can go wrong: the service can stop while pods are swapped, and the new version can turn out to fail or to be worse. Blue-green • two full sets; switch A rolling update replaces pods a few at a time, traffic all at once, switch back at once so the service never stops, and can be undone with kubectl rollout undo. • Blue-green runs a complete second set of pods with the new version, then switches all traffic at about one request in seven goes to 1.2.0; widen Canary once, and can switch back at once. only if it performs well • A canary sends a small share of requests to the new version first. 1.1.0 pod 1.2.0 pod"
+  },
+  {
+   "n": 14,
+   "file": "slide-14.webp",
+   "text": "When the new model is worse • Release 1.2.0's model turns out to give worse predictions. The strategy decides how many requests receive them before the problem is noticed, and how quickly it is undone. Key concept: limit how much a bad release can reach. Strategy Share answered by 1.2.0 when noticed Undo Extra cost Rolling all of them rollout undo: a few minutes none Blue-green all of them switch back: instant double the pods during the release Canary about one in seven remove one pod small Shadow none: answers compared, not used nothing to undo double the processing 1.2.0's worse predictions are measured properly in Unit 9."
+  },
+  {
+   "n": 15,
+   "file": "slide-15.webp",
+   "text": "What each pod needs • As in Unit 7, the same image should run resources: requests: {cpu: 250m, memory: 512Mi} requests: reserved; the scheduler finds a node with this free limits: {cpu: 1, memory: 1Gi} anywhere, with settings supplied from outside. env: - name: MODEL_VERSION Kubernetes keeps settings in a ConfigMap and valueFrom: configMapKeyRef: {name: predict-config} limits: the most it may use passwords or keys in a Secret, and passes - name: API_KEY valueFrom: them to each pod as environment variables. secretKeyRef: {name: predict-secret} • Many pods share each node. Requests say settings from a ConfigMap what a pod is guaranteed, and the scheduler uses them to find room. Limits say the most it passwords and keys from a Secret may use: above its CPU limit it is slowed down; above its memory limit it is stopped and One node: 4 CPU. Each pod requests 0.25 CPU (250m) restarted (\"OOMKilled\"). Key concept: the image is the same everywhere; settings, secrets and resources are 16 pods fit. Request 1 CPU each and only 4 fit, though each uses far less: the node sits mostly empty. supplied."
+  },
+  {
+   "n": 16,
+   "file": "slide-16.webp",
+   "text": "Alert on what staff must act on • Kubernetes fixes many failures by itself, but not On-call engineer service down all: a bad configuration, a slow service or an slow emptying station needs a person. Monitoring is how people find out. Van dispatcher Thorn Court empty • Metrics are numbers over time (requests a Spring Square silent second, response time, errors); logs are records of events. Tools such as Prometheus Nobody Tanner Way at 0 to 1 bikes: a known quiet station collect metrics and check alert rules; Grafana shows dashboards. 06:00 07:00 08:00 09:00 10:00 • Alert on symptoms people would notice, held for a set time so brief blips do not fire, and send alert: PredictServiceDown expr: up{job=\"predict\"} == 0 for: 2m each alert to the person who can act. Key concept: alert on what staff must act on. expr: the symptom (no pod answering) | for: held 2 minutes, so a blip does not fire"
+  },
+  {
+   "n": 17,
+   "file": "slide-17.webp",
+   "text": "Kubernetes has a cost • Each cloud provider offers managed Several services that must stay up, One service, one container Kubernetes (Amazon EKS, Google GKE, scale and release safely Azure AKS), which runs and upgrades the control plane; the customer runs the A managed container platform (PaaS, Unit 2) Managed Kubernetes (EKS, GKE, AKS) nodes. • The control plane costs around $0.10 an little to manage more to learn and run hour (about $70 a month on EKS), plus fewer controls over scaling and releases full control of probes, scaling, releases nodes, load balancers, storage and data transfer. The bigger cost is the skill to control plane about $0.10 an hour (about run it. pay for the running container $70 a month on EKS), plus nodes, load balancers, storage Key concept: Kubernetes earns its cost Northway: prediction service, streaming jobs when there are many services to keep (Unit 6), scheduled pipelines (Unit 9) running."
+  },
+  {
+   "n": 18,
+   "file": "slide-18.webp",
+   "text": "Summary • An orchestrator responds to crashes, failed machines, load and new versions automatically. • The control plane records what you asked for; controllers, the scheduler and kubelets make it happen. • Deployments keep pods running; services give them one fixed address. • Change the desired state, not the pods: reconciliation does the rest. • Probes decide when to restart and when to send requests; autoscaling follows load, within limits. • Rolling, blue-green and canary releases limit how much a bad version can reach. • Alert the right person on what they must act on, and weigh Kubernetes' cost against simpler options."
+  },
+  {
+   "n": 19,
+   "file": "slide-19.webp",
+   "text": "Next steps and questions Next: Unit 8 Engage - Lab. You will: • deploy the service • break it and scale it • release a new model, then undo it • add settings and secrets • write alerts staff can act on • add orchestration to your architecture diagram After the session: Unit 8 Consolidate Task - Staying Available. Questions?"
+  }
+ ]
+}

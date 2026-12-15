@@ -1,0 +1,100 @@
+{
+ "count": 19,
+ "slides": [
+  {
+   "n": 1,
+   "file": "slide-01.webp",
+   "text": "Unit 9: MLOps and CI/CD Distributed Processing and Data Engineering"
+  },
+  {
+   "n": 2,
+   "file": "slide-02.webp",
+   "text": "Unit outcomes By the end of this unit, you will be able to: • Critically evaluate how continuous integration and delivery apply to data and machine learning systems. • Design and implement a pipeline that automatically tests code, data and models, and runs on a schedule. • Justify an approach to versioning data and models across their lifecycle. • Evaluate how model monitoring and drift detection should inform decisions about retraining."
+  },
+  {
+   "n": 3,
+   "file": "slide-03.webp",
+   "text": "Every change is a chance to break something • A data platform never stops changing: code is Thorn Court, average weekda y starts per hour improved, new data arrives every day and Actual starts Released model's prediction models are retrained. Each change can break 8 results, often without any error message. 7 • When changes are released by hand, they are 6 5 only checked as carefully as people remember 4 to check them. 3 • At Northway, a small change grouped journeys 2 1 by hour in UTC instead of UK time. Every 0 existing test passed and the retrained model 05:00 06:00 07:00 08:00 09:00 10:00 was released. During British Summer Time every morning prediction was an hour out, and UTC is one hour behind UK time in summer, so 08:00 UK time was counted as 07:00. vans planned from the predictions: after the rush nobody noticed for a week. Actual: extract week, weekdays. The prediction shows the same pattern an hour late (illustration)"
+  },
+  {
+   "n": 4,
+   "file": "slide-04.webp",
+   "text": "Continuous integration and continuous delivery • Releasing by hand depends on people By hand remembering every step, every time. • Continuous integration (CI) runs automatic rerun the notebook check the output by eye copy the model to the server tell the team checks on every change, so problems are found when they are made. Continuous delivery skipped once? (CD) keeps every change that passes ready to release; continuous deployment releases it CI/CD automatically. • For data and models, the checks must cover a change is pushed tests on code, data and release only if all pass model run automatically the data and the model as well as the code. Key concept: check every change automatically, the same way every time. the UTC change stops here, the same day"
+  },
+  {
+   "n": 5,
+   "file": "slide-05.webp",
+   "text": "A pipeline is a sequence of checks • A pipeline runs stages in order and stops at the first failure, so a change is only released if every stage passes. • A trigger starts it: a push, a schedule or a button. Files a stage produces, such as a trained model, are saved as artefacts. Key concept: each stage stops a different kind of mistake. check out code install packages unit tests data tests train model model check release a logic bug in adding up journeys pass pass fails skipped skipped skipped skipped grouping by UTC (with a summer test) pass pass fails skipped skipped skipped skipped three-day-old data pass pass pass fails skipped skipped skipped a model 15% worse than the baseline pass pass pass pass pass fails skipped"
+  },
+  {
+   "n": 6,
+   "file": "slide-06.webp",
+   "text": "A pipeline written down: GitHub Actions • A pipeline is written as a file stored with the on: push: triggers: a push, a button, or workflow_dispatch: code, so it is versioned and reviewed like the schedule: - cron: \"30 2 * * *\" 02:30 every night code. GitHub Actions reads such a workflow file jobs: test: from the repository's .github/workflows folder. steps: ... pytest model: • When a trigger fires, GitHub starts a fresh needs: test steps: ... python model_check.py test runs on every trigger machine for each job, runs its steps in order upload-artifact: model-1.N.0 image: and records the result. A job marked needs: needs: model steps: ... docker build -t northway-predict:1.N.0 . waits until the job it depends on has passed, so model the jobs form a chain. only if test passed • Secrets the pipeline needs, such as a registry password, are stored in the repository's settings image and supplied at run time, never written in the only if model passed files."
+  },
+  {
+   "n": 7,
+   "file": "slide-07.webp",
+   "text": "Unit tests check logic • Most code faults are in small pieces of logic, def test_summer_morning_counted_in_uk_hour(): # 08:15 UK time on 10 June is stored as 07:15 UTC t = pd.Timestamp(\"2026-06-10 07:15\", tz=\"UTC\") such as turning a time into an hour. A unit assert uk_hour(t) == 8 test runs one small piece of code on an input whose correct answer is known, and checks the result, so a fault is caught as soon as it is made. • pytest finds every function whose name Correct code UTC version starts with test_ and runs it; an assert that is converts to UK time PASSED FAILED: expected hour 8, got 7 false fails the test. • A test only catches mistakes its cases can reveal. A time test with only winter dates With only a March date, before the clocks change, both versions pass. cannot catch a missing summer-time conversion."
+  },
+  {
+   "n": 8,
+   "file": "slide-08.webp",
+   "text": "Bad data is a bug • Code can be correct and the result still wrong, because the data is wrong. Data validation checks the data before it is used: the expected columns and types (the schema), sensible values (ranges), duplicates, and whether it is recent enough (freshness). Key concept: bad data is a bug, so test it every time. Test What it checks Found in the extract week No duplicates no journey ID appears twice 171 duplicate journeys Durations in range every journey lasts more than 0 seconds and less than a day 86 zero or negative; 16 over a day Known stations every station is in the station list 22 journeys at unknown stations Freshness the newest journey is less than a day old checked on every nightly run"
+  },
+  {
+   "n": 9,
+   "file": "slide-09.webp",
+   "text": "Fail or warn? • Not every fault should stop the pipeline. def test_known_stations(journeys, stations): unknown = set(journeys.start_station_id) - set(stations.station_id) if unknown: A fault that would make results wrong warnings.warn(f\"{len(unknown)} unknown stations\") assert len(unknown) < 10 should fail it; one that is expected in real data, but worth knowing about, should give a warning. • A few journeys at stations missing from warn: a few, tell someone and carry on | assert: many, stop the station list probably mean new stations; many mean the station list is Fail the pipeline Warn out of date. • The line between them is a judgement, duplicate journeys a few unknown stations and should be written down with the impossible durations reason. data three days old"
+  },
+  {
+   "n": 10,
+   "file": "slide-10.webp",
+   "text": "Better than what, and by how much? • A model check compares a new model's error, on data it was not trained on, with a simple baseline, and 0.98 releases it only if it beats the baseline 0.87 by an agreed threshold. • Northway's baseline predicts each station's average for that hour. Its threshold is at least 5% lower error than the baseline. Baseline (station-hour average) Station-hour model 1.1.0 Key concept: a model must beat a Dashed red: the threshold, 5% below the baseline (0.93). 1.1.0 is about 11% better, so it is released. simple baseline by an agreed margin. Average error, journeys an hour, rainy Wednesday held out, every station and hour (Lab)"
+  },
+  {
+   "n": 11,
+   "file": "slide-11.webp",
+   "text": "Which hours the check measures matters • Release 1.2.0 has its station-hour Average error (journeys an hour) pattern an hour out. Over the whole Baseline 1.1.0 1.2.0 day it is only slightly worse than the 2.50 2.17 baseline, but at the morning peak, 2.00 1.96 1.77 when the vans are planned, it is about 1.50 11% worse. 1.00 0.98 0.87 1.01 • A check measured only over the 0.50 whole day could let it through with a 0.00 lenient threshold. Whole day Morning peak Key concept: measure where the 1.2.0 at the morning peak: about 11% worse than the baseline. This is the worse release from Unit 8. decisions are made."
+  },
+  {
+   "n": 12,
+   "file": "slide-12.webp",
+   "text": "A model is never finished • A model's life is a loop: collect and the pipeline (train, evaluate, then package) prepare data, train, evaluate, release, monitor, and retrain when it data demand table, Unit 5 train model.py, Unit 7 evaluate model check, this unit slips. • MLOps applies CI/CD to this loop, retrain when it slips so every step is automated, tested and recorded. monitor • release package The last four units each built one alerts, Unit 8; drift, this unit Kubernetes, Unit 8 container, Unit 7 part of the loop; Task 5 asks you to describe it as one architecture."
+  },
+  {
+   "n": 13,
+   "file": "slide-13.webp",
+   "text": "Running on a schedule • Some runs are triggered by a change; 30 2 * * * others by the clock, such as rebuilding the demand table and checking the minute hour every day every month every day of the month of the week model every night after the day's data arrives. 02:30 UTC is a different UK time through the year • A cron expression gives five fields: the minute, hour, day of the month, month Jan to late Mar: 02:30 UK late Mar to late Oct (BST): 03:30 UK to Dec: 02:30 and day of the week; * means every value. the same time-zone trap as the UTC bug • Schedulers such as GitHub Actions run - cron: \"30 2 * * *\" timezone: \"Europe/London\" # where supported: then it is always 02:30 UK in UTC unless a time zone is given."
+  },
+  {
+   "n": 14,
+   "file": "slide-14.webp",
+   "text": "Schedule after the data arrives • A scheduled job must run after the A normal night data it needs has arrived, and its 01:00 journey export 02:30 pipeline: data tests, model ready before the stages must run in order. If an earlier finishes train, model check morning van plan job fails or is late, later ones should wait or stop, not run on old data. • The export is late For a few jobs, a scheduled workflow is enough. For many interdependent 01:00 export still running 02:30 freshness test fails: newest journey over a day yesterday's model stays in use; someone is alerted jobs, a workflow orchestrator such as old Apache Airflow (Unit 6) runs each one only when the ones it depends on Failing loudly beats training quietly on old data. have succeeded."
+  },
+  {
+   "n": 15,
+   "file": "slide-15.webp",
+   "text": "Version the code, the data and the model • To reproduce or roll back a model, you need Model northway-predict 1.1.0 (error 0.87) to know the code, the data and the settings that made it. • Git versions the code. A model registry, such the training run: metrics, settings, the model file as MLflow, stores each model with its version, metrics and the run that made it. recorded by the model registry (MLflow) Data is large, so tools such as DVC keep small pointer files in Git while the data sits in object storage; Delta Lake and Iceberg keep code: the Git commit data: journeys 9 to 15 March 2026 settings: threshold, features earlier versions of tables (Unit 3). Key concept: every model should be Git DVC, or a Delta or Iceberg table version recorded with the run traceable to its code and data."
+  },
+  {
+   "n": 16,
+   "file": "slide-16.webp",
+   "text": "The world changes after release • A model learns the pattern in its training Model 1.1.0's daily error (journeys an hour), ten weeks from 16 March data. When the world changes, its error Easter holidays wet fortnight 20 new stations rises, even though nothing in the code 1.2 has changed. This is drift. • Data drift: the inputs change, such as 1.0 weeks of rain or new stations. Concept drift: the same inputs now mean something different, such as school 0.8 holidays changing who rides and when. • Monitoring a model means comparing its 16 Mar 30 Mar 13 Apr 27 Apr 11 May 24 May predictions with what actually happened, Easter: about 0.85 rises to about 1.15, then recovers. Rain: rises to about 1.0, then recovers. New as the actual journeys arrive. stations: a small rise that stays."
+  },
+  {
+   "n": 17,
+   "file": "slide-17.webp",
+   "text": "Retrain on evidence • Retraining on a schedule is simple but Easter holidays wet fortnight 20 new stations 1.2 can be too late, or unnecessary. Retraining on a trigger responds to the evidence: when the error stays 1.0 above a threshold for some time. • Many teams do both. Every retrain still 0.8 goes through the pipeline's checks before release. 16 Mar 30 Mar 13 Apr 27 Apr 11 May 24 May Key concept: retrain when the Every four weeks (teal): 13 April, trained on Easter weeks; 11 May, a week after the new Error of 1.0 or more for 3 days (red): fires at Easter and in the rain, which recover; misses stations the new stations evidence shows the model has slipped, not only when the calendar Which retrains would help, and how should the rule tell them apart? says so."
+  },
+  {
+   "n": 18,
+   "file": "slide-18.webp",
+   "text": "Summary • Check every change automatically, the same way every time: CI finds problems when they are made. • A pipeline runs stages in order and stops at the first failure; each stage stops a different kind of mistake. • Test the code, the data and the model; a test only catches what its cases can reveal. • A model must beat a simple baseline by an agreed margin, measured where decisions are made. • Schedule runs after the data arrives, and mind the time zone. • Every model should be traceable to its code and data. • Retrain when the evidence shows the model has slipped."
+  },
+  {
+   "n": 19,
+   "file": "slide-19.webp",
+   "text": "Next steps and questions Next: Unit 9 Engage - Lab. You will: • add the workflow to your repository • test the code and the data • check the model against the baseline • break the pipeline, then fix it • put it on a schedule • decide when to retrain • add the pipeline to your architecture diagram After the session: Unit 9 Consolidate Task - Releasing Safely, Every Time. Questions?"
+  }
+ ]
+}

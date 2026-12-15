@@ -1,0 +1,100 @@
+{
+ "count": 19,
+ "slides": [
+  {
+   "n": 1,
+   "file": "slide-01.webp",
+   "text": "Unit 2: Cloud Computing Ecosystems Distributed Processing and Data Engineering"
+  },
+  {
+   "n": 2,
+   "file": "slide-02.webp",
+   "text": "Unit outcomes By the end of this unit, you will be able to: • Critically evaluate cloud service models, and the main providers' equivalent services, for a data workload. • Justify where an organisation's data and processing should be located, weighing regions, availability zones, resilience and data residency. • Design access control for a data system that applies least privilege, and test it against realistic requests. • Evaluate the cost and environmental impact of alternative cloud options, and recommend one with justification. • Apply infrastructure as code to define cloud resources, and evaluate how it supports repeatable environments."
+  },
+  {
+   "n": 3,
+   "file": "slide-03.webp",
+   "text": "Renting rather than owning • Cloud computing means renting computing, Journeys started per hour, Tuesday 10 March storage and services from a provider's data 5,000 centres over the internet, and paying for what 4,500 you use, instead of buying and running your 4,000 3,500 own machines. 3,000 • An owned server must be sized for the busiest 2,500 moment, so most of the time it sits almost idle. 2,000 1,500 Rented capacity can be added when demand 1,000 rises and released when it falls, so peaks are 500 paid for only when they happen. This is 0 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 elasticity. • Northway runs on one office server, out of Hour of the day warranty and sized for the busiest weekday Owned server: sized for the 17:00 peak, Rented capacity: added before each peak, morning. paid for all 24 hours released after Northway one-week extract. Most hours use under a quarter of the peak."
+  },
+  {
+   "n": 4,
+   "file": "slide-04.webp",
+   "text": "The shared responsibility model • Renting moves some of the work to the provider, but Northway: security in the cloud not all of it. The provider is responsible for security of Always Northway: Who may see the members file the cloud: its buildings, hardware, network and virtualisation. The customer is responsible for security Always Northway: Who can sign in to Northway's account in the cloud: its data, its users, its settings and its own software. Northway's own software and settings • Two duties never move to the provider: deciding who Provider: security of the cloud (this line moves with the service model) your users are and what they may do, and protecting your data. Operating system • Many cloud data breaches come from customers Virtualisation leaving storage open or giving accounts too much access, not from providers being attacked. Hardware and network Key concept: responsibility moves; it does not disappear. Data centre building and power"
+  },
+  {
+   "n": 5,
+   "file": "slide-05.webp",
+   "text": "A ladder of who manages what On Serverles • Any system is a stack of layers: building and premises IaaS PaaS s SaaS hardware, virtualisation, operating system, runtime, Data and access application and data. Cloud service models differ in how many of those layers the provider runs for you. Application • IaaS (infrastructure as a service): the provider runs the hardware and gives you virtual machines. Runtime • PaaS (platform as a service): the provider also runs the operating system and runtime; you supply code Operating system and data. • SaaS (software as a service): the provider runs a Virtualisation finished application; you supply your data and users. • Serverless: the provider starts your small piece of Hardware and building code only when an event arrives, and charges per run. Northway manages Provider manages"
+  },
+  {
+   "n": 6,
+   "file": "slide-06.webp",
+   "text": "Control against effort • Moving up the ladder means less to install, IaaS Analysts' machine because they install their own tools patch and run, but less control over how things work. • Serverless suits work that is short and PaaS Demand prediction service because a container on a managed platform; runs all day occasional. It has limits: a maximum running time per call (15 minutes on AWS Lambda), Nightly export checker a delay when code has not run recently, and Serverless because runs for seconds when each export arrives no memory between calls. • So a sensible design mixes models, Staff email SaaS choosing for each workload. because nothing about it is special to Northway Key concept: the more the provider manages, the less you maintain, and the Nightly batch job (3 hours): IaaS or managed Spark (PaaS), depending how much control Northway wants. Too long for Lambda's 15-minute limit. less you can control."
+  },
+  {
+   "n": 7,
+   "file": "slide-07.webp",
+   "text": "Three providers, the same kinds of service • Amazon Web Services (AWS), Kind of service AWS Google Cloud Azure Microsoft Azure and Google Cloud Virtual machines EC2 Compute Engine Virtual Machines offer the same kinds of service under Object storage S3 Cloud Storage Blob Storage different names. • Knowing the kind of service, what it Managed Spark EMR Dataproc HDInsight does and what it costs to run, lets you Event streaming MSK, Kinesis Pub/Sub Event Hubs work with any of them. This module Container registry ECR Artifact Registry Container Registry uses AWS names, and the ideas Managed Kubernetes EKS GKE AKS transfer. Identity and access IAM Cloud IAM Entra ID Key concept: learn the service type, Infrastructure as CloudFormation Deployment Bicep code Manager not the brand. Terraform works with all three."
+  },
+  {
+   "n": 8,
+   "file": "slide-08.webp",
+   "text": "Vendor lock-in • Vendor lock-in is the cost and effort of Easy to move Hard to move moving away from a provider once a system depends on it. Journeys as Spark jobs • Some services are close to identical Parquet files S3 buckets and Provider-only policies: the idea everywhere and easy to move. Others exist Kafka Docker images moves, the database or analytics (not on only one provider, and moving them settings are rewritten planned) means rewriting code. Data has weight too: Kubernetes Terraform files providers charge to send data out (egress). • Lock-in is not always bad. Choose it knowingly: prefer open standards where Egress: about $0.07 per GB in this module's cost model, so moving terabytes portability costs little, and accept lock-in out costs real money. where the benefit is clear."
+  },
+  {
+   "n": 9,
+   "file": "slide-09.webp",
+   "text": "Regions and availability zones • \"The cloud\" is real buildings in real places, and where London (eu-west-2) Ireland (eu- west-1) a service runs decides what a failure can take down. Zone a: fails Zone b Zone c Providers organise their data centres in two levels. Storage Storage Storage • A region is a geographic area with its own data copy copy copy centres, such as London (eu-west-2) or Ireland (eu- Live feed receiver west-1). Each region has several availability zones: Nightly batch separate data centres with their own power, cooling job and network, a few milliseconds apart. London has Prediction three. service • Machines fail often, zones occasionally, whole regions rarely. Copies in two or three zones survive a zone If zone a fails Result failure at modest extra cost; a second region survives a regional failure but roughly doubles the cost and the Storage Still working work. Feed receiver, prediction Stop: no live data, no predictions service"
+  },
+  {
+   "n": 10,
+   "file": "slide-10.webp",
+   "text": "Keeping data in the UK • Data residency is where data is physically stored and Personal data Not personal processed. • Personal data about people in the UK is governed by Members file (member ID, Stations, live feed, weather home postcode district, birth UK GDPR and the Data Protection Act 2018, as year) Journeys with the member link removed amended by the Data (Use and Access) Act 2025. Journeys linked to a member Sending it outside the UK is a restricted transfer: allowed to approved countries or with safeguards, but it must be planned and documented. • Distance also adds delay: a few milliseconds from Keep in London, or plan and document the transfer May be copied to Ireland for resilience Leeds to London, around 80 milliseconds each way to the United States. Key concept: where data lives is a legal and a Delay: Leeds to London a few ms; to the United States about 80 ms reliability decision. each way"
+  },
+  {
+   "n": 11,
+   "file": "slide-11.webp",
+   "text": "How a request is decided • Every request to the cloud is checked Request: the nightly batch job asks to read northway-raw/members/2026.csv before it is carried out. A principal (a person or a program) makes the request; Yes: NeverMembers denies a role is a set of permissions a principal Any statement denies it? members/* Refused can take on; a policy says which actions are allowed or denied on which ReadRawJourneys allows the resources. Any statement allows it? raw bucket, but a deny wins (not reached) • AWS decides in a fixed order: an explicit deny refuses the request, whatever else Otherwise nothing is allowed by default Refused allows it; otherwise an allow permits it; otherwise it is refused, because nothing is allowed by default. arn:aws:s3:::northway-raw/members/* is an ARN, AWS's name for a resource; /* means every file in that folder"
+  },
+  {
+   "n": 12,
+   "file": "slide-12.webp",
+   "text": "Least privilege • Least privilege means giving each person and A bug in the nightly batch job deletes files each part of the system only the access its job One broad role: s3:* on everything Least privilege needs, and nothing more. • If a program is compromised or has a bug, least Raw journeys: could be deleted Raw journeys: safe privilege limits the damage to what that Processed tables: could be deleted Processed tables: could be deleted program could reach. • In practice: a separate role for each job, actions Members file: could be deleted Members file: safe listed one by one, resources named precisely, and explicit denies for what must never happen. Role May do Wildcards such as \"s3:*\" are quick to write and a common cause of exposed or deleted data. Batch job read raw journeys, write processed Prediction service read processed Key concept: give each part only the access its job needs. Analysts read processed Members file no job reads it"
+  },
+  {
+   "n": 13,
+   "file": "slide-13.webp",
+   "text": "How cloud computing is priced • Owning a server is a large cost up front; renting Nightly batch job (3 h a Prediction service (all turns it into a bill that follows use. You pay for night) day) machines by the second or hour, storage by the $160 $160 $140 GB per month, requests, and data sent out. $140 $140 • There are three ways to pay for machines: $120 $120 $117 $100 • On-demand: pay for the time it runs, with no $80 $100 commitment. $60 $80 $70 • Reserved: commit for one or three years for a $40 $29 $60 $20 $9 discount, paid whether used or not. $40 $0 • Spot: use the provider's spare capacity at a $20 t d d o large discount, but it can be taken back with an ve Sp r m $0 se de two minutes' warning. Re n- On-demand Reserved O Short nightly work: reserved costs All-day work: reserved saves about more 40% Session Guide cost model; illustrative prices in US dollars"
+  },
+  {
+   "n": 14,
+   "file": "slide-14.webp",
+   "text": "Hidden costs, and switching off • Sending data into a provider is usually Live feed receiver free. Sending it out (egress), or between candidate for reserved regions, is charged per GB, and is easy to leave out of an estimate. Prediction service • You pay for what is running, not for what candidate for reserved is useful. The biggest savings usually Nightly batch job come from design: choosing the smallest on-demand, or spot if it can restart machine that does the job, and switching machines off when idle. Analysts' machine switch off outside these hours Key concept: cost is a design decision. 00:00 06:00 12:00 18:00 24:00 Egress: dashboard downloads and copies to another region are charged per GB"
+  },
+  {
+   "n": 15,
+   "file": "slide-15.webp",
+   "text": "The environmental cost of computing • Data centres use a great deal of Monthly carbon of the nightly batch job by region (kg CO2e) electricity, for the machines and for cooling them. Stockholm (40) 0.35 • The carbon a job emits depends on the energy it uses and the carbon intensity London (130) 1.1 of the local grid: the grams of CO2 released for each kilowatt hour Ireland (280) 2.5 generated. • So the same job can emit very different Frankfurt (380 g/kWh) 3.3 amounts in different regions, and running 0.0 0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 work when the grid is cleaner helps. But London: keeps personal data in the UK Stockholm: lowest carbon, outside the UK a cleaner region outside the UK brings the data residency question back. Session Guide cost model; estimates from average grid intensity"
+  },
+  {
+   "n": 16,
+   "file": "slide-16.webp",
+   "text": "Writing Northway's decisions as code • Every decision so far ends up as cloud resources: a provider \"aws\" { region = \"eu-west-2\" Where to run: London keeps } personal data in the region, a storage bucket, a machine of a chosen size, UK an access policy. Creating them by clicking through a variable \"batch_size\" { web console works once, but nobody can review what default = \"t3.small\" What to rent: machine size, } was clicked, and the same setup cannot be rebuilt chosen on cost exactly. resource \"aws_s3_bucket\" \"journeys\" { • Infrastructure as code (IaC) means describing the } bucket = \"northway-journeys-raw\" Where the raw journey history is resources that should exist in text files, kept in version stored control, so every change can be reviewed and the resource \"aws_instance\" \"batch\" { whole setup rebuilt. ami = \"ami-0b9932f4918a00c4f\" instance_type = var.batch_size The nightly batch job's machine • Terraform is the most widely used IaC tool, and works } (example image ID) with AWS, Google Cloud and Azure. It is declarative: the file describes what should exist, and Terraform provider: which cloud and region; resource: something that should exist; variable: a works out the steps. value that can change without editing the rest"
+  },
+  {
+   "n": 17,
+   "file": "slide-17.webp",
+   "text": "From file to cloud: plan, then apply • Terraform keeps a state file, its record of what it terraform plan: terraform apply: Edit main.tf compare file, Read the plan change, update has already created. Before changing anything, state and cloud state it compares the file with the state and with what really exists, and shows a plan. • The plan lists each change: + create, ~ change Edit Plan says in place, - destroy, -/+ destroy and replace. Add the journeys bucket + 1 to add Nothing happens until you apply it. • Reading the plan is the moment to catch a batch_size t3.micro → t3.small ~ 1 to change (in place) mistake, such as a small edit that would delete a bucket full of data. Rename bucket to northway-journeys-2026 -/+ 3 to replace Key concept: if it is not in code, it cannot be reviewed or rebuilt. Replace destroys the old bucket, and the data in it: the bucket and its two settings are replaced."
+  },
+  {
+   "n": 18,
+   "file": "slide-18.webp",
+   "text": "Summary • Renting computing lets Northway pay for its peaks only when they happen, but responsibility for its users and data never moves to the provider. • Service models trade control for effort; Northway should choose a model for each workload. • The providers offer the same kinds of service under different names; open standards keep Northway portable. • Where Northway runs decides what survives a failure, and whether personal data stays in the UK. • Least privilege limits the damage when something goes wrong. • How and where a workload runs decides its cost and its carbon; infrastructure as code records each decision so it can be reviewed and rebuilt."
+  },
+  {
+   "n": 19,
+   "file": "slide-19.webp",
+   "text": "Next steps and questions Next: Unit 2 Engage - Lab. You will: • decide where Northway should run, and test it by failing a zone • compare what the nightly batch job costs, and its carbon • tighten the pipeline's access policy and test it • complete Northway's Terraform file and read its plan • add these decisions to your architecture diagram After the session: Unit 2 Consolidate Task - Weighing Cost, Control and Resilience. Questions?"
+  }
+ ]
+}

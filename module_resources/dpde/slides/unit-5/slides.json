@@ -1,0 +1,110 @@
+{
+ "count": 21,
+ "slides": [
+  {
+   "n": 1,
+   "file": "slide-01.webp",
+   "text": "Unit 5: Spark Optimisation Distributed Processing and Data Engineering"
+  },
+  {
+   "n": 2,
+   "file": "slide-02.webp",
+   "text": "Unit outcomes By the end of this unit, you will be able to: • Implement transformations and aggregations on large datasets using DataFrames and Spark SQL. • Analyse execution plans to identify costly operations such as shuffles, skew and inefficient joins. • Apply and justify optimisation techniques, including partitioning, join strategy, skew handling and caching. • Critically evaluate the effect of an optimisation using fair, repeatable performance measurement."
+  },
+  {
+   "n": 3,
+   "file": "slide-03.webp",
+   "text": "Two ways to describe work to Spark • A Spark job can be written in two ways, and the \"How many journeys start at each station?\" choice decides how much Spark can do to make it fast. RDD DataFrame • With an RDD (resilient distributed dataset), you hand map(lambda row: (row[3], 1)) groupBy(\"start_station_id\") Spark your own functions to apply to each record. .reduceByKey(add) .count() Spark cannot see inside a function, so it must run each one exactly as written, on whole records. • With a DataFrame, you use Spark's own operations (select, filter, group, join) on named columns. Spark knows exactly what each operation does, so it can change how the job runs, for example reading only the Spark cannot see inside the columns used, as long as the result is the same. function, so it reads every whole Spark knows what is needed, so it reads one column row Key concept: say what, not how. Bars: the ten columns of each journey; coloured = read"
+  },
+  {
+   "n": 4,
+   "file": "slide-04.webp",
+   "text": "A table spread across a cluster • A Spark DataFrame is the same idea as a start_station_id: string start_time: timestamp duration_s: double database table or a pandas DataFrame: NW0131 2026-03-10 07:41:16 1187 rows and named columns, each with a type. The difference is that its rows are split into NW0001 2026-03-10 07:45:03 428 partitions across the cluster. Schema above the columns; rows split into partitions across executors • The schema (the name and type of every column) is what lets Spark plan the work. df.groupBy(\"start_station_id\").count() • Spark SQL queries the same data with SQL. SELECT start_station_id, count(*) FROM journeys DataFrame code and SQL are two ways of GROUP BY start_station_id writing the same request: Spark turns both into the same plan, so neither is faster. The same plan"
+  },
+  {
+   "n": 5,
+   "file": "slide-05.webp",
+   "text": "The example: Northway's demand table • Northway's demand model needs one table: Journeys Stations Weather how many journeys start and end at each 171,423 in the week about 80 million in ten 903 rows 168 rows (one an hour) station in each hour, with the station's area years and capacity and that hour's weather. • Building it means grouping every journey by group by station and hour join stations by ID join weather by hour station and hour, then joining two other tables. Grouping and joining across a The demand table cluster are the operations that cost the most, so this job shows every optimisation in the unit. station_id hour starts ends area_type capacity rainfall_m m • At ten years, it runs over about 80 million 10 Mar journeys, so how it runs matters. NW0131 08:00 101 112 rail 54 1.1 A real row from the ready-made demand table (area, temperature and condition columns not shown)"
+  },
+  {
+   "n": 6,
+   "file": "slide-06.webp",
+   "text": "How Spark plans a query • Because a DataFrame request says what is filter(duration_s > 60) Your code wanted, Spark must decide how to produce it. .groupBy(station).count() Its optimiser, Catalyst, does this in three steps. • The logical plan states what the query means: read these files, filter, group, count. Catalyst Logical plan read all columns → filter → group → count then improves it, for example by moving filters next to the read and dropping columns that are never used. Finally it chooses a physical plan: Optimised logical filter moved next to the read; only start_station_id and the actual operations that will run, including how plan duration_s read to join and where data must move. • explain() prints the physical plan, so you can check what Spark will do before timing Physical plan FileScan → partial count → Exchange (shuffle) → count anything."
+  },
+  {
+   "n": 7,
+   "file": "slide-07.webp",
+   "text": "Reading a physical plan • A plan is printed with the first step at the 5 HashAggregate(keys=[start_station_id], functions=[count(1)]) adds up the partial counts bottom, so read it from the bottom up: the bottom line reads the data, and each line Exchange hashpartitioning(start_station_id, 200) the shuffle, into 200 4 above works on the result below. partitions • An Exchange is a shuffle: data sent HashAggregate(... partial_count(1)) between executors. Each one starts a new 3 each partition counts its own stage and is usually where the time goes, so count them first. Filter (duration_s > 60.0) 2 keep matching rows • Then check that the scan reads only the columns needed, and how each join is FileScan parquet [start_station_id, duration_s] done. 1 reads two columns; filter pushed in Key concept: the physical plan shows what will run. Read from the bottom up: start at 1."
+  },
+  {
+   "n": 8,
+   "file": "slide-08.webp",
+   "text": "Partitions decide how much runs at once • In memory, a DataFrame is split into partitions, 2 partitions: both cores busy; each task large and each partition is processed by one task on one core. So the number of partitions decides how many tasks there are and how much can run at the same time. • Too few partitions leave cores idle, and each 8 partitions: cores busy; tasks small task may hold more data than fits in memory. Too many make every task tiny, so the fixed cost of starting and tracking each task becomes the main cost. 200 partitions: most tasks almost empty: overhead for each one • After a shuffle, Spark uses 200 partitions by default, whatever the size of the data. Key concept: each partition is one task. One week of journeys on a two-core machine (illustration; 60 of the 200 drawn)"
+  },
+  {
+   "n": 9,
+   "file": "slide-09.webp",
+   "text": "Repartition, coalesce and AQE • repartition(n) redistributes the rows into n repartition(4): full shuffle: four equal partitions partitions of similar size. It always costs a full shuffle, but evens out the work. • coalesce(n) reduces the number by merging neighbouring partitions without a shuffle. It is cheap, but cannot add coalesce(4): no shuffle: neighbours merged, sizes stay uneven partitions or even out uneven ones. • Adaptive query execution (AQE), on by default, measures the real data after each shuffle and merges small partitions while the job runs, so the 200 default matters less. AQE did this in Unit 4's count: 200 shuffle partitions became 1"
+  },
+  {
+   "n": 10,
+   "file": "slide-10.webp",
+   "text": "What a shuffle does • A shuffle happens whenever rows must be 2 Fetch over the 1 Write to local disk 3 Sort on arrival regrouped by a key across the cluster: network groupBy, join, orderBy, distinct and repartition all cause one. • It has three costly parts. Each task writes its Demand table step Shuffle? output to local disk, split by destination. The Group by station and hour Yes tasks of the next stage fetch their pieces from every executor over the network. The Join stations Yes, unless broadcast data is then sorted or hashed so matching Join weather Yes, unless broadcast keys come together. • Disk, network and converting data to bytes Filter short journeys No and back are all far slower than working in memory. groupBy, join, orderBy, distinct and repartition all cause a shuffle."
+  },
+  {
+   "n": 11,
+   "file": "slide-11.webp",
+   "text": "Shuffle less • The most effective optimisation is to shuffle less Rows reaching the join when building the demand table (one week) data, or none at all. • Filter rows and select only the columns needed Join first 171,423 rows before a wide step, so less is written and sent. Aggregate before joining where you can, so the join handles fewer rows. Avoid sorting or removing duplicates unless the result needs it. Group first about 79,000 rows • Catalyst does some of this for you, but not when the order of steps stops it moving a filter. Key concept: the cheapest shuffle is the one journeys group to station-hours join stations you avoid; the next cheapest moves the least data. Counts from the one-week extract"
+  },
+  {
+   "n": 12,
+   "file": "slide-12.webp",
+   "text": "Joining tables across a cluster • To join two tables, every row must meet Matching rows start on different executors the rows with the same key from the Executor 1 Executor 2 Executor 3 other table. On one machine that is NW0131 journeys NW0329 journeys NW0001 journeys simple. On a cluster, matching rows may NW0329 station row NW0001 station row NW0131 station row be on different executors, so Spark has to bring them together. Sort-merge join: shuffle both tables by station ID, sort, merge • A sort-merge join does this by shuffling both tables by the join key, so matching rows land on the same executor, then sorting each side and walking through all NW0001 rows, all NW0131 rows, all NW0329 rows, them together. It works for tables of any both tables both tables both tables size, but both tables cross the network. Works at any size, but both tables cross the network"
+  },
+  {
+   "n": 13,
+   "file": "slide-13.webp",
+   "text": "Broadcast joins • If one table is small, Spark can send a Station list: 903 rows full copy of it to every executor instead. Each partition of the large table is then copy of copy of copy of stations stations stations joined where it is, so the large table + journeys stay + journeys stay + journeys stay never moves. This is a broadcast join. • Spark broadcasts a table automatically Demand table on real Spark, two cores when it estimates it is under 10 MB; Baselin e 9.5 s F.broadcast() asks for it directly. The small table must fit in each executor's Broadcast join 4.2 s memory. AQE + broadcast 0.8 s Key concept: send the small table to the 0.0 s 2.0 s 4.0 s 6.0 s 8.0 s 10.0 s data. Measured on the one-week extract (Unit 5 Lab); baseline with AQE and automatic broadcast off"
+  },
+  {
+   "n": 14,
+   "file": "slide-14.webp",
+   "text": "Check what a join drops • A join can be fast and still wrong. An journey start station inner join keeps only rows that match on J1 NW0131 both sides; a left join keeps every row of J3 NW0951 (not in station list) the left table and leaves the missing values empty, so they can be counted. Inner join Left join • In Northway's week, 22 journeys use journey area journey area three stations that are missing from the J1 rail J1 rail station list. An inner join on the start J3 (empty) station silently loses 12 of them. J3 dropped without warning • Count rows before and after every join, and count rows that did not match. Inner join on start station: 12 journeys lost in the week"
+  },
+  {
+   "n": 15,
+   "file": "slide-15.webp",
+   "text": "The slowest task decides • Real data is rarely even: a few places, Journeys per start station, one week customers or products account for a large 4,500 4,000 4,174 share of the records. This is skew. 3,500 2,812 3,000 • After a shuffle by a skewed key, the partition 2,500 2,519 2,027 2,000 1,722 holding the busy keys is far larger than the 1,500 others. A stage only finishes when its last 1,000 500 190 task does, so every other core waits for that 0 NW0131 NW0132 NW0001 NW0002 NW0003 typical one. • In Northway's week, the five busiest start Grouping stage: task timeline task 1 stations carry about 7.7% of journeys, while task 2 a typical station has about 190. task 3 the stage waits for this one Key concept: the slowest task decides. task 4 task 5"
+  },
+  {
+   "n": 16,
+   "file": "slide-16.webp",
+   "text": "Reducing skew • Salting splits a busy key on purpose: a NW0131 4,174 rows NW0131#0 random number is added to the key, so NW0131#1 add the four parts: one its rows spread over several partitions. total The parts are counted separately, then NW0131#2 added together in a second, small step. NW0131#3 • AQE can split oversized partitions in joins automatically while the job runs, but Prepare Task example: one key holds 45% of 10,000 records not in every case, so check the Spark UI. • Busiest 5,875 records Broadcasting the small table avoids partition shuffling by the skewed key at all. Each of 1,375 records the others So the job takes about 2.35 times as long as a balanced one."
+  },
+  {
+   "n": 17,
+   "file": "slide-17.webp",
+   "text": "Cache only what you reuse • Because Spark is lazy, every action runs Seconds for three actions on the demand table the whole plan again from the source. If 8 the same result is counted, then written, 7 6 then summarised, all its work is done 5 three times. 4 • cache() keeps a DataFrame's partitions 3 in memory the first time they are 2 1 computed, so later actions start from 0 there. It costs memory the job could use Without cache: write summarise With cache: count write summarise elsewhere, and makes the first action count slower. Build the demand table Store in or read from memory The action itself Key concept: cache only what you reuse. Illustrative times from the Session Guide's caching simulator: 19.5 s without a cache, 9.5 s with one"
+  },
+  {
+   "n": 18,
+   "file": "slide-18.webp",
+   "text": "A fair test • An optimisation is only an improvement if a Change Median What the plan shows fair test shows it. Change one thing at a Baseline (AQE and auto- time, so you know what made the broadcast off) about 9.5 s sort-merge joins: both sides shuffled difference, and keep the data, machine and BroadcastHashJoin: journeys not settings the same. Broadcast join about 4.2 s shuffled • The first run is slower, because Spark is AQE and broadcast about 0.8 s AdaptiveSparkPlan: re-planned while running starting and reading file details for the first time, so run each version several times and compare the medians. Record every run. The first is slower (Spark starting, files read for the first time), so • Keep the plan with each timing, so you can leave it out and compare the medians of the rest. show why it changed. Key concept: only a fair test shows an improvement."
+  },
+  {
+   "n": 19,
+   "file": "slide-19.webp",
+   "text": "What one week can tell you • On a small dataset, fixed costs such Time as the data grows (a sketch of the reasoning, not measurements) as starting tasks are a large share of time baseline the time, so a change can look smaller or larger than it would at full scale. broadcast join • A fair test on one week shows the direction of a change. How far it carries to ten years needs reasoning about which costs grow with the data, such as the rows a shuffle moves. data size Dot: one week, measured (9.5 s against 4.2 s). The gap widens because the rows a shuffle moves grow with the data; fixed start-up costs do not."
+  },
+  {
+   "n": 20,
+   "file": "slide-20.webp",
+   "text": "Summary • DataFrames and SQL say what you want, so Spark can decide how; explain() shows the plan it chose. • Each partition is one task; too few leave cores idle, too many add overhead. • Shuffles write, send and sort data; avoid them where you can and move less where you cannot. • A broadcast join sends the small table to the data; check every join for lost or duplicated rows. • Skew makes one task hold up the stage; salting, AQE and broadcasting reduce it. • Cache only what you reuse, and prove every change with a fair, repeated test."
+  },
+  {
+   "n": 21,
+   "file": "slide-21.webp",
+   "text": "Next steps and questions Next: Unit 5 Engage - Lab. You will: • build Northway's demand table with DataFrames and SQL • read its plan and find the shuffles • measure a change, then measure again • save the demand table • add the demand table to your architecture diagram After the session: Unit 5 Consolidate Task - Proving It Is Faster. Questions?"
+  }
+ ]
+}

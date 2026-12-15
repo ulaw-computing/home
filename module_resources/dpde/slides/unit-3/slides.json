@@ -1,0 +1,100 @@
+{
+ "count": 19,
+ "slides": [
+  {
+   "n": 1,
+   "file": "slide-01.webp",
+   "text": "Unit 3: Cloud Storage and Databases Distributed Processing and Data Engineering"
+  },
+  {
+   "n": 2,
+   "file": "slide-02.webp",
+   "text": "Unit outcomes By the end of this unit, you will be able to: • Critically compare block, file and object storage, and justify the choice for a data workload. • Evaluate row-based and columnar file formats for analytical work, using measured evidence of size and query time. • Design a partitioned storage layout and evaluate its effect on query speed and cost. • Critically evaluate relational and NoSQL databases, and data lakes, warehouses and lakehouses, for transactional and analytical workloads. • Design storage that protects personal data, applying pseudonymisation, retention and location requirements."
+  },
+  {
+   "n": 3,
+   "file": "slide-03.webp",
+   "text": "Where Northway's data lives today Rows in one spreadsheet, filling week by week (about • Data has to be kept somewhere, and how it is kept decides 170,000 journeys a week) how quickly it can be used and what it costs. Many organisations start with files on a server, because everyone Week Week Week Week Week Week Week 1 2 3 4 5 6 7 can open a file. Northway keeps its journeys as CSV exports on an office server, and the limits appear as the data grows: • a spreadsheet holds 1,048,576 rows: less than seven weeks of Spreadsheet limit: 1,048,576 rows, reached in week 7 Northway's journeys • one ever-growing file, where one bad write can damage everything One copy: a disk failure can lose everything • one copy on one machine: a disk failure can lose it all One office server One growing file: one bad write • answering a question about one day or one column still means one disk can damage it all Whole-file reads: one day or reading the whole file one column still reads it all • Each kind of storage that follows answers one or more of these limits. Northway one-week extract: 171,423 journeys"
+  },
+  {
+   "n": 4,
+   "file": "slide-04.webp",
+   "text": "Block, file and object storage • Block storage is a raw disk attached to one Block File Object machine. It is fast and can be updated in small pieces, which suits databases. Lapt Spar Dash • File storage is a shared drive over the network, One machine PC PC PC op k boar d so many machines can open the same files. • So most data platforms keep their files in object Disk Shared drive Bucket storage. It keeps each file as an object (the data, a name and some metadata) in a bucket, reached over the internet. It is cheap, keeps Northway's journey several copies, has no practical size limit and the rider app's database disk a shared folder of reports history, as files in a bucket can be read by many tools at once. But an object cannot be edited in place: changing part of it means writing the whole object again. Updates in small pieces Shared like a drive Whole objects only; cheap; unlimited"
+  },
+  {
+   "n": 5,
+   "file": "slide-05.webp",
+   "text": "Choosing storage for Northway • Each kind of storage suits a different way of Block File Object reading and writing data, so most platforms use more than one. A disk on one Whole objects over • Northway's history is written once and read in Reached as machine A shared drive the web large scans by many tools, which suits object storage. The rider app's database, which Update in place Yes Yes No changes constantly, needs block storage. • A fourth kind, a distributed file system that To a size you Yes, at a higher Without practical Grows spreads files across many machines' disks, is choose price limit taught in Unit 4 (HDFS). Relative cost Medium Highest Lowest Key concept: choose storage by how the data is accessed. Northway uses it The app's Journey history and (not needed) for database the data lake"
+  },
+  {
+   "n": 6,
+   "file": "slide-06.webp",
+   "text": "Buckets, keys and prefixes • A bucket is a named container for Bucket: northway-raw (London) objects, created in one region (London, for Northway). raw/journeys/2026/03/09/journeys.csv • Each object has a key: its full name in raw/journeys/2026/03/10/journeys.csv the bucket. There are no real folders; the slashes are part of the key, and a prefix raw/weather/2026/03/weather.csv (the start of a key) selects many objects at once. raw/members/members.csv • Turning on versioning keeps every Highlighted prefix: raw/journeys/2026/03/ selects every journey file for March earlier version of an object when it is 2026 overwritten or deleted, protecting against There are no real folders: the slashes are only part of each object's name. mistakes."
+  },
+  {
+   "n": 7,
+   "file": "slide-07.webp",
+   "text": "Storage classes and lifecycle rules • Storage classes trade the price of Standard $0.024 per GB a month; Last 12 months: read every week by the analysts keeping data against the price and time read immediately after 1 year ↓ of reading it back. The cheaper it is to Infrequent access keep, the more it costs and the longer it $0.013; read immediately, 1 to 3 years old: read monthly to retrain the model charged per GB read takes to read. after 3 years ↓ • A lifecycle rule moves or deletes objects Archive $0.004; 3 to 5 hours to Older than 3 years: rarely read automatically by age and prefix, so costs read back stay low and retention periods are enforced without anyone remembering. Deep archive $0.001; up to 12 hours to (not used by Northway) read back Key concept: match the class to how often the data is read. Member-linked journeys: deleted by a lifecycle rule at the end of the retention period"
+  },
+  {
+   "n": 8,
+   "file": "slide-08.webp",
+   "text": "Rows or columns? • A row-based format, such as CSV, stores Question: journeys per station per hour? each record together. It is easy to read and Stored by row (CSV): every field of every row is read to add to. • A columnar format, such as Parquet, stores each column together. Most analytical questions use a few columns from many Stored by column (Parquet): only 2 of 10 columns are read rows, so a columnar file lets a query read only those columns. • JSON stores records as text and can hold nested data, but repeats every field name. Avro stores rows in binary with its schema, journey_ id bike_ id bike_ type start_ station_ start_ time end_ station_ end_ time duration_ customer_ member_ s type id id id which suits records sent one at a time, as in a stream (Unit 6)."
+  },
+  {
+   "n": 9,
+   "file": "slide-09.webp",
+   "text": "Inside Parquet, and what it saves • A Parquet file is split into row groups, Size (MB) Inside one Parquet file and each column in a row group is 18.0 16.8 Row group 1 (skipped) stored and compressed separately. A 16.0 footer records each column's type 14.0 and, for every chunk, its minimum and 12.0 Row group 2 maximum values, so a reader can 10.0 8.0 skip chunks that cannot match a filter. 5.7 6.0 • Similar values in a column compress 4.0 far better than mixed rows, so files are 2.0 Footer: start_time min/max Mon 00:00 to 23:59 (group 1), Tue (group 2) smaller and faster to read. 0.0 CSV Parquet Key concept: the format should suit Parquet query: about 6 times faster Query \"Tuesday only\" skips group 1 using the footer the query."
+  },
+  {
+   "n": 10,
+   "file": "slide-10.webp",
+   "text": "Splitting data into folders • Even in Parquet, a query for one day still SELECT ... WHERE date = '2026-03-11' opens a file that holds every day. • Partitioning splits a dataset into separate date=2026-03-09/ part-0.parquet folders by the value of a column, such as date=2026-03-10/ part-0.parquet date, so each folder holds only matching date=2026-03-11/ part-0.parquet ← read rows. • When a query filters on that column, the date=2026-03-12/ part-0.parquet engine opens only the matching folders date=2026-03-13/ part-0.parquet and skips the rest. This is partition date=2026-03-14/ part-0.parquet pruning, and in the cloud, where many services charge by data scanned, it date=2026-03-15/ part-0.parquet saves money as well as time. 1 of 7 files read (measured in the Unit 3 Lab)"
+  },
+  {
+   "n": 11,
+   "file": "slide-11.webp",
+   "text": "Choosing the partition key • Partition by the column that queries filter on By date: 7 folders By station and date: 5,250 folders most often. For journeys, that is almost date=… about 0.8 MB always time. date=… about 0.8 MB • A column with very many values creates date=… about 0.8 MB thousands of small files. Every file costs date=… about 0.8 MB time to open and list, so many tiny files are date=… about 0.8 MB slow. • A partition helps only the queries that filter date=… about 0.8 MB on its key. A query for one station across all date=… about 0.8 MB dates still reads every folder. Few, well-sized files; every \"which day\" Thousands of tiny files of about 1 KB: query is pruned slow to list and open Key concept: partition by the most common filter, and avoid keys that create many small At ten years: by date about 3,650 folders; by station and date about 2.7 million files."
+  },
+  {
+   "n": 12,
+   "file": "slide-12.webp",
+   "text": "Two kinds of workload, many kinds of database • Transactional work (OLTP) runs a service: many small Transactional (OLTP) reads and writes that must be correct and fast. A rider starts a hire at Thorn Court: write one record, update one station's Analytical work (OLAP) understands it: fewer, larger count. Thousands of tiny writes a day, each must be right now. queries over millions of records. Running both on one database slows the service down, so analytical data is Analytical (OLAP) copied elsewhere. • Relational databases store tables with a fixed An analyst asks for journeys per area per month, 2017 to 2026: a scan of about 80 million journeys. schema, use SQL, and guarantee that a group of changes happens completely or not at all. They are NoSQL family Northway-style example the default for transactional work. • NoSQL databases drop the table model, usually to Key-value bikes available at each station now spread across many machines or to handle flexible Document a station's details as one record data: key-value, document, wide-column and graph. Wide-column every station report, all day Graph which stations riders travel between"
+  },
+  {
+   "n": 13,
+   "file": "slide-13.webp",
+   "text": "Designing for the question • A database spread over many machines must station_id (partition key) reported_at (sort key) bikes choose what happens when they disagree. NW0131 Wexley Central 07:41:22 4 Strong consistency means every read sees the NW0131 Wexley Central 07:42:22 4 latest write; eventual consistency means reads are always answered but may briefly be out of NW0329 Thorn Court 07:41:34 9 date. NW0329 Thorn Court 07:42:34 9 • In a key-value store, each item has a partition key, which decides where it is stored, and can \"Bikes at NW0131 now?\" goes straight to one partition: fast have a sort key, which orders items with the same partition key. A request is fast only when it names the partition key; anything else scans \"Which stations are empty now?\" must read every partition: a scan the whole table. Key concept: choose a database, and design its The rider app needs this within a minute, van planning within a few: eventual consistency is keys, for how the data will be used. acceptable for both."
+  },
+  {
+   "n": 14,
+   "file": "slide-14.webp",
+   "text": "Three designs for analytical data • A data lake keeps everything, raw and processed, as files Lake Warehouse Lakehouse in cheap object storage. Structure is applied when the data is read. Without care, it becomes a swamp of files nobody understands. A bucket of mixed Neat modelled The same bucket, • A data warehouse keeps cleaned, modelled tables in a files: journeys CSV, weather tables: journeys, with a table layer stations, demand (Delta Lake, database built for analysis. Structure is enforced when JSON, members, by hour Iceberg, Hudi) feed files data is loaded, so queries are fast and consistent, but it costs more and holds only what was modelled. • A lakehouse keeps one copy as files, like a lake, and adds + Everything, + Fast, consistent + One copy, table a table layer (Delta Lake, Iceberg or Hudi) that gives cheaply SQL features warehouse features such as transactions and versions. Key concept: a lake keeps everything, a warehouse keeps − Can become a − Dearer; only what was − More to set up it ready, and a lakehouse tries to do both on one copy. swamp modelled"
+  },
+  {
+   "n": 15,
+   "file": "slide-15.webp",
+   "text": "Bronze, silver and gold for Northway • Many platforms organise their data journeys.csv as exported each night: 171,423 a week, with duplicates and impossible durations in stages: bronze (raw, as it Bronze arrived), silver (cleaned and joined) kept for rebuilding and gold (aggregated, ready for reports and models). cleaned journeys as Parquet, partitioned by date, joined to stations Silver • Keeping the raw copy means any used by analysts later stage can be rebuilt if a cleaning step was wrong. the demand table: starts and ends per station per hour, with the weather Gold used by the model and dashboard"
+  },
+  {
+   "n": 16,
+   "file": "slide-16.webp",
+   "text": "Data with no names can still identify people • Under UK GDPR, personal data is All members information about an identified or identifiable living person. Data with no names can still living in postcode district WX7 be personal if a person could be picked out 98% by combining fields. and born in the same year of members unique on home district, birth • Northway's members file has no names or and with the same regular year and regular journey emails, but it holds each member's home weekday journey postcode district and birth year, and the one person member ID links to every journey they make. • Movement data is especially revealing: a Northway's members are fictional; treat the file as if it were real. regular journey at the same time every weekday is close to a signature. Measured on the one-week extract (Session Guide and Lab)"
+  },
+  {
+   "n": 17,
+   "file": "slide-17.webp",
+   "text": "Protecting it in storage • Pseudonymisation replaces identifiers, for example with a Member District Born Regular journey keyed hash that cannot be reversed without a secret key. Before M-208341 WX7 1994 NW0329 → NW0131, 07:40 Records can still be linked, but not to a person without a3f9…e1 (keyed extra information. Pseudonymised data is still personal After hash) WX7 1990s usual hour 07:00 data. • Anonymisation means no one can reasonably be Members who can be singled out identified. It usually needs generalising (a birth decade Before 98% instead of a year), removing fields, or aggregating. After 1% • Storage decisions apply the law: keep only the fields needed, delete member-linked journeys after a set 0% 20% 40% 60% 80% 100% retention period, encrypt the data, restrict who can read it Retention: lifecycle rule deletes (least privilege, Unit 2) and keep it in the UK. member-linked journeys Encryption at rest and in transit Key concept: pseudonymised data is still personal data. Access: no pipeline job reads the Location: London only members file"
+  },
+  {
+   "n": 18,
+   "file": "slide-18.webp",
+   "text": "Summary • Each kind of storage answers a limit of the one before; Northway's history belongs in object storage, its app's database on block storage. • Storage classes and lifecycle rules match cost to how often data is read, and enforce retention. • Columnar formats such as Parquet read only the columns a query needs: about a third of the size and about six times faster on Northway's week. • Partitioning by date lets a query skip whole files; a key with too many values creates thousands of tiny ones. • Choose a database, and its keys, for how the data is used; lakes, warehouses and lakehouses trade flexibility for readiness. • Data with no names can still identify people; pseudonymised data is still personal data."
+  },
+  {
+   "n": 19,
+   "file": "slide-19.webp",
+   "text": "Next steps and questions Next: Unit 3 Engage - Lab. You will: • compare CSV and Parquet for size and query time • partition the journeys by date, and measure what a query reads • decide what to keep, move or delete, and what it costs • design the key for station availability • protect the members file • add these decisions to your architecture diagram After the session: Unit 3 Consolidate Task - One Journey Record, from Arrival to Deletion. Questions?"
+  }
+ ]
+}

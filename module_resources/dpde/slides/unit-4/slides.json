@@ -1,0 +1,115 @@
+{
+ "count": 22,
+ "slides": [
+  {
+   "n": 1,
+   "file": "slide-01.webp",
+   "text": "Unit 4: Distributed Processing Foundations Distributed Processing and Data Engineering"
+  },
+  {
+   "n": 2,
+   "file": "slide-02.webp",
+   "text": "Unit outcomes By the end of this unit, you will be able to: • Critically compare MapReduce on Hadoop with Spark, analysing how each stores, processes and recovers data across a cluster. • Implement a Spark job using transformations and actions, and analyse how Spark plans it into jobs, stages and tasks. • Analyse how lazy evaluation and lineage allow Spark to optimise a job and recover from failure. • Evaluate measured speed-up at different core counts against the limits predicted by Amdahl's law."
+  },
+  {
+   "n": 3,
+   "file": "slide-03.webp",
+   "text": "What distributed processing is • When data outgrows one machine, there are two choices: One machine A cluster of four nodes buy a bigger machine (scaling up) or add more machines Node 1 Node 2 (scaling out). Scaling up has a ceiling and a single point of Memory: 16 GB CPU, memory, disk CPU, memory, disk failure, so large data systems scale out. ¼ of the data ¼ of the data • A cluster is a group of computers, called nodes, connected Ten years of journeys need Node 3 Node 4 about 40 GB in memory: by a network. Each node has its own processors, memory does not fit CPU, memory, disk CPU, memory, disk and disk. ¼ of the data ¼ of the data • Distributed processing means running one job across all the nodes of a cluster, so that together they can hold more The network between nodes is far slower than each node's data and finish sooner than any single machine. memory (Unit 1) • This brings new problems that one machine never has: dividing the work, moving data between nodes over a much slower network, and carrying on when a node fails. New problems a cluster brings: dividing the work, moving data between nodes, carrying on when a node fails."
+  },
+  {
+   "n": 4,
+   "file": "slide-04.webp",
+   "text": "Dividing the work: data parallelism • Work can be divided in two ways. In task One year of Northway's journeys: about 9 million parallelism, different machines do different jobs. In data parallelism, every machine does the same job on its own share of the data. 1 2 3 4 5 6 7 8 9 10 • Data processing almost always uses data parallelism, because the same operation (clean, count, total) is applied to millions of similar records. Combine: one answer • Each machine works on its share at the same time, and the partial results are Ten nodes, each counting journeys per station on about five weeks of data. Same then combined into one answer. program, different data; the combine step must wait for all ten."
+  },
+  {
+   "n": 5,
+   "file": "slide-05.webp",
+   "text": "Amdahl's law: the part that cannot be split • Some parts of every job cannot be shared out: Best possible speed-up by number of cores starting and planning the job, sending the 20 program to each machine, and combining the 18 16 results. Adding machines does not speed up 14 those parts. 12 • Amdahl's law: if a share s of a job cannot be 10 8 split, the best speed-up on N cores is 1 / (s + (1 6 4 − s) / N), and it can never be more than 1 / s. 2 • With 10% that cannot be split, 2 cores give 1.8 0 1 2 4 8 16 32 64 100 times the speed, 10 give 5.3, 100 give only 9.2, Cores and no number of cores gives more than 10. Key concept: the part that cannot be split sets 5% cannot be split (limit 20) 10% (limit 10) the limit. 25% (limit 4) Real jobs do worse: coordinating more machines adds work."
+  },
+  {
+   "n": 6,
+   "file": "slide-06.webp",
+   "text": "Why MapReduce was invented • Writing a program that runs across Without a framework, you write: With MapReduce, you write: hundreds of machines is hard: it has to split Split the data map reduce the data, send work to each machine, move results between them and cope when one Send code to 100 machines fails. • MapReduce, published by Google in 2004, Move results between them is a programming model that takes this The framework handles: splitting, sending, moving results away. You write two small functions, map and restarting failed work and reduce, and the framework does the Restart failed work splitting, moving and recovery for you. • This made distributed processing usable by + the counting itself ordinary programmers, and its pattern still underlies the tools used today."
+  },
+  {
+   "n": 7,
+   "file": "slide-07.webp",
+   "text": "Map, shuffle and reduce • Map: each machine reads its own part Map Shuffle Reduce of the data and turns each record into Mapper 1 (NW0131, 1) Reducer 1 Wexley Central a key and a value. To count journeys (NW0001, 1) (NW0329, 1) adds up the 1s per station, each journey becomes Mapper 2 (station, 1). (NW0329, 1) • (NW0131, 1) Shuffle: the framework sends every (NW0131, 1) Reducer 2 Exchange Square pair with the same key to the same adds up the 1s Mapper 3 machine, across the network. (NW0001, 1) (NW0329, 1) • Reduce: each machine adds up the (NW0131, 1) Reducer 3 values for its keys, giving one total per Mapper 4 (NW0131, 1) Thorn Court adds up the 1s station. (NW0001, 1) (NW0001, 1) 171,423 journeys in, 753 station totals out"
+  },
+  {
+   "n": 8,
+   "file": "slide-08.webp",
+   "text": "Why the shuffle is expensive • Map and reduce work on data already on Pairs crossing the network to count journeys per station (one week) each machine. The shuffle writes data to disk, sends it over the network and sorts it Without a 171,423 pairs again, which is far slower than working in combiner memory. • So most of the time in a distributed job is With a spent in the shuffle, and making a job faster combiner about 3,000 usually means shuffling less. • A combiner adds up each mapper's pairs before the shuffle, so far less data crosses A combiner adds up each mapper's pairs first: about 57 times less data moved the network. Key concept: the shuffle is the expensive step. Measured on the one-week extract (Session Guide)"
+  },
+  {
+   "n": 9,
+   "file": "slide-09.webp",
+   "text": "What Hadoop is • Google described its MapReduce system MapReduce: processes the data and its file system in research papers but did not release them. Apache Hadoop, first released in 2006, is the open-source system YARN: shares memory and processors between jobs built from those ideas. • It let any organisation store and process HDFS: stores the data across all the nodes' disks very large datasets on clusters of ordinary, inexpensive machines, rather than buying one very large computer. • Hadoop has three parts: HDFS stores the 2003-04 2006 2009 data across the cluster, YARN shares the Google's papers Hadoop released Spark started cluster's machines between jobs, and MapReduce processes the data."
+  },
+  {
+   "n": 10,
+   "file": "slide-10.webp",
+   "text": "HDFS: one file across many machines • HDFS (the Hadoop Distributed File System) NameNode: block 1 → nodes 1, 2, 4 splits each file into large blocks, 128 MB by default, and stores the blocks on the disks of DataNode 1 DataNode 2 ✕ DataNode 3 DataNode 4 many machines, so a file can be bigger than any one disk and be read in parallel. block 1 block 1 block 2 block 1 • Each block is copied to three machines, so block 2 block 3 block 3 block 4 losing a disk or a whole machine loses no data. • A NameNode keeps track of which blocks make block 5 block 6 block 4 block 6 up each file and where they are; DataNodes store the blocks and report in regularly. When a block 7 block 7 block 5 block 8 DataNode goes quiet, the NameNode has its blocks copied again elsewhere. Every block on node 2 still has two other copies; the NameNode has them copied again. Ten years as CSV: about 8 GB = 64 blocks of 128 MB. Three copies = 24 GB of disk."
+  },
+  {
+   "n": 11,
+   "file": "slide-11.webp",
+   "text": "YARN, and moving computation to the data • YARN (Yet Another Resource Negotiator) YARN chooses where the task runs shares the cluster's memory and processors between all the jobs running on it, and decides Move the data Move the computation which machine runs each task. Because it is separate from MapReduce, other engines, Node 3 Node 3 including Spark, can use it too. Node 1 holds block 17 Node 1 holds block 17 • Where it can, it runs each task on a machine that already holds the block the task needs. A program is a few kilobytes; a block is 128 MB, block 17: 128 MB map program: a few KB so sending the program to the data is far cheaper than the other way round. This is called 128 MB over the network a few KB over the network data locality. Key concept: move the computation to the data."
+  },
+  {
+   "n": 12,
+   "file": "slide-12.webp",
+   "text": "Hadoop today • In Hadoop, each machine both stores data Hadoop cluster Cloud platform and processes it, so storage and computing must grow together. Node: disks (HDFS) + processing Object storage bucket: Northway's journeys (Unit 3) • Many organisations have since moved to cloud object storage (Unit 3) with separate Node: disks (HDFS) + processing processing machines, so each can grow and be paid for separately, and from Spark Spark Spark MapReduce to Spark. Node: disks (HDFS) + processing • Hadoop clusters still run in many large organisations, Spark often runs on YARN Storage stays; computing is rented only and HDFS, and Hadoop's ideas (blocks, Storage and computing grow together when needed copies, locality, the shuffle) are built into everything that followed."
+  },
+  {
+   "n": 13,
+   "file": "slide-13.webp",
+   "text": "Disk between every step • MapReduce writes the result of every step to disk, and MapReduce: every step written to disk and read back every job's result to HDFS with three copies. That makes it Join Count by very reliable, because failed work can restart from disk, Clean stations hour Rank but slow. • Real work is a chain of steps, and each step is a separate MapReduce job that writes everything out and reads it back. Training a model passes over the same data many times, reading it from disk on every pass. Spark: kept in memory between steps, written once at the end • Spark, started at UC Berkeley in 2009, kept MapReduce's ideas but holds intermediate data in memory and plans Join Count by Clean Rank the whole chain of steps at once. stations hour Key concept: disk between every step makes MapReduce safe but slow."
+  },
+  {
+   "n": 14,
+   "file": "slide-14.webp",
+   "text": "How a Spark application is organised • Apache Spark is a processing engine: it runs Driver: your PySpark program makes the plan, sends tasks jobs across a cluster but does not store data itself; it reads from storage such as HDFS or object storage. • A Spark application has one driver and many Executor 1 Executor 2 executors. The driver runs your program, turns it into a plan and splits the plan into tasks. core core core core Executors are processes on the cluster's task on task on task on task on partition 1 partition 2 partition 3 partition 4 machines that run the tasks and hold data in memory. • Spark splits the data into partitions, pieces small enough for one task. Each core works on Cluster manager (YARN, Kubernetes or Spark's own): provides the machines one partition at a time, so the number of partitions decides how much can run at once. On one computer, local[4] runs the driver and four executor cores together."
+  },
+  {
+   "n": 15,
+   "file": "slide-15.webp",
+   "text": "From a job to stages and tasks • Asking Spark for a result starts a job. Job: count journeys per start station Spark splits the job into stages wherever Stage 1: one task per partition, like a mapper with a combiner data has to move between executors, Task 1 count own Task 2 count own Task 3 count own Task 4 count own which is a shuffle, as in MapReduce. stations stations stations stations • Everything that can be done to one partition without data from others Shuffle: each station's counts sent to one place happens in one stage, as one task per Stage 2: adds up the counts partition. A stage cannot start until the Task 1 stage before it has finished. (small partitions merged) Key concept: a stage ends wherever data Measured on real Spark with local[4] and the one-week Parquet copy: 4 tasks, then 1. must be shuffled."
+  },
+  {
+   "n": 16,
+   "file": "slide-16.webp",
+   "text": "DataFrames, transformations and actions • Spark's original way of holding data is the start_station_id: string start_time: timestamp duration_s: double RDD (resilient distributed dataset): a NW0131 2026-03-10 07:41:16 1187 collection of records split into partitions, processed with functions you write. Most NW0329 2026-03-10 07:11:20 1161 work now uses the DataFrame: a table with NW0001 2026-03-10 07:45:03 428 named, typed columns. Because Spark can see the columns and operations, it can Transformations: describe a new Actions: ask for a result table optimise a DataFrame job far better. • Spark operations come in two kinds. A transformation, such as filter, select or filter(duration_s > 60) show(10) select(columns) count() groupBy, describes a new dataset from an groupBy(station).count() write to storage existing one. An action, such as show, count or write, asks for a result."
+  },
+  {
+   "n": 17,
+   "file": "slide-17.webp",
+   "text": "Lazy evaluation and the DAG • Transformations are lazy: writing one does no read work, it only adds a step to a plan. Spark runs nothing until an action needs a result. • Waiting lets Spark see the whole job first and filter weekdays improve it, for example by reading only the columns and rows that are needed. select columns • The plan is a DAG (directed acyclic graph): steps joined by arrows, with no loops. A narrow wide: shuffle, step needs data from one partition only (filter, groupBy station new stage select); a wide step needs data from many (groupBy, join), so it needs a shuffle and starts a new stage. count Key concept: Spark plans before it runs. Spark reads only start_station_id and start_time: no later step uses the others."
+  },
+  {
+   "n": 18,
+   "file": "slide-18.webp",
+   "text": "Reading a Spark program • Each line of a Spark program either spark = SparkSession.builder.master(\"local[4]\") starts Spark with four cores adds a step to the plan or asks for a j = spark.read.parquet(\"journeys_parquet\") plan: read (nothing read yet) result. Reading a program means knowing which, and what Spark does top = j.groupBy(\"start_station_id\").count() plan: count (wide: shuffle) at each line. top.orderBy(F.desc(\"count\")).show(10) • In this program, the first three lines action: run the job now only build the plan. show(10) is the top.explain() print the plan action: Spark now plans the whole job, splits it into stages and runs the start_station_id count tasks. explain() prints the plan Spark NW0131 4,174 The top of the output for the one-week extract chose. NW0132 2,812 NW0001 2,519"
+  },
+  {
+   "n": 19,
+   "file": "slide-19.webp",
+   "text": "Recovering a lost partition • Keeping data in memory raises a Executor 1 Executor 2: fails problem: if an executor fails, the partitions in its memory are lost. Partition 1 not Partition 2 not Partition 3 Partition 4 lost MapReduce avoided this by writing recomputed recomputed everything to disk. • Spark's answer is lineage. Every Partition 3's lineage, re-run on executor 1: partition remembers how it was made: which input it came from and which read file date=2026- group count 03-11 steps were applied. When one is lost, Spark re-runs just those steps for just that partition. Key concept: remember how, not what."
+  },
+  {
+   "n": 20,
+   "file": "slide-20.webp",
+   "text": "Copies or a recipe? • HDFS protects data by keeping three For ten years (about 8 GB) Extra storage Recovery copies: it costs disk space all the time Replication (HDFS) 24 GB of disk copy a block but recovers at once. Lineage keeps no copies: it costs nothing until a Lineage (Spark) none re-run the lost steps failure, then costs the time to recompute. • A very long chain of steps would take 1 2 3 4 5 6 7 8 a long time to recompute, so Spark can save a checkpoint to reliable checkpoint: after it, recovery starts here, not from step 1 storage and start the lineage again from there."
+  },
+  {
+   "n": 21,
+   "file": "slide-21.webp",
+   "text": "Summary • Distributed processing runs one job across a cluster; the network between machines is the slow part. • Data parallelism gives each machine a share of the data; the part that cannot be split limits the speed-up (Amdahl's law). • MapReduce splits a job into map, shuffle and reduce; the shuffle is the expensive step. • Hadoop stores data as copied blocks in HDFS, shares the cluster with YARN, and runs work where the data is. • Spark keeps data in memory and plans the whole job first; a job becomes stages at each shuffle and one task per partition. • Nothing runs until an action, and lost partitions are rebuilt from their lineage."
+  },
+  {
+   "n": 22,
+   "file": "slide-22.webp",
+   "text": "Next steps and questions Next: Unit 4 Engage - Lab. You will: • run MapReduce and HDFS by hand, and fail a node • write and run your first Spark job, and read its plan • time real Spark at different core counts, and compare with Amdahl's law • estimate how long reprocessing Northway's history would take • add Spark to your architecture diagram After the session: Unit 4 Consolidate Task - When Is Distribution Worth It? Questions?"
+  }
+ ]
+}
